@@ -1,0 +1,103 @@
+{
+  "id": "myeongdu",
+  "name": "Myeongdu & Taeju",
+  "ko": "명두 · 태주",
+  "hanja": "明斗",
+  "class": "gwisin",
+  "subtype": "Enshrined child spirit",
+  "tagline": "A dead child speaks from the rafters.",
+  "definition": "Myeongdu and Taeju are shamanic terms for a medium who keeps the spirit of a dead child as a personal tutelary spirit and lets it speak through her in a child’s voice that seems to come from empty air.",
+  "summary": "Some Korean mediums enshrine the spirit of a child who died young, of illness or hunger, and let it speak through them in a voice from the ceiling. Reports claim some carried part of a dead child’s body, such as a finger.",
+  "tradition": "Ritual tradition",
+  "origin_axis": "human-dead",
+  "disposition": "Ambivalent",
+  "danger": 2,
+  "domain": "house",
+  "facts": {
+    "Also called": "Myeongdo, Taeja, Gongju (princess), Dongja (child)",
+    "Era": "Recorded from Goryeo; documented in the 20th century",
+    "Region": "Widespread in Korea, with parallels in China and Siberia",
+    "Haunts": "A medium’s house and shrine; the voice seems to come from the air",
+    "Appearance": "Unseen; heard as a child’s voice, whistles and odd sounds",
+    "Wards & remedies": "Consultation through the medium rather than exorcism"
+  },
+  "motifs": [
+    "Child spirits",
+    "Divination",
+    "Voices",
+    "Mediumship"
+  ],
+  "sections": [
+    {
+      "heading": "The child who was kept",
+      "paragraphs": [
+        "In Korean shamanism a medium often has a momju, a body-lord spirit who chose them and speaks through them. For some mediums that spirit is a dead child. The Encyclopedia of Korean Culture describes how children who died unfortunately — of illness, of hunger, or in legend as royal princes and princesses — could become such tutelary spirits, credited with strong and distinctive personalities that reveal themselves through the medium.",
+        "A child who died before their time is exactly the kind of dead person Korean belief worries about: a life cut off unfinished, and no descendants to perform memorial rites. The myeongdu medium does not send such a spirit away. She keeps it, houses it and puts it to work."
+      ]
+    },
+    {
+      "heading": "A voice from the ceiling",
+      "paragraphs": [
+        "The child announces itself by voice. To let it speak, the medium keeps her lips still and projects sound from the belly. Clients often feel the voice is coming from the ceiling, the rafters or empty air. Scholars call this ventriloquial mediumship; the Korean folk term, gongchang, describes singing or calling out of emptiness.",
+        "The encyclopedia notes that these mediums usually perform divination rather than full gut rituals, and may whistle, make strange noises or pull faces to show that the spirit has arrived. The medium presents herself as a go-between who adds no opinions of her own. Medium, spirit and client form a triangle in which the dead child does the telling."
+      ]
+    },
+    {
+      "heading": "A finger carried on the body",
+      "paragraphs": [
+        "The encyclopedia also reports claims that some mediums took body parts, such as a finger, from a child who had died in especially unfortunate circumstances, and carried them on their person. It records this as something reported, not as standard practice, and it should be read with that caution.",
+        "The claim lingers because it makes the arrangement physical. Behind the voice in the rafters stands a real dead child, and in these reports a piece of that child is kept against the body of the person who speaks for it."
+      ]
+    },
+    {
+      "heading": "Old witnesses, many names",
+      "paragraphs": [
+        "The practice is not new. The encyclopedia points to the Goryeosa, the official history of the Goryeo dynasty, where the biography of the scholar An Hyang mentions a sorceress who produced voices out of the air, and to later references in the Annals of King Sejong and Yi Gyu-gyeong’s nineteenth-century miscellany Oju yeonmun jangjeon sango.",
+        "The folklorist Son Jin-tae linked the word myeongdu to a Mongolian term for a shaman ancestor and compared Korean and Chinese forms. Both summon the dead to speak through a medium, but in his comparison the Korean form centres on child spirits, while Chinese practice includes adults. Because it rests on spirit possession and initiation illness, the encyclopedia reads the practice as one type of Siberian shamanism.",
+        "The names shift with the spirit. A medium serving a child spirit is called myeongdu or myeongdo. Taeju, in the encyclopedia’s account, is a medium whose spirit is a young girl who died of smallpox, the disease Koreans addressed as an honoured guest in Sonnim-gut. Taeja, gongju and dongja are other names. Even an adult body-lord spirit, such as a general, may imitate a child’s voice, stressing that the spirit is separate from the medium. The encyclopedia lists the names side by side as alternatives; this archive reads them as overlapping labels."
+      ]
+    },
+    {
+      "heading": "Terms of the arrangement",
+      "paragraphs": [
+        "No exorcism attaches to this spirit. The documented response is consultation: clients come to the medium for divination, address the child directly and treat what it says as the child’s words, not the medium’s. A dead child with no descendants is not laid to rest here. It is given a shrine, a voice and a steady stream of questions."
+      ]
+    },
+    {
+      "heading": "In modern horror",
+      "paragraphs": [
+        "Contemporary Korean horror and fantasy borrow freely from this tradition, above all the image of a child’s voice coming out of an adult. Those works usually make the spirit parasitic or vengeful, which is invention. The documented practice is unsettling without it: a dead child kept close, speaking out of the ceiling, through someone who claims only to pass on its words."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The medium’s room is small and close, a paper-hung shrine against one wall. You ask your question. She does not answer. Her lips stay shut, her hands folded in her lap, and then a whistle comes from somewhere above your head, thin and tuneless, like a bored child.",
+    "“You came about your mother,” says a little girl’s voice from the rafters. You look up. There is nothing there but dark wood. The medium’s face twitches into an expression that is not hers. The voice giggles, then tells you something no one living could know. As you leave, you notice the small cloth pouch at the medium’s waist, and how her hand keeps returning to it."
+  ],
+  "signs": [
+    "A child’s voice in a room where only an adult medium sits",
+    "Sound that seems to come from the ceiling, the rafters or empty air",
+    "Whistling, strange noises and pulled faces as the spirit arrives",
+    "Reports of a body part, such as a finger, taken from a dead child and carried by a medium"
+  ],
+  "responses": [
+    "Consult the medium for divination, addressing the child spirit directly",
+    "Keep the spirit enshrined in the medium’s household rather than drive it out",
+    "Treat the spirit’s statements as the spirit’s, not the medium’s"
+  ],
+  "archive_note": "Adaptation idea, not tradition: the parasitic “Taegwi” that trades prophecy for a host’s vitality is a horror extension invented for fiction. Nothing in the documented practice describes the child spirit feeding on its medium.",
+  "related": [
+    "sonnim",
+    "cheonyeo-gwisin",
+    "layered-spirit",
+    "dalgyal-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "Myeongdu (명두)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0018243"
+    }
+  ],
+  "caption": "An imagined plate: a medium sits before a shrine hung with paper and red cloth, eyes rolled up toward a pale glow in the dark rafters, while a kneeling girl follows her gaze; small shoes and a spinning top rest nearby."
+}

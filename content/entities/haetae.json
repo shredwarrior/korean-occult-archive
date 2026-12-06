@@ -1,0 +1,108 @@
+{
+  "id": "haetae",
+  "name": "Haetae",
+  "ko": "해태 · 해치",
+  "hanja": "獬豸",
+  "class": "yogoe",
+  "subtype": "Justice beast and fire guardian",
+  "tagline": "It looks at two men and gores the liar.",
+  "definition": "The haetae, or haechi, is a mythical lion-like beast of judgement said to know right from wrong and to gore the guilty, adopted in Korea as an emblem of state justice and a guardian against fire and disaster.",
+  "summary": "Originally the Chinese xiezhi, a one-horned beast that butts whichever party is in the wrong, the haetae became the emblem of Joseon’s inspectors and Korea’s stone sentry against fire. A pair still crouches before Gwanghwamun Gate, facing outward.",
+  "tradition": "Folk belief",
+  "origin_axis": "divine",
+  "disposition": "Protective",
+  "danger": 1,
+  "domain": "house",
+  "facts": {
+    "Also called": "Haechi (해치); xiezhi in Chinese",
+    "Era": "Ancient Chinese origin; prominent in Joseon (1392–1910)",
+    "Region": "Seoul and royal sites; East Asia generally",
+    "Haunts": "Palace gates, government offices, bridges and roofs",
+    "Appearance": "Lion- or dog-like, scaled or curly-maned, often with one horn",
+    "Wards & remedies": "Itself a ward: placed to repel fire and wrongdoing"
+  },
+  "motifs": [
+    "Guardians",
+    "Justice",
+    "Fire",
+    "Royal architecture"
+  ],
+  "sections": [
+    {
+      "heading": "The beast that gores the liar",
+      "paragraphs": [
+        "The haetae begins in Chinese tradition as the xiezhi (獬豸), a creature said to understand right and wrong. Early Chinese texts describe it as a one-horned animal that, when two people quarrel, gores or butts the one who is in the wrong. It does not hear arguments or weigh evidence. It looks, and it strikes.",
+        "That gift made it an emblem of law and judgement in China, and later in Korea. Korean pronunciation of the characters gives haechi, while haetae is the common colloquial name. Both are used today; Seoul’s official materials favour haechi, while haetae is the name most Koreans grew up with."
+      ]
+    },
+    {
+      "heading": "Wearing its face",
+      "paragraphs": [
+        "In Joseon Korea the beast’s judgement was worn by the men who hunted wrongdoing. Officials of the Saheonbu, the office of inspectors that scrutinised government conduct, wore a haechi cap (haechigwan) from early Joseon, and a 1454 entry in the Annals of King Danjong prescribes a haechi on the hyungbae, the embroidered chest badge, of the Inspector-General (Daesaheon). An official who saw that badge coming knew what it announced: here was a man charged with separating right from wrong without fear or favour. From the seventeenth century haechi badges also appear in portraits of military officials.",
+        "The same idea explains why haetae statues appear before courts and legislatures in modern Korea. A pair stands in front of the National Assembly building in Seoul, a modern continuation of the old threat that wrongdoing will be seen."
+      ]
+    },
+    {
+      "heading": "Sentries before a burned palace",
+      "paragraphs": [
+        "The most famous haetae in Korea are the stone pair before Gwanghwamun, the main gate of Gyeongbokgung Palace, set up around 1870 when the palace was rebuilt. Gyeongbokgung had burned during the Japanese invasions of the 1590s and was rebuilt only in the 1860s. A widely repeated explanation, grounded in pungsu (geomancy), holds that the haetae were placed to guard the palace against the fiery energy of Gwanaksan, a jagged mountain to the south whose peaks were thought to resemble flames.",
+        "That account is recorded in an 1886 history, Geunse Joseon jeonggam, but the court annals of 1870 describe the statues as marking the line beyond which officials could not ride, so the fire explanation may be a later interpretation. It is still the account most Koreans know. The sentries themselves have been moved more than once: removed in 1923 under Japanese rule, returned near the gate in 1968, and set beside the restored gate platform in 2023."
+      ]
+    },
+    {
+      "heading": "Lion, dog, scale and flame",
+      "paragraphs": [
+        "In Korean art the single horn is not always shown. Many Korean haetae look more like curly-maned lions or dogs, sometimes with scales or wing-like flames at their shoulders, and it can be hard to tell them apart from other guardian lions without an inscription or a known setting.",
+        "In Korean belief the haetae came to be understood above all as a guardian against fire and calamity, a role often said to be weaker in Chinese tradition. Some explanations link it to water, saying it lives near water or can swallow fire."
+      ]
+    },
+    {
+      "heading": "A judge set to guard the hearth",
+      "paragraphs": [
+        "Images of the beast appear on palace roofs and bridges and in household paintings, and an image of a haetae could be hung to protect a house from fire and misfortune. This is the bargain every guardian image strikes: a creature whose nature is to strike is placed at the threshold and pointed outward. It sits alongside other Korean guardian images, such as the bulgasari carved on the chimney of Gyeongbokgung’s Jagyeongjeon hall, a monster that in its own tale ran burning through the towns. Both are frightening things set to work defending the places people live and rule."
+      ]
+    },
+    {
+      "heading": "A judge turned mascot",
+      "paragraphs": [
+        "On 13 May 2008 the Seoul Metropolitan Government chose the haechi as the city’s symbol from 27 candidates, and a cartoon Haechi character, introduced in 2009 and redesigned in 2024, now appears on signs, merchandise and public campaigns. The name also lives on in commerce: the long-established confectionery company Haitai takes its name from the creature. Behind the mascot stands the older beast of the palace courtyard and the inspector’s badge, the one that looked at two quarrelling people and knew which one to gore."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The hall is cold and the other man will not look at you. You have both told your stories, and both stories were good. Then they bring it in: low and heavy, maned like a lion, one horn rising from its brow. It does not look at the officials or the guards. It looks at the two of you.",
+    "It takes its time. It breathes on his hands and then on yours. You think of the boundary stone you moved in the dark, the field you swore was always your father’s, and you feel the sweat run down inside your robe. The beast lowers its head. It is not looking at him."
+  ],
+  "signs": [
+    "A stone beast crouched at a gate, facing outward",
+    "A single horn on a lion-like head",
+    "Its image on an inspector’s cap or badge, or above a hearth"
+  ],
+  "responses": [
+    "Set haetae statues before palaces and halls of judgement",
+    "Hang its picture to protect a house from fire",
+    "Invoke it as a symbol of impartial, unforgiving justice"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a haetae statue that refuses to stand still in front of a building where an injustice is being hidden.",
+  "related": [
+    "bulgasari",
+    "pungsu",
+    "bujeok",
+    "seongju",
+    "dokkaebi",
+    "bulgae"
+  ],
+  "sources": [
+    {
+      "title": "Haechi, symbol of Seoul (해치 상징)",
+      "publisher": "Seoul Metropolitan Government",
+      "url": "https://www.seoul.go.kr/seoul/haechiSimbol.do"
+    },
+    {
+      "title": "Lee Ki-hwan, “거적 쓰고 밀려났던…광화문 ‘해치’의 팔자” (on the Gwanghwamun haechi and Saheonbu insignia)",
+      "publisher": "Weekly Kyunghyang",
+      "url": "https://weekly.khan.co.kr/article/202310271120451"
+    }
+  ],
+  "caption": "An imagined plate: a scaled, one-horned haetae with a curling mane crouches with bulging eyes before two kneeling men in white, in a hall of officials in black gat, a fiery red mountain glowing through the doorway behind."
+}

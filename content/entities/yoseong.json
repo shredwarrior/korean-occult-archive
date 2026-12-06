@@ -1,0 +1,111 @@
+{
+  "id": "yoseong",
+  "name": "Yoseong: Baleful Stars",
+  "ko": "요성 · 혜성 · 백홍",
+  "hanja": "妖星",
+  "class": "cosmic",
+  "subtype": "Celestial omens of disaster",
+  "tagline": "When the broom-star rose, someone at court would die.",
+  "definition": "Yoseong, ‘baleful stars’, are the comets, guest stars and other sky anomalies — including white rainbows piercing the sun or moon — that Korean court astronomers watched for and recorded as Heaven’s warnings of war, rebellion and royal death.",
+  "summary": "Comets, sudden new stars and white bands through the sun were not weather to the Joseon court. They were warnings. Astronomers reported them at once; kings ate less and avoided the throne hall; and at least one young general died because of a comet.",
+  "tradition": "Court astronomy and omen lore",
+  "origin_axis": "impersonal",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "sky",
+  "facts": {
+    "Also called": "Hyeseong (comet, ‘broom star’), salbyeol; gaekseong (guest star)",
+    "Era": "Recorded from Silla to the end of Joseon",
+    "Watched by": "The Gwansanggam, Joseon’s Royal Astronomical Bureau",
+    "Reported anomalies": "Guest stars, comets, tailless and split-tailed comets, meteors, white rainbows, earthquakes",
+    "Portends": "War, rebellion, the fall or death of rulers; harm to queens",
+    "Wards & remedies": "Royal self-reproach: reduced meals, leaving the main hall, amnesties"
+  },
+  "motifs": [
+    "Omens",
+    "Comets",
+    "Kingship",
+    "The sky"
+  ],
+  "sections": [
+    {
+      "heading": "The comet that killed Nam I",
+      "paragraphs": [
+        "In the tenth month of 1468, in the first year of King Yejong, a comet appeared near the Milky Way. The general Nam I, only twenty-six years old, was on duty that night and remarked on it. According to the Academy of Korean Studies’ Sillok dictionary, the official Yu Ja-gwang used the sighting to accuse him of plotting treason, citing a Chinese history that read a white glow in the sky as a sign of a general’s revolt and great war. Nam I was executed.",
+        "The comet did not kill him. The belief about the comet did. In Joseon Korea that distinction did not exist."
+      ]
+    },
+    {
+      "heading": "A broom to sweep away the old",
+      "paragraphs": [
+        "Hyeseong, the Korean word for comet, means ‘broom star’, for its round head and long tail. The same dictionary entry explains that Joseon thinkers generally counted comets among the unlucky guest stars, and that the image of a broom carried a message: the old order swept out to make way for the new. The Encyclopedia of Korean Culture’s entry on guest stars records the ancient Chinese classification that Korean astronomers inherited, in which some guest stars were auspicious and others — comets among them — were yoseong, baleful stars.",
+        "The Joseon scholar-official Kim Ik-ryeom compiled a whole book of them in 1664, Yeokdae yoseongnok, ‘Records of baleful stars through the ages’, listing comet sightings from ancient China onward and the disasters that followed each. His preface says the purpose was to make the ruler reflect and govern better when calamity threatened."
+      ]
+    },
+    {
+      "heading": "White rainbows through the sun",
+      "paragraphs": [
+        "Comets were not the only threat. The Royal Astronomical Bureau, the Gwansanggam, watched thirty-three kinds of sky and earth phenomena continuously, and eight of them had to be reported to the court at once in written bulletins: guest stars, comets, tailless comets, comets with split tails, meteors, a white halo-band through the sun (baekhong-gwanil), a white band through the moon (baekhong-gwanwol), and earthquakes. No original bulletin survives; their text is preserved mostly in the Royal Secretariat’s diary, and a copied register of three comets, including Halley’s in 1759, is held at Yonsei University.",
+        "The white rainbow through the moon was read as a threat to the queen or royal consorts, since the moon stood for them; Chinese histories also read it as the sign of a great army rising. The Sillok records it twenty-eight times. In 1542 King Jungjong told his ministers that a daytime Venus and a white rainbow through the moon both meant war, and ordered military preparations. In 1649 the Office of Special Advisers listed a white rainbow through the moon in the first month of the year among the disasters it used to rebuke the government."
+      ]
+    },
+    {
+      "heading": "The king takes the blame",
+      "paragraphs": [
+        "Heaven’s warnings were addressed to the ruler, so the ruler answered them. The classic responses, cited in the Sillok, were to leave the main throne hall, reduce the royal table and declare amnesties. King Sejo, in 1455, read aloud the story of a Song emperor whose comet vanished the same evening he did these things — and openly doubted whether Heaven could respond so fast.",
+        "Others were less sceptical. The Sillok dictionary notes that Halley’s comet was seen in 1456, the year after Sejo forced the boy-king Danjong from the throne, and that the plot to restore Danjong was uncovered days after it faded; Danjong died later the following year. Halley returned in 1607, visible into September; Gwanghaegun took the throne the following year. The sky kept its own record of the court’s violence, and the court read it."
+      ]
+    }
+  ],
+  "signs": [
+    "A star where there was none before",
+    "A tail spreading from a star like a broom",
+    "A white band through the sun or moon",
+    "An earthquake in the same season"
+  ],
+  "responses": [
+    "Immediate written reports from the Royal Astronomical Bureau",
+    "The king reducing meals and leaving the main hall",
+    "Amnesties",
+    "Accusations and purges in the comet’s wake"
+  ],
+  "nightmare": [
+    "You are the junior astronomer on the night watch, and you have seen it first: a smear of pale light low in the east, with a tail that was not there last night. Your hands are already shaking as you grind the ink. Every word you write will be read aloud in the throne hall before noon.",
+    "You know what happened to the last man who mentioned a comet out loud. You write the position, the length of the tail, the hour. You do not write what you are thinking, which is that the tail points directly at the palace."
+  ],
+  "archive_note": "The Nam I and Danjong connections are presented as they are given in the Sillok dictionary; the reading of the 1456 comet as Heaven’s censure is that source’s interpretation, not a court verdict.",
+  "related": [
+    "bulgae",
+    "imugi",
+    "sal",
+    "mugo"
+  ],
+  "sources": [
+    {
+      "title": "Hyeseong (혜성, 彗星)",
+      "publisher": "Joseon Wangjo Sillok Sajeon (sillokwiki), Academy of Korean Studies",
+      "url": "https://dh.aks.ac.kr/sillokwiki/index.php/혜성(彗星)"
+    },
+    {
+      "title": "Baekhong-gwanwol (백홍관월, 白虹貫月)",
+      "publisher": "Joseon Wangjo Sillok Sajeon (sillokwiki), Academy of Korean Studies",
+      "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EB%B0%B1%ED%99%8D%EA%B4%80%EC%9B%94(%E7%99%BD%E8%99%B9%E8%B2%AB%E6%9C%88)"
+    },
+    {
+      "title": "Gaekseong (객성, 客星)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0001767"
+    },
+    {
+      "title": "Yeokdae yoseongnok (역대요성록)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0036584"
+    },
+    {
+      "title": "Seongbyeon cheukhu danja (성변측후단자)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029330"
+    }
+  ],
+  "caption": "An imagined plate: a broom-tailed comet streaks above dark palace roofs while a kneeling official in a black hat, brush in hand over blank paper, watches it from a stone platform beside an armillary sphere."
+}

@@ -1,0 +1,113 @@
+{
+  "id": "jangsanbeom",
+  "name": "Jangsanbeom",
+  "ko": "장산범",
+  "hanja": "",
+  "class": "yogoe",
+  "subtype": "Mountain mimic",
+  "tagline": "It has learned the voices of people you love.",
+  "definition": "Jangsanbeom is a pale, long-haired creature from a modern Korean urban legend that imitates familiar voices to lure people off the path in the hills of Busan.",
+  "summary": "A white-haired, tiger-like thing said to roam Jangsan in Busan, it calls in the voice of a friend, a parent or a crying child and waits for you to leave the trail. It is an internet-era legend, not an old village tale.",
+  "tradition": "Modern legend",
+  "origin_axis": "animal",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "mountain",
+  "facts": {
+    "Also called": "The ‘Jangsan tiger’ (beom means tiger)",
+    "Era": "Internet era; exact date of first posts uncertain",
+    "Region": "Jangsan, Haeundae district, Busan",
+    "Haunts": "Wooded slopes, hiking trails and the edges of the city",
+    "Appearance": "Pale, white-haired, tiger-like; hard to tell if human or animal",
+    "Wards & remedies": "In the stories: do not answer or follow a voice you cannot see"
+  },
+  "motifs": [
+    "Lures travelers",
+    "Familiar voices",
+    "Internet legend",
+    "Tigers"
+  ],
+  "sections": [
+    {
+      "heading": "A voice from the wrong place",
+      "paragraphs": [
+        "In the voice-mimic versions, a call in the hills sounds familiar enough to follow: a friend, a parent, a child crying, sometimes a woman weeping, or simply the rush of a waterfall where there is no water. The encounter turns when the sound and its apparent source stop making sense together. The voice is in the trees. The person it belongs to is at home, or already dead.",
+        "That is the whole of the creature’s method, and it needs nothing else. It does not have to be seen, chase anyone or break down a door. It only has to sound like someone you would leave the path for."
+      ]
+    },
+    {
+      "heading": "Low to the ground, white in the dark",
+      "paragraphs": [
+        "Most accounts insist that the listener never sees the creature clearly at first. What they remember is the long white hair, pale enough to stand out at night, and the way the thing moves low to the ground like a large cat. Some accounts describe it running unnaturally fast on all fours.",
+        "Folklorist Lee So-yun, studying how the legend circulated, notes that its horror lies partly in being hard to classify as human or animal. Its name says tiger; its hair and its voice say something else. Details vary from teller to teller. Some accounts stress sound over sight, others its speed or its pale coat, and no single version is authoritative. That variation is how a legend looks while it is still being made."
+      ]
+    },
+    {
+      "heading": "The voice you can no longer trust",
+      "paragraphs": [
+        "Although the creature is new, its fears are old. Korean tradition is full of tigers, and of things that call from the mountain. In the Changgwi belief recorded by the National Folk Museum, the ghost of a tiger’s victim calls the next person toward the beast; there, an actual acquaintance calls. In Jangsanbeom stories the listener recognises a voice without being able to trust who is speaking.",
+        "What the legend leaves in the people who repeat it is that doubt. Once you know the story, a familiar voice from the dark is no longer reassuring. It is a question, and answering it wrong is how the stories turn. It is a fear well suited to an age of recorded and transmitted voices."
+      ]
+    },
+    {
+      "heading": "From one post to a swarm of sightings",
+      "paragraphs": [
+        "An article by Lee So-yun for the Korea Heritage Agency traces the legend to a first post on an online horror-story site about a creature near Jangsan, a mountain in Busan’s Haeundae district. Anonymous online communities then gathered sighting reports, and each new testimony made the creature more detailed and more widely known. When exactly the first post appeared is not recorded in that account. The name simply attaches the mountain to beom, a Korean word for tiger, which signals how the creature was first imagined.",
+        "Readers should keep that framing in mind. There is no evidence that Jangsanbeom appears in premodern Korean records or older oral collections, and claims that it is an ancient Busan legend belong to the modern storytelling itself. Tellers sometimes link it to other mountain wonders, and in this archive it sits beside the Golden Pig, another strange animal attached to a specific Korean mountain."
+      ]
+    },
+    {
+      "heading": "Do not answer",
+      "paragraphs": [
+        "Because it is a modern legend, the ‘rules’ are informal and inconsistent. Common advice in retellings is not to answer a familiar voice coming from where that person cannot be, not to leave the trail at night, and to keep moving toward lights and people. None of these are ritual practices; there is no charm, rite or offering against it. The only defence the stories offer is refusal: to hear your own name in a loved one’s voice and keep walking.",
+        "What the legend adds to ordinary caution is a reason. In these stories the danger is not getting lost but being found by something that already knows the sound of home."
+      ]
+    },
+    {
+      "heading": "A legend made online, and on screen",
+      "paragraphs": [
+        "Later an Android app collected accounts, an episode of a horror webtoon series on Naver gave the creature a visual form, and Heo Jung’s 2017 film The Mimic (장산범) carried its voice-mimicry to a national audience. In a 2018 study in the Journal of Korean Oral Literature, Lee So-yun examined how people circulated and reshaped the legend in new media. In that view the Jangsanbeom is genuine folklore of a new kind, assembled in forums and comment threads where anonymous tellers corrected, embellished and argued with each other, much as village storytellers once did around a fire."
+      ]
+    }
+  ],
+  "nightmare": [
+    "Halfway down the Jangsan trail the light goes faster than you expected. Behind you, off the path and up among the pines, your sister calls your name. She uses the nickname nobody else knows. She sounds frightened.",
+    "Your phone is in your hand. Her last message came an hour ago from her apartment across the city: a photo of her dinner. The voice calls again, closer, and lower to the ground than a standing woman’s mouth should be. Something pale moves between the trunks on all fours. You do not answer. You walk toward the lights below, and the voice keeps pace with you through the trees, patient, saying your name exactly the way she does."
+  ],
+  "signs": [
+    "A familiar voice calling from where its owner cannot be",
+    "Weeping or a child’s cry deep in the trees",
+    "A flash of long white hair low to the ground",
+    "Sounds that fall silent when you answer"
+  ],
+  "responses": [
+    "Do not answer or follow an unseen voice, however well you know it",
+    "Stay on lit trails and keep moving toward people",
+    "Report the sighting, as the legend’s own tellers did online"
+  ],
+  "archive_note": "Adaptation idea, not tradition: in this archive’s fiction, the mountain remembers the voice of everyone it takes.",
+  "related": [
+    "changgwi",
+    "golden-pig",
+    "sansin",
+    "layered-spirit"
+  ],
+  "sources": [
+    {
+      "title": "Lee So-yun, 뉴미디어 시대에 등장한 도시괴담 장산범 연구 (2018), Journal of Korean Oral Literature 48 (KCI record)",
+      "publisher": "Korea Citation Index",
+      "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002335450"
+    },
+    {
+      "title": "Lee So-yun, article on the Jangsanbeom legend",
+      "publisher": "Korea Heritage Agency",
+      "url": "https://www.kh.or.kr/brd/board/741/L/menu/740?bbIdx=112291&brdType=R"
+    },
+    {
+      "title": "Changgwi",
+      "publisher": "Encyclopedia of Korean Folk Culture, National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/en/topic/detail/10291"
+    }
+  ],
+  "caption": "An imagined plate: a pale, long-haired creature with tiger-striped limbs crouches in the pines above a hiking trail, mouth wide as if calling, while a lone hiker below holds up a phone, the lights of a coastal city beyond."
+}

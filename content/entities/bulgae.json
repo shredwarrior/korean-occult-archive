@@ -1,0 +1,106 @@
+{
+  "id": "bulgae",
+  "name": "Bulgae",
+  "ko": "불개",
+  "hanja": "",
+  "class": "cosmic",
+  "subtype": "Eclipse-causing fire dogs",
+  "tagline": "A kingdom of darkness sends dogs to eat the sun.",
+  "definition": "Bulgae are fire dogs from Gamangnara, a kingdom of darkness in a Korean folk tale known from modern collections, sent by its king to seize the sun and moon; their bites are eclipses.",
+  "summary": "In a kingdom that has never had light, a king sends his fire dogs to seize the sun and moon. The sun scorches their jaws and the moon freezes their teeth, so every eclipse is a failed bite, and the king never stops sending them.",
+  "tradition": "Oral tradition",
+  "origin_axis": "animal",
+  "disposition": "Ambivalent",
+  "danger": 1,
+  "domain": "sky",
+  "facts": {
+    "Also called": "Fire dogs; the dogs of Gamangnara",
+    "Era": "Known from modern collections; age unknown",
+    "Region": "Korean peninsula; similar eclipse tales across Asia",
+    "Haunts": "The sky, between the dark kingdom and the sun and moon",
+    "Appearance": "Huge, fierce dogs, sometimes glowing like fire",
+    "Wards & remedies": "Noise and drumming during eclipses in some accounts"
+  },
+  "motifs": [
+    "Eclipses",
+    "Fire",
+    "Dogs",
+    "Darkness"
+  ],
+  "sections": [
+    {
+      "heading": "A kingdom without light",
+      "paragraphs": [
+        "In the tale as it appears in modern collections, one of the many heavenly lands is Gamangnara (가막나라, also written 까막나라 in Korean retellings), something like ‘the dark country’. Its name appears to draw on the same root as words for black and pitch-dark, and the tale treats it as a realm with no sun or moon at all. Its people live in perpetual gloom, and their king broods over the light that other worlds enjoy.",
+        "The king keeps great dogs, the bulgae, or fire dogs, the fiercest in his realm. When he decides that his kingdom must have light, he does not ask for it. He sends the dogs to take it."
+      ]
+    },
+    {
+      "heading": "Jaws closing on the sun",
+      "paragraphs": [
+        "In the common telling, the first dog runs to the sun and seizes it in its jaws. The sun is so hot that it burns the dog’s mouth, and the dog has to spit it out and slink home in failure. The king, furious, sends the dog, or another, after the moon instead. The moon is so cold that it numbs and freezes the dog’s teeth, and again it must let go.",
+        "The king never gives up. Again and again he sends his dogs, and again and again they take a bite and are forced to release it. When people on earth see a dark edge creep over the sun, or the moon darken and turn a dull red, they are watching a fire dog’s jaws close: a solar eclipse is a bite on the sun, a lunar eclipse a bite on the moon. The light comes back only when the dog lets go."
+      ]
+    },
+    {
+      "heading": "If one ever held on",
+      "paragraphs": [
+        "Unlike most creatures in this archive, the bulgae are not interested in people. They do not haunt houses or lure travellers. Their danger is cosmic: if one ever succeeded, the world would lose its sun or its moon to a kingdom that has never had either.",
+        "What protects the world in the tale is not a god, a hero or a rite. It is only that the sun is too hot and the moon too cold for any dog to carry. Later retellings, especially picture books for children, like to draw a gentle moral from this: some things cannot be taken by force. Read without that softening, the tale’s ending is open, and it is not reassuring. The king of Gamangnara is still trying, which is why eclipses keep happening."
+      ]
+    },
+    {
+      "heading": "Mouths that eat the light",
+      "paragraphs": [
+        "The idea that an eclipse is an animal devouring the sun or moon is ancient and widespread. Chinese tradition speaks of a heavenly dog (tiangou) eating the sun or moon, and similar beliefs about wolves, dragons or demons swallowing the light are recorded across Asia and beyond. The Korean bulgae tale shares this broad pattern but gives it a distinctive shape: a named dark kingdom, a stubborn king, and dogs defeated by heat and cold.",
+        "How old the Gamangnara version is cannot be said with confidence. It is known mainly from twentieth-century and later collections and retellings, such as Hwang Pae-gang’s English-language Korean Myths and Folk Legends (2006) and the National Folk Museum’s Encyclopedia of Korean Folk Literature (2014), and no premodern record of it has been identified. Readers should treat claims about its antiquity with caution."
+      ]
+    },
+    {
+      "heading": "Drums under a darkening sky",
+      "paragraphs": [
+        "Across East Asia, eclipses were often met with noise to drive off whatever was eating the light. The Joseon court had its own rite, gusingnye (구식례), literally ‘rescuing the eclipsed’: as the light failed, the king and officials in plain white robes faced the sun, incense was lit and drums were beaten for a solar eclipse, with gongs used for a lunar one.",
+        "These state rites drew on Chinese ideas of eclipses as Heaven’s warnings to rulers rather than on the Gamangnara tale; the court was afraid of what the darkness said about the throne, not of dogs. Whether ordinary villagers specifically shouted at the fire dogs is not clearly documented, and should be treated as a plausible folk practice rather than a recorded rule."
+      ]
+    }
+  ],
+  "nightmare": [
+    "At midday the dogs in the village stop barking all at once. The light goes thin and coppery, as if it were coming through smoke, and when you squint up between your fingers there is a black curve biting into the edge of the sun.",
+    "It grows. The birds fall silent in the eaves and your shadow goes strange and sharp on the ground. Somewhere beyond the sky is a country that has never once been light, and its king has sent his dog again, and you can see the jaws closing. In the capital, you have heard, the king will already be standing in white, facing the sun, while the drums beat. You stand in the yard and wait to learn whether, this time, the dog can bear the heat."
+  ],
+  "signs": [
+    "A black bite creeping over the edge of the sun",
+    "The moon darkening and turning a dull red",
+    "Light returning only as the dog lets go"
+  ],
+  "responses": [
+    "Make noise to drive the dog away, in some accounts; village practice is not clearly documented",
+    "Trust the sun’s heat and the moon’s cold: nothing else in the tale stops the dogs",
+    "Formal eclipse rites, as the Joseon court held in white robes with drums and gongs, for its own reasons"
+  ],
+  "archive_note": "Adaptation idea, not tradition: one fire dog never came home from the moon, and has been waiting in the cold ever since for someone to carry it back to Gamangnara.",
+  "related": [
+    "haetae",
+    "imugi",
+    "jeoseung-saja",
+    "bari"
+  ],
+  "sources": [
+    {
+      "title": "Hwang Pae-gang, Korean Myths and Folk Legends (2006)",
+      "publisher": "Jain Publishing",
+      "url": ""
+    },
+    {
+      "title": "Encyclopedia of Korean Folk Literature (2014)",
+      "publisher": "National Folk Museum of Korea",
+      "url": ""
+    },
+    {
+      "title": "Gusingnye (구식례), the court eclipse rite",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0080829"
+    }
+  ],
+  "caption": "An imagined plate: a huge dog of red flame leaps across a smoky sky, jaws closing on the sun, while villagers below beat drums and gongs among thatched roofs crowded with black crows."
+}

@@ -1,0 +1,100 @@
+{
+  "id": "gildal",
+  "name": "Gildal",
+  "ko": "길달",
+  "hanja": "吉達",
+  "class": "akgwi",
+  "subtype": "Spirit in human form",
+  "tagline": "A demon held office at court — until it ran.",
+  "definition": "Gildal is a spirit in the Samguk yusa that took human form and served as an official of King Jinpyeong of Silla, was adopted into a noble family, then turned into a fox and fled, and was hunted down and killed by other spirits on the orders of the half-ghost Bihyeong.",
+  "summary": "Gildal was a goblin-spirit who passed as a man, served the Silla king loyally and slept in a temple gatehouse. One day it became a fox and ran. Its master set the other spirits on it, and they killed it.",
+  "tradition": "Historical legend",
+  "origin_axis": "object",
+  "disposition": "Malevolent",
+  "danger": 2,
+  "domain": "village",
+  "facts": {
+    "Also called": "A dokkaebi or gwi (spirit) in different modern summaries",
+    "Era": "Reign of King Jinpyeong of Silla (579–632)",
+    "Key source": "Samguk yusa, ‘Dohwanyeo Bihyeongnang’",
+    "Haunts": "Gyeongju: the gatehouse south of Heungnyunsa, called Gildal Gate",
+    "Appearance": "A man; in the end, a fox",
+    "Wards & remedies": "A charm-verse naming Bihyeong, posted on doors against spirits"
+  },
+  "motifs": [
+    "Shapeshifting",
+    "Foxes",
+    "Spirits at court",
+    "Charms"
+  ],
+  "sections": [
+    {
+      "heading": "The son of a dead king",
+      "paragraphs": [
+        "Gildal’s story belongs to a stranger one. The Samguk yusa tells of Bihyeong, born to a commoner woman, Dohwa, and the spirit of King Jinji — a king already dead when he came to her. King Jinpyeong raised the child at court and made him a jipsa, a palace official, at fifteen. Every night Bihyeong flew over the walls of Wolseong and went west to the bank of the Hwangcheon river to play with a crowd of gwisin — spirits, goblins, the things of the night. At the king’s order he had them build a stone bridge in a single night, the Ghost Bridge.",
+        "Then the king asked a further question: was there, among those spirits, one that could take human form and help govern?"
+      ]
+    },
+    {
+      "heading": "A demon in office",
+      "paragraphs": [
+        "Bihyeong named Gildal. In the Encyclopedia of Korean Culture’s retelling, the king appointed Gildal a jipsa, and Gildal served with great loyalty. The noble Imjong had no son, so the king had Gildal adopted as Imjong’s heir. Imjong built a gatehouse south of Heungnyunsa temple, and Gildal slept on it every night. People called it Gildal Gate.",
+        "For a time, then, a thing from the riverbank wore a man’s face, held an office, bore a noble family’s name and slept above a temple gate. The records do not say what anyone at court knew."
+      ]
+    },
+    {
+      "heading": "The fox on the road",
+      "paragraphs": [
+        "One day, without explanation, Gildal turned into a fox and fled. Bihyeong sent the other spirits after it, and they caught it and killed it. The text gives no reason for the flight and no account of the killing beyond the fact of it. Whatever it fled from, or toward, the tale does not care to know. A spirit that had been trusted with office had broken ranks, and that was enough.",
+        "What followed was fear. After Gildal’s death, the spirits ran at the mere sound of Bihyeong’s name. The Encyclopedia of Korean Culture’s entry on gwisin treats Gildal as the type-specimen of the ‘strange’ kind of spirit in early Korea — active at night, able to take human shape and change into an animal, possessed of more than human power, harmful rather than worshipped, and driven off only by magic. It sees in it a close ancestor of the later dokkaebi."
+      ]
+    },
+    {
+      "heading": "The verse on the door",
+      "paragraphs": [
+        "The people of Silla turned Bihyeong’s reputation into a ward. They wrote a short verse naming him as the son of the sacred king’s spirit and warning the wandering spirits not to linger, and posted it on their doors. The Encyclopedia of Korean Culture’s entry on this Bihyeongnang charm notes that it was held to be stronger than the image of Cheoyong, and that the tradition fed later folk exorcism and the worship of wood spirits around Gyeongju into the Goryeo period.",
+        "The fear outlived Silla. The same encyclopedia records that people in southern Gyeongju worshipped a wood spirit called Dudoori at Wanggasu, believing the cult went back to Bihyeong, and that the Goryeo military strongmen Choe U and Yi Ui-min were said to rely on such wood-spirit figures. The Joseon-era poet Yi Hak-gyu attacked the cult in verse — a sign that it was still widespread enough to be worth attacking.",
+        "So the only lasting trace of Gildal is the fear of what killed it: a line of writing on a door, meant to remind every other spirit what happened to the one that ran."
+      ]
+    }
+  ],
+  "signs": [
+    "An official whose past no one can trace",
+    "A man who sleeps above a gate rather than in a house",
+    "A fox seen fleeing from where a person should be"
+  ],
+  "responses": [
+    "Posting the Bihyeongnang charm-verse on doors",
+    "Calling on a master of spirits to hunt down a renegade",
+    "Exorcistic charms judged stronger than the image of Cheoyong"
+  ],
+  "nightmare": [
+    "The new official has been kind to you. He remembers your name, he works later than anyone, and he sleeps — everyone knows this — on the platform above the temple gate instead of in his adoptive father’s house. Tonight you pass the gate on your way home and look up.",
+    "The platform is empty. On the road ahead, something low and red-gold is running, and behind it, along the walls, a sound like wind in dry leaves is coming fast. You step into a doorway, and you hear the running stop."
+  ],
+  "archive_note": "",
+  "related": [
+    "dokkaebi",
+    "gumiho",
+    "yeoksin",
+    "bujeok"
+  ],
+  "sources": [
+    {
+      "title": "Gildal (길달, 吉達)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0008523"
+    },
+    {
+      "title": "Bihyeongnang jusa (비형랑주사, the Bihyeong charm)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0077506"
+    },
+    {
+      "title": "Gwisin (귀신)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0007205"
+    }
+  ],
+  "caption": "An imagined plate: a red fox runs along moonlit paving beneath a fortress gatehouse, a rolled mat left on the wall above, as a swarm of clawed, inky shadow-figures pours down the stonework after it."
+}

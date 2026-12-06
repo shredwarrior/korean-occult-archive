@@ -1,0 +1,86 @@
+{
+  "id": "making-a-way-for-the-dead",
+  "number": 3,
+  "title": "Making a Way for the Dead",
+  "ko": "죽은 이의 길을 닦다",
+  "question": "In Korean tradition, what keeps the dead from leaving, and what do the living do to send them on?",
+  "summary": "You move from a haunted guesthouse to a shaman’s rite on an island in the southwest, meeting the dead who cannot leave and the figures who come to take them. By the end you will know why Korean ghosts linger, who escorts the dead, and how a living rite literally washes the road open.",
+  "duration": "10 min",
+  "setting": "Southern Korea across the Joseon centuries and into the present, ending at a mortuary rite on Jindo island.",
+  "how_it_works": "Five stops, each opening with a short second-person scene. A separate section then lays out what the legends and ritual practice actually record, and a single line names what to carry forward.",
+  "stops": [
+    {
+      "entity": "arang",
+      "place": "The magistrate’s guesthouse in Miryang, the first night of a new posting",
+      "title": "A death unaccounted for",
+      "scene": [
+        "You are the new magistrate, and you have heard what happened to the last three. The clerks bowed too low when they showed you this room. You sit up reading because you do not trust yourself to sleep.",
+        "Past midnight the candle flame lies down flat. A young woman is standing at the end of the room, her hair loose, a blade still in her throat. She does not come at you. She waits, as though the question is whether you will stay sitting. You put the book down. You ask her what happened."
+      ],
+      "lore": [
+        "In the Miryang legend, Arang (아랑), named in the local telling as Yun Dong-ok, is killed near Yeongnamnu pavilion and her body hidden. Her death goes unrecorded; her father believes she ran away. Each new magistrate dies after her first-night visit until one listens, identifies the killer and obtains a confession, after which the haunting ends. The story makes the ghost a witness rather than a monster. A shrine to Arang stands beside Yeongnamnu, and Miryang still remembers her in local commemoration."
+      ],
+      "takeaway": "Arang lingers not because she is evil but because her death has not been told, and the haunting ends when someone hears it."
+    },
+    {
+      "entity": "cheonyeo-gwisin",
+      "place": "A roadside outside the village, a damp evening",
+      "title": "The dead who left nothing finished",
+      "scene": [
+        "On the way home you pass a small, unkept mound at the edge of the road, away from the family graves. The woman walking with you lowers her voice and quickens her step.",
+        "That is the girl from the upper house, she says. She died the spring before her wedding. No husband, no children, no one to set out food for her on the anniversaries. When the lamps in the village go out early, or a young man falls sick for no reason, people look this way. You glance back. The grass on the mound is moving, though the evening is still."
+      ],
+      "lore": [
+        "A cheonyeo gwisin (처녀귀신) is the ghost of a woman who died unmarried, sometimes called son-gaksi; tellings also know a male counterpart, the chonggak gwisin or mongdal gwisin. In a society where ancestral rites passed through marriage and descendants, such a death left the spirit outside the system that cared for the dead, and the ghost was thought to carry deep han, accumulated grief and grievance. One recorded response was a posthumous or spirit marriage, arranged to give her a place. Her white-clad, long-haired image owes much to modern film and television."
+      ],
+      "takeaway": "The unmarried dead show that a Korean ghost often lingers because the social road out of life was never completed."
+    },
+    {
+      "entity": "jeoseung-saja",
+      "place": "A house gate on the night of a death",
+      "title": "The messengers come",
+      "scene": [
+        "In another house, an old man has just stopped breathing. Before anyone weeps aloud, his daughter-in-law goes to the gate with a small table. On it she sets three bowls of rice, three pairs of straw sandals and a few coins.",
+        "You ask who it is for. For the ones who have come to take him, she says, and they have a long road. Treat them well, and they will be gentle with him on the way. Standing by the gate, you notice that everyone is careful to keep the path from the door to the street clear."
+      ],
+      "lore": [
+        "Jeoseung saja (저승사자) are messengers of the underworld who come to fetch the dead and escort them before its judges. Traditional mortuary custom set out a sajasang or sajabap, a table of food, straw sandals and money outside the house for them, often in threes, so that they would treat the departing soul kindly. Shamanic narratives name particular messengers, such as Gangnim in some tellings. The pale face, black robe and black gat familiar today come largely from modern television and film, not old iconography."
+      ],
+      "takeaway": "Death in this tradition is a journey with escorts, and the living negotiate its terms with hospitality."
+    },
+    {
+      "entity": "bari",
+      "place": "The edge of the other world, in the shaman’s song",
+      "title": "The princess who guides the dead",
+      "scene": [
+        "The song begins with a king who wanted a son and got a seventh daughter, and threw her away in a box on the water. You hear it sung through the night, verse after verse, in a voice that never hurries.",
+        "Years later, when the king falls ill, his six favoured daughters find reasons not to go for the medicine. The abandoned one goes. You follow her in the song across rivers and through mountains of thorn into the other world, where she labours for its guardian, marries him, and bears his sons before she is given the water. When she comes back, she meets her parents’ funeral on the road."
+      ],
+      "lore": [
+        "Princess Bari (바리공주), or Bari-degi, is the heroine of a long shamanic narrative, the Bari gongju muga, performed in mortuary rites. Versions differ by region and singer, but most keep the core: a rejected seventh daughter journeys to the otherworld, obtains life-restoring water or remedies, and revives her parents. She becomes a deity who guides the souls of the dead, and her story is sung in rites such as Seoul’s jinogwi-gut. The abandoned child becomes the one who knows the road."
+      ],
+      "takeaway": "Bari makes the guide of the dead someone who was herself cast out, which is why she can find the way."
+    },
+    {
+      "entity": "ssitgimgut",
+      "place": "A courtyard on Jindo island, through the night after a funeral",
+      "title": "Washing the road open",
+      "scene": [
+        "On Jindo the rite runs all night under strung lights. The shaman, a woman whose mother did this work before her, sings to the drum and the wailing reed. In the middle of the yard a rolled straw mat dressed in the dead man’s clothes stands upright, standing in for him.",
+        "Near dawn she washes it with a broom dipped in three waters: mugwort, incense and clear. Then a long white cloth is stretched across the yard, and she pushes a small spirit vessel along it from one end to the other, singing the road open. Someone in the family is laughing and crying at the same time."
+      ],
+      "lore": [
+        "Jindo ssitgimgut (진도 씻김굿) is a mortuary rite of Jindo island in South Jeolla, designated a National Intangible Cultural Heritage. Led traditionally by hereditary shamans with musicians, it includes sequences for unknotting a cloth that stands for the dead person’s grievances, washing a spirit effigy, and gil-dakkeum, clearing the road, in which the spirit’s token is moved along a long white cloth. Its aim is to cleanse the dead of han and send them onward, and to give the living a way to grieve together."
+      ],
+      "takeaway": "Ssitgimgut shows the tradition’s answer in action: the living untie, wash and clear, so the dead can go."
+    }
+  ],
+  "conclusion": {
+    "heading": "What the road is made of",
+    "paragraphs": [
+      "You met the dead who stay and the figures who come to take them. Arang stayed because her death was never told. The unmarried dead stayed because the social road, marriage, children and rites, was never completed. The messengers came with a long road ahead and were fed for it. Bari, the cast-out daughter, became the guide who knows that road. And on Jindo you watched a rite that turns all of this into actions: knots undone, a body of straw washed, a cloth stretched out as a path.",
+      "The answer to the question is han and unfinished obligation. In Korean tradition the dead linger when their story, their grievance or their place among the living is left open. The living respond not by banishing ghosts but by finishing what was left undone: listening, marrying, feeding, singing and washing, until the road is clear enough for the dead to walk."
+    ]
+  },
+  "next": ["guarding-the-threshold", "called-off-the-path"]
+}

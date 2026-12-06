@@ -1,0 +1,120 @@
+{
+  "id": "cheonyeo-gwisin",
+  "name": "Cheonyeo Gwisin",
+  "ko": "처녀귀신",
+  "hanja": "處女鬼神",
+  "class": "gwisin",
+  "subtype": "Ghost of an unmarried woman",
+  "tagline": "She died unwed, and she will not let you marry.",
+  "definition": "A cheonyeo gwisin is the ghost of a young woman who died unmarried, believed in Korean folk belief to linger with han and attack the living, above all other marriageable women, so that they too cannot marry.",
+  "summary": "Korean belief held that a woman who died before marriage could become a resentful ghost, son-gaksi or son-malmyeong, who brought illness on girls her own age. Some families buried her upside down in men’s clothing; others enshrined her or married her off in death.",
+  "tradition": "Folk belief",
+  "origin_axis": "human-dead",
+  "disposition": "Malevolent",
+  "danger": 3,
+  "domain": "house",
+  "facts": {
+    "Also called": "Son-gaksi, son-malmyeong, wangsin (as a household spirit)",
+    "Era": "Premodern belief; modern image fixed by mid-20th-century film",
+    "Region": "Nationwide, with local legends such as Saryangdo’s Oknyeobong",
+    "Haunts": "The family house, crossroads graves, places of her death",
+    "Appearance": "Modern image: white mourning dress, long loose black hair",
+    "Wards & remedies": "Crossroads burial, household shrine, posthumous marriage rites"
+  },
+  "motifs": [
+    "Han",
+    "Marriage",
+    "Unfinished lives",
+    "Women’s ghosts"
+  ],
+  "sections": [
+    {
+      "heading": "The bride who never was",
+      "paragraphs": [
+        "In Korean belief the dead who worry the living most are those whose lives were cut off before they were complete. For a woman in a Confucian household, completion meant marriage: joining a husband’s lineage, bearing children, and one day receiving memorial rites from descendants. A girl who died before her wedding had none of these. She belonged to no lineage of her own and had no one obliged to feed her spirit.",
+        "That loss was imagined as han, a knot of grief and grievance that does not dissolve on its own. The Encyclopedia of Korean Culture, under the older name son-gaksi, describes how such a woman was thought to become an evil spirit who chiefly attacked unmarried women of her own age, bringing illness and misfortune so that they, too, could not marry. Her envy was aimed at exactly the girls who might still get what she had been denied."
+      ]
+    },
+    {
+      "heading": "The jar in the corner of the hall",
+      "paragraphs": [
+        "She did her damage inside the family. In one form, called wangsin, the dead daughter was enshrined as a household spirit precisely because she was believed capable of ruining the house. The encyclopedia records a small shelf fixed in a corner of the wooden-floored hall, holding a small earthenware jar or a wooden box as her sacred object; some households kept her instead on furniture such as a mungap document chest.",
+        "The rules around her were strict. New things brought into the house were offered to her first. If a family member left to marry without informing her, serious misfortune was expected. The jealous dead sister was given precedence so that her envy would not fall on the living bride. The house ate, dressed and married on her terms."
+      ]
+    },
+    {
+      "heading": "The peak where brides got down",
+      "paragraphs": [
+        "Places of death kept her too. The encyclopedia cites Oknyeobong on Saryangdo, an island off the south coast, where a young woman tormented by her widowed father’s sexual demands is said to have thrown herself from the peak. Her envy was believed to outlast her. Village brides once stepped down from their palanquins and walked past the mountain’s foot, so that it would not catch them on the way to their weddings.",
+        "She is not the only one. Her male counterpart in belief is the mongdal gwisin, the ghost of a man who died a bachelor, and the two are named together in the rites meant to drive them off."
+      ]
+    },
+    {
+      "heading": "Upside down, in a man’s clothes",
+      "paragraphs": [
+        "Burial was used to contain her. The encyclopedia reports that some families dressed an unmarried daughter in men’s clothing and buried her upside down, so that she would not rise as a son-gaksi. Others buried her beneath a busy crossroads, where the footsteps of passing men would give her some contact with men and ease her han.",
+        "When a ghost was already doing harm, parents could address it directly, after consulting a shaman, with a threatening incantation that calls on the son-gaksi and the mongdal ghost to leave or face punishment, setting out only plain rice and cold water. The tone is not reverent. It is a household ordering one of its own dead out of the house."
+      ]
+    },
+    {
+      "heading": "Married to the dead",
+      "paragraphs": [
+        "The last resort was to give her what she lacked. Posthumous marriage, which Korean dictionaries record as sahon (死婚), joins the spirits of an unmarried woman and an unmarried man, and was often carried out through a shaman’s rite. The encyclopedia notes that parts of Gangwon-do held heojaebi-gut to marry off a maiden or bachelor who had died unmarried. The bride and groom were both already dead; the wedding was held for the safety of the living."
+      ]
+    },
+    {
+      "heading": "How she got her white dress",
+      "paragraphs": [
+        "Today the maiden ghost is instantly recognisable: white sobok mourning clothes, black hair hanging loose over a pale face, sometimes blood at the mouth. That image is much younger than the belief. A 2015 Weekly Kyunghyang feature traced it through cinema: a 1936 film of Janghwa Hongryeon jeon seems to have dressed its ghost in a green jacket and red skirt, while Kwon Cheol-hwi’s 1967 film A Public Cemetery of Wol-ha is widely credited with fixing the sobok-and-long-hair look.",
+        "Joseon-era ghost stories describe wronged women less uniformly; Arang, for instance, appears with a blade in her wound rather than a costume. A 2009 Weekly Kyunghyang feature credits television, above all the series Hometown of Legends (Jeonseorui gohyang), with fixing that 1967 film image in the public mind. The white dress is a twentieth-century costume. The envy underneath it is much older."
+      ]
+    }
+  ],
+  "nightmare": [
+    "Three weeks before your wedding, your cousin falls ill, and then your younger sister. The doctor finds nothing. Your grandmother goes quiet, climbs to the corner of the hall where a small earthenware jar sits on a shelf no one has dusted in years, and asks, very carefully, whether anyone told her about the wedding.",
+    "No one did. That night you wake to the smell of old hemp. Someone is sitting at the foot of your bed, a girl your own age, hair hanging loose over her face. She does not move. She is looking at the wedding clothes folded on the chest, and she is not looking at them kindly."
+  ],
+  "signs": [
+    "Unmarried young women of the household falling ill or losing their marriage prospects",
+    "Misfortune following a wedding the dead daughter was not told about",
+    "Brides stepping down to walk past the place where an unmarried woman died",
+    "In modern accounts, a woman in white with long loose hair over a pale face"
+  ],
+  "responses": [
+    "Bury her dressed in men’s clothing and upside down, so she does not rise",
+    "Bury her beneath a crossroads, where men’s footsteps ease her han",
+    "Enshrine her as wangsin, offer new things to her first and tell her of every marriage",
+    "After consulting a shaman, order her out with plain rice and cold water, or marry her in death"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a household whose shelf-jar has been forgotten through several generations, so that a bride today unknowingly breaks the rule of telling the dead sister first, makes a strong premise for modern horror.",
+  "related": [
+    "arang",
+    "mul-gwisin",
+    "myeongdu",
+    "bari",
+    "dalgyal-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "Son-gaksi (손각시)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0030464"
+    },
+    {
+      "title": "Where did the ‘white mourning dress and long hair’ come from? (Weekly Kyunghyang feature, 2015)",
+      "publisher": "Weekly Kyunghyang",
+      "url": "https://weekly.khan.co.kr/article/201508041855381"
+    },
+    {
+      "title": "Is the Korean female ghost always ‘long hair and white mourning dress’? (Weekly Kyunghyang feature, 2009)",
+      "publisher": "Weekly Kyunghyang",
+      "url": "https://weekly.khan.co.kr/article/200908061549111"
+    },
+    {
+      "title": "Sahon (사혼, 死婚); Mongdal-gwisin (몽달귀신); Cheonyeo gwisin (處女鬼神)",
+      "publisher": "Urimalsaem, National Institute of Korean Language",
+      "url": "https://opendict.korean.go.kr/search/searchResult?query=%EC%82%AC%ED%98%BC"
+    }
+  ],
+  "caption": "An imagined plate: a pale young woman in white, black hair hanging past her waist, stands beside a grave mound and stone marker, watching a lantern-lit wedding palanquin carried past along a moonlit village road."
+}

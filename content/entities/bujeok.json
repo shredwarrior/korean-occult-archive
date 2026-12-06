@@ -1,0 +1,99 @@
+{
+  "id": "bujeok",
+  "name": "Bujeok",
+  "ko": "부적",
+  "hanja": "符籍",
+  "class": "lore",
+  "subtype": "Paper talisman",
+  "tagline": "Red ink on yellow paper, against everything unseen.",
+  "definition": "A bujeok is a Korean talisman of writing, drawings or symbols, traditionally brushed in cinnabar on yellow paper, believed to repel evil and attract good fortune.",
+  "summary": "Brushed in red cinnabar on yellow paper, a bujeok is carried, pasted over a door or burned and drunk. Shamans, monks and fortune-tellers still make them against illness, disaster and bad luck.",
+  "tradition": "Folk belief",
+  "origin_axis": "practice",
+  "disposition": "Protective",
+  "danger": 0,
+  "domain": "house",
+  "facts": {
+    "Materials": "Gyeongmyeon-jusa (cinnabar) on goehwangji or clean yellowish hanji",
+    "Size": "Usually no larger than about 10 by 15 cm",
+    "Made by": "Mudang, Buddhist monks, fortune-tellers and ritual specialists",
+    "Two aims": "Increase blessings, or repel evil and misfortune",
+    "Used by": "Carrying, pasting on doors and walls, burning and drinking the ash",
+    "Common type": "Samjae-bu against the three-year cycle of calamity"
+  },
+  "motifs": [
+    "Talismans",
+    "Writing",
+    "Protection",
+    "Colour"
+  ],
+  "sections": [
+    {
+      "heading": "Paper that works",
+      "paragraphs": [
+        "A bujeok is a slip of paper bearing characters, pictures or symbols that is believed to drive off malign spirits and draw good fortune. The Encyclopedia of Korean Culture divides them by purpose into two broad kinds: those that magnify good things — long life, wealth, children, success in examinations or office, peace in the family — and those that ward off evil and misfortune. The protective kind is by far the more common, and among them the most numerous are byeongbu, charms against particular illnesses.",
+        "The encyclopedia traces the impulse behind them to the magical images people painted on rock and cave walls in prehistory, and notes Chinese influence on character charms and possibly Indian influence on some Buddhist temple charms."
+      ]
+    },
+    {
+      "heading": "Cinnabar and yellow paper",
+      "paragraphs": [
+        "The standard ink is gyeongmyeon-jusa, a fine cinnabar ground and mixed with oil or sugar water; when it was unavailable yeongsa, a medicinal preparation made by boiling mercury, could be substituted. The ideal paper is goehwangji, dyed yellow with pagoda-tree fruit, or else clean yellowish window paper cut no larger than about ten by fifteen centimetres.",
+        "The colours carry the meaning. Yellow is the colour of light, which evil spirits are said to hate. Red, the colour of fire and of life, purifies and expels. The combination is so strongly associated with talismans that a yellow slip with red brushwork reads as a bujeok at a glance."
+      ]
+    },
+    {
+      "heading": "How a talisman is made",
+      "paragraphs": [
+        "According to the procedure described in the encyclopedia, both maker and user must approach the work with a sincere and upright mind. A day is chosen to suit the user’s age; the evening before, both bathe and avoid impurity. On the morning itself the maker washes, puts on clean clothes, faces east, sets out pure water and incense, knocks the implements together three times and recites an incantation before drawing. Once the charm is made, scriptures are read, with the Thousand Hands Sutra recommended before the others.",
+        "Designs range from pictures — animals, human figures, spirals and stair-like mazes — to characters such as sun, moon, light, king and dragon, often crowned by the phrase “by imperial command” (chingnyeong)."
+      ]
+    },
+    {
+      "heading": "Carried, pasted, burned",
+      "paragraphs": [
+        "A bujeok can be folded and carried on the body, pasted on the part of the body that ails, or hung over doors, on walls and on pillars. Illness charms are commonly burned, the ash stirred into water and drunk, sometimes with a spoken spell. One of the best-known types is the samjae-bu, carried during the three-year period of calamity (samjae) that recurs in each person’s life by birth year; a widely used design, the samdumae, shows a three-headed, one-legged hawk, traditionally drawn at the New Year and posted outside the gate."
+      ]
+    },
+    {
+      "heading": "Temples, shamans and shops",
+      "paragraphs": [
+        "Bujeok are made and distributed by mudang, Buddhist temples, fortune-tellers and other specialists. Many temples hand out or sell samjae charms around the start of the year, and shamans prescribe talismans alongside gut rites. Printed and mass-produced charms circulate widely, and talismans have also become souvenirs and design motifs. Their sale has sometimes drawn criticism when vulnerable clients are charged large sums, but small charms in wallets, cars and shops remain an ordinary part of Korean life.",
+        "Attitudes range widely. For some people a bujeok is a serious religious object; for others it is a gift from a grandmother tucked into a suitcase before an exam or a journey, kept more for reassurance than belief. Discarded charms are traditionally burned rather than thrown away, a small sign that even sceptics are reluctant to treat them as mere paper."
+      ]
+    }
+  ],
+  "signs": [
+    "Elements: cinnabar ink on yellow paper",
+    "Elements: characters, spirals, animal figures, the phrase “by imperial command”",
+    "Elements: a chosen day, purification and incantation before drawing",
+    "Elements: consecration by reciting scripture over the finished charm"
+  ],
+  "responses": [
+    "Today: carried in wallets and cars, or pasted above doors",
+    "Samjae charms handed out by temples at the new year",
+    "Prescribed by shamans and fortune-tellers for specific troubles",
+    "Illness charms burned and the ash drunk in water"
+  ],
+  "archive_note": "",
+  "related": [
+    "sal",
+    "dongti",
+    "geumjul",
+    "sonnim",
+    "dokkaebi"
+  ],
+  "sources": [
+    {
+      "title": "Bujeok (부적, 符籍)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0024533"
+    },
+    {
+      "title": "Samjae (삼재, 三災)",
+      "publisher": "Joseon Wangjo Sillok Sajeon, Academy of Korean Studies",
+      "url": "https://dh.aks.ac.kr/sillokwiki/index.php/삼재(三災)"
+    }
+  ],
+  "caption": "An imagined plate: a yellow talisman of red spirals pasted above a lattice paper door, while a shaggy black shape presses clawed hands against the panes; below, an oil lamp, an inkstone, a brush and a dish of red ink."
+}

@@ -1,0 +1,120 @@
+{
+  "id": "sansin",
+  "name": "Sansin",
+  "ko": "산신",
+  "hanja": "山神",
+  "class": "reapers",
+  "subtype": "Wrathful mountain lord",
+  "tagline": "The mountain has a lord, and the tiger answers it.",
+  "definition": "A sansin is the deity of a particular mountain, lord of its slopes and of the communities beneath them, whose favour was kept with rites and whose offence could cost a village its protection.",
+  "summary": "Every mountain can have its own lord, often pictured as a white-bearded elder with a tiger that may be his messenger or the spirit itself. Honoured, it protects; offended — by careless digging, felling or burial — it may withhold that protection.",
+  "tradition": "Folk belief",
+  "origin_axis": "divine",
+  "disposition": "Ambivalent",
+  "danger": 3,
+  "domain": "mountain",
+  "facts": {
+    "Also called": "Sallyeong (산령), Sansillyeong (산신령), Sanwang; the tiger may be called the mountain lord",
+    "Era": "Ancient roots; recorded in early chronicles and still invoked today",
+    "Region": "Throughout Korea; each mountain has its own local lord",
+    "Haunts": "Summits, ridges, village groves and sansingak shrines in temples",
+    "Appearance": "A white-bearded elder with a tiger; some mountains have female spirits",
+    "Wards & remedies": "Offerings before taking from the hills; village rites under strict purity rules"
+  },
+  "motifs": [
+    "Mountains",
+    "Tigers",
+    "Divine punishment",
+    "Village rites"
+  ],
+  "sections": [
+    {
+      "heading": "A lord on every hill",
+      "paragraphs": [
+        "In Korean mountain belief a summit is not empty wilderness. It can have its own lord, and the people living beneath it stand in a relationship with that particular spirit whether they keep it well or not. The Academy of Korean Studies treats mountain worship as one of the core strands of Korean nature belief, alongside reverence for the sky and the heavenly bodies.",
+        "Because Sansin is tied to place, there is no single mountain god to appeal to. The keeper of one valley’s hill is that valley’s guardian, and that valley’s problem. Villages answered to their own mountain at communal rites, and in some regions the village rite itself was understood as a rite for the mountain spirit, blending with the cult of local tutelary deities such as the seonang."
+      ]
+    },
+    {
+      "heading": "The tiger is its instrument",
+      "paragraphs": [
+        "The tiger is the mountain spirit’s most constant companion, and the most frightening thing about it. The Chinese history Hou Han Shu records that the people of Ye sacrificed to the tiger as a god, and later Korean belief could treat the tiger as the mountain spirit itself or as its messenger and mount. The familiar painting, an elder with a long white beard under a pine with a tiger lying beside him, is a portrait of authority over a man-eater.",
+        "That pairing is the mirror of changgwi, in which the tiger is a predator served by the ghost of its own victim. In the shrine the tiger lies quiet because the mountain commands it, and the human-looking figure is the master of the place rather than its prey. The question every hill village lived with was what the mountain would command if it were angered."
+      ]
+    },
+    {
+      "heading": "When the mountain is offended",
+      "paragraphs": [
+        "Folk thinking is blunt about the terms. A guardian that is honoured protects; one that is offended may withhold its protection. Careless digging, felling or burial on a mountain could be linked to dongti, the misfortune that follows disturbing a spirit’s domain: unexplained trouble that arrives after the axe or the spade.",
+        "For the people below the slopes, a mountain without its protection was not an abstraction. It was the same forest, the same ridges and the same tiger, with nothing left standing between the village and any of them."
+      ]
+    },
+    {
+      "heading": "Kings who walked into the hills",
+      "paragraphs": [
+        "Early sources give the mountain lord a human past. The Samguk Yusa closes the story of Dangun, the legendary founder of Gojoseon, by saying that he withdrew into the mountains and became a mountain god. The Silla king Talhae is likewise remembered as becoming a mountain guardian after death. In these tellings kings did not so much die as take up residence above their people.",
+        "The encyclopedia distinguishes these male mountain spirits, who became guardians after death, from female mountain spirits who were divine from the beginning: the Holy Mother of Seondosan in Silla tradition, recorded in the Samguk Yusa; the founding mother associated with Gaya; and the Holy Mother of Jirisan. The old man with the tiger is one face of the mountain among several."
+      ]
+    },
+    {
+      "heading": "Asking leave of the hill",
+      "paragraphs": [
+        "Those who had to take from the mountain asked first. Hunters, charcoal burners and wild-ginseng gatherers are widely described as praying or making small offerings before their work. Village mountain rites were held at fixed times of year, and the officiants were bound by strict purity rules.",
+        "The rite was less thanks than insurance. A guardian kept honoured kept its protection in place; the whole system of offerings, purity and timing existed because the alternative was a mountain that had been slighted and a village left to whatever lived on it."
+      ]
+    },
+    {
+      "heading": "The mountain in the temple",
+      "paragraphs": [
+        "Buddhism did not banish the mountain lord; it gave it a room. Most Korean Buddhist temples have a small hall called a sansingak. The Academy of Korean Studies notes that such halls do not appear in early temples and became common in the Joseon period: the mountain deity was a native spirit unconnected to Buddhism, absorbed first as a protector of the dharma and the temple grounds.",
+        "Because it is not core Buddhist architecture, the building is called a gak, a pavilion, rather than a jeon, a main hall, and some temples fold it into a single samseonggak with the Seven Stars and the Lonely Saint. Ordinary speech still calls the mountain spirit sansillyeong, and in temple halls and mountain shrines the white-bearded elder still sits with the tiger at his feet."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The village let the mountain rite lapse this year; nobody could agree who was clean enough to officiate, and then the season had passed. In autumn you cut pines on the high slope without pouring so much as a cup at the roots. Since then: your father’s cough, the well gone sour, the ox that would not rise.",
+    "Tonight the dogs do not bark. You stand at the edge of the yard and look up at the ridge, and the ridge looks back. Something long and striped moves between the trunks without hurry, the way a servant moves when it has been sent. Above it, deep in the pines, a white beard catches the moonlight."
+  ],
+  "signs": [
+    "A tiger seen or dreamed of near a mountain shrine — the spirit itself, or its messenger",
+    "Unexplained misfortune after felling, digging or burying on the hill without offerings",
+    "A village rite that is, in some regions, the mountain’s own rite, and cannot be skipped lightly"
+  ],
+  "responses": [
+    "Making a small offering before hunting, gathering or building on the mountain",
+    "Holding the village mountain rite at its fixed time, with purified officiants",
+    "Treating digging, felling and burial on the hill as trespass that could bring dongti"
+  ],
+  "archive_note": "Adaptation ideas, not tradition: a mountain lord that actively sends its tiger against a village that neglected its rites is an adaptation premise; the tradition records only that an offended guardian may withhold its protection. The idea that corrupted celestial or mountain gods become bloodline-ending sal or dongto belongs to this archive’s fictional cosmology.",
+  "related": [
+    "dongti",
+    "changgwi",
+    "pungsu",
+    "golden-pig",
+    "jangsanbeom",
+    "seongju"
+  ],
+  "sources": [
+    {
+      "title": "산신신앙 (Mountain-spirit belief)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026270"
+    },
+    {
+      "title": "산신각 (Mountain-spirit shrine)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026265"
+    },
+    {
+      "title": "Samguk Yusa (Memorabilia of the Three Kingdoms)",
+      "publisher": "Iryeon, Goryeo period; various modern translations",
+      "url": ""
+    },
+    {
+      "title": "삼성각 (Three-sages shrine)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026651"
+    }
+  ],
+  "caption": "An imagined plate: a white-bearded elder with a staff sits beneath a pine on a ridge of cut stumps, a tiger crouched at his side with glowing eyes fixed on the lit village in the mist below."
+}

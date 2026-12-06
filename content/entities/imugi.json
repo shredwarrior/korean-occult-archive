@@ -1,0 +1,114 @@
+{
+  "id": "imugi",
+  "name": "Imugi",
+  "ko": "이무기",
+  "hanja": "",
+  "class": "yogoe",
+  "subtype": "Serpent awaiting dragonhood",
+  "tagline": "A thousand years under black water, curdling into spite.",
+  "definition": "An imugi is a great serpent of Korean folklore that must lie for long years in deep water, or win a wish-granting pearl, before it can become a dragon, and that turns spiteful and destructive when it fails.",
+  "summary": "A giant serpent waits out centuries at the bottom of a pool for one chance to rise as a dragon. Tales dwell on its failures, and a thwarted imugi is remembered for its spite, for breached dikes and for skies that burn instead of rain.",
+  "tradition": "Folk belief",
+  "origin_axis": "animal",
+  "disposition": "Ambivalent",
+  "danger": 2,
+  "domain": "water",
+  "facts": {
+    "Also called": "Isimi (이시미, dialect); a drought-bringing one, kkwangcheori (꽝철이), in Gyeongsang",
+    "Era": "Folk belief and tales recorded into the 20th century",
+    "Region": "Nationwide; attached to particular pools, lakes and waterfalls",
+    "Haunts": "Deep pools, lakes, rivers, under waterfalls",
+    "Appearance": "A vast, hornless serpent; dragon-like but incomplete",
+    "Wards & remedies": "Respect for its pool; rites for rain and calm water"
+  },
+  "motifs": [
+    "Transformation",
+    "Water",
+    "Dragons",
+    "Yeouiju"
+  ],
+  "sections": [
+    {
+      "heading": "Something at the bottom of the pool",
+      "paragraphs": [
+        "In Korean belief the dragon (yong, 용) is a lord of water and weather, bringing rain to fields and authority to kings. The imugi is what comes before: a great serpent with the potential to become a dragon that has not yet earned it. Folk accounts commonly say it must spend a thousand years in the water, though the number varies (the National Folk Museum records a belief in a hundred), and only then may it ascend.",
+        "For all that time it lies in the dark of a pool, a lake, a river or the plunge basin under a waterfall, waiting. The word imugi is native Korean rather than Sino-Korean, and it covers a range of large serpent beings. Some tellings treat it simply as a huge, long-lived snake; others make it a dragon in waiting, with its own pool and its own fate. In dialect it is also called isimi."
+      ]
+    },
+    {
+      "heading": "Storm, waterspout, pearl",
+      "paragraphs": [
+        "A common motif links ascension to the yeouiju (여의주), the wish-fulfilling jewel that dragons in East Asian art often clutch or chase. In these tellings an imugi that obtains a yeouiju can become a dragon, which makes the pearl both a prize and a source of conflict. Other tellings require no jewel, only endurance and the right moment, often a great storm.",
+        "Ascension is violent. The serpent rises from its pool on wind and rain, so that a sudden storm, a waterspout or a column of cloud standing over a lake could be read as something enormous leaving the water. A pool that never dries, and that villagers will not go near, is the other sign: something is still down there, waiting for its weather."
+      ]
+    },
+    {
+      "heading": "Seen at the wrong moment",
+      "paragraphs": [
+        "Many imugi tales are about failure. Folk belief holds that if a person witnesses the moment of ascent, the serpent must go back into the water, and tales often have it fail because of human interference. In one recorded legend from Jangsan-myeon in Sinan County, a village girl shouts that a dragon is rising, and it falls back as an imugi that strands her on an islet for the rest of her life.",
+        "Centuries of waiting are lost in a moment, and the punishment falls on the witness. The pool or rock left behind becomes the place local people point to. The motif makes the human onlooker dangerously powerful: a glance or a cry from a passer-by can undo a thousand years, and the thing that was undone does not forget."
+      ]
+    },
+    {
+      "heading": "What a failed dragon leaves behind",
+      "paragraphs": [
+        "A failed or embittered imugi is dangerous. Proverbs speak of the spite of a serpent that never became a dragon, even of one that breaches the river dikes. In Gyeongsang a flying serpent called kkwangcheori is said to fill the sky with fire as it passes, so that no rain falls and drought follows.",
+        "Flood from below, fire from above, fields that crack and fail: these are the marks the tradition attributes to a powerful being left unsatisfied. Here, as with many Korean water spirits, the danger is not that the creature hates people from the start, but that its long hunger for the sky curdles when it is denied."
+      ]
+    },
+    {
+      "heading": "Pools with names",
+      "paragraphs": [
+        "Countless Korean places carry stories of a resident imugi or a dragon’s ascent, which is why names such as Yongso (dragon pool) and Yongchu (dragon waterfall) are so common. These local legends usually explain a striking feature of the landscape and the respect it was owed: villagers might avoid fouling a pool, leave offerings there, or pray at it for rain in a dry year. The bargain is simple. Keep its water clean and undisturbed, and do not be the one who looks up at the wrong moment.",
+        "The imugi also overlaps with the giant serpents of other Korean tales, including snakes that repay kindness or take revenge, and serpents that marry humans. How far all of these count as imugi depends on the teller."
+      ]
+    },
+    {
+      "heading": "The imugi on screen",
+      "paragraphs": [
+        "Modern audiences know the imugi best through the 2007 fantasy film D-War, in which rival imugi compete for the yeouiju, and through dramas and webtoons that borrow the waiting serpent as a figure of thwarted ambition. In everyday Korean the old proverb ‘a serpent that failed to become a dragon keeps only its spite’ still describes a frustrated, ill-natured person. It is a fair summary of how the folklore sees the creature itself."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The pool below the falls is black even at noon, and your grandmother has told you never to wash there. Today the sky goes green, the wind turns the rain sideways, and from the path you see the water stand up out of the pool like a pillar. Inside it something long and pale is climbing, coil over coil.",
+    "You do not mean to shout. The sound is out of you before you can stop it. The column breaks. Something vast falls back into the water, and the pool goes flat and still, and you understand that it has waited a thousand years, that it will have to wait again, and that it heard who made it wait."
+  ],
+  "signs": [
+    "A pool that never dries and that villagers avoid",
+    "A sudden storm or waterspout over a lake",
+    "A pool where a fallen serpent is said still to lie",
+    "Drought and a burning sky blamed on a creature that failed to rise"
+  ],
+  "responses": [
+    "Keep a serpent’s pool clean and undisturbed",
+    "Pray or hold rites for rain at the pool in dry years",
+    "Do not watch or cry out at a serpent rising from its pool"
+  ],
+  "archive_note": "Adaptation idea, not tradition: an imugi that has waited a thousand years and only needs one person to name it correctly, and so begins calling witnesses down to its pool.",
+  "related": [
+    "gumiho",
+    "mul-gwisin",
+    "pungsu",
+    "golden-pig",
+    "bulgae"
+  ],
+  "sources": [
+    {
+      "title": "Yong (용, Dragon)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0039355"
+    },
+    {
+      "title": "Imugi (이무기)",
+      "publisher": "Encyclopedia of Korean Folk Culture, National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/topic/detail/10415"
+    },
+    {
+      "title": "Sinan-gun (신안군), local legends",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Contents/Item/E0033161"
+    }
+  ],
+  "caption": "An imagined plate: a vast pale, hornless serpent coils upward through a roaring waterfall in the rain, jaws open toward a glowing orb in the clouds, while a small figure in a straw cape and hat watches from a cliff path."
+}

@@ -1,0 +1,106 @@
+{
+  "id": "golden-pig",
+  "name": "The Golden Pig",
+  "ko": "금돼지",
+  "hanja": "金豚",
+  "class": "yogoe",
+  "subtype": "Abducting mountain animal",
+  "tagline": "It takes the magistrates’ wives into the rock.",
+  "definition": "The Golden Pig is a cave-dwelling beast of Korean legend that carries women off into the mountain and is credited, in some tellings, with fathering the Silla scholar Choe Chiwon on one of its captives.",
+  "summary": "In Munchang the wives of new magistrates keep vanishing, until one husband follows a silk thread into the rocks and finds a golden pig. His wife comes back pregnant, and the child, abandoned as the beast’s son, is said to become the scholar Choe Chiwon.",
+  "tradition": "Oral tradition",
+  "origin_axis": "animal",
+  "disposition": "Malevolent",
+  "danger": 3,
+  "domain": "mountain",
+  "facts": {
+    "Also called": "Geumdwaeji; the golden boar",
+    "Era": "Set in Silla (Choe Chiwon, b. 857); written tale usually dated to early Joseon",
+    "Region": "Literary tale set in Munchang; oral account from Boeun, North Chungcheong",
+    "Haunts": "Mountain caves and hollows",
+    "Appearance": "A great pig or boar with golden bristles",
+    "Wards & remedies": "Something of the deer, in oral and popular tellings; a thread to track it"
+  },
+  "motifs": [
+    "Ancestry",
+    "Mountains",
+    "Abduction",
+    "Animal fathers"
+  ],
+  "sections": [
+    {
+      "heading": "The vanishing wives of Munchang",
+      "paragraphs": [
+        "In the Encyclopedia of Korean Culture’s summary of the tale, Choe Chung is appointed magistrate of Munchang, a post where the wives of new magistrates keep disappearing. Wife after wife has gone, taken from the official residence itself. Choe Chung ties a silk thread to his own wife’s wrist. When she too vanishes, he follows the thread uphill to a crevice in the rocks behind the hill, and finds the golden pig that has been taking the women.",
+        "The story is best known from an anonymous narrative called Choe Goun jeon (최고운전, The Tale of Choe Goun), which tells the life of the Silla scholar Choe Chiwon with a supernatural beginning. The encyclopedia dates it to before the sixteenth century and files it under early Joseon, while noting scholarly estimates that range from late Goryeo to the seventeenth century."
+      ]
+    },
+    {
+      "heading": "A thread into the rock",
+      "paragraphs": [
+        "The tale does not linger on how the pig takes its captives, only on the fact that they are gone, and that even a magistrate’s household could not keep them. Its hunting ground is the mountain: caves, hollows and rock crevices within reach of a town, where golden bristles might be glimpsed in the dark.",
+        "The thread is the one thing that cuts through that silence. It is a husband’s precaution, tied before the loss, and it turns an abduction that had left no trace into a trail that leads straight to the lair."
+      ]
+    },
+    {
+      "heading": "Rescued already pregnant",
+      "paragraphs": [
+        "In the literary tale the husband kills the golden pig and brings his wife home. She is already pregnant. When the child is born, the father suspects he is the pig’s son and abandons him. In the literary tale a heavenly maiden comes down to protect the infant and a heavenly scholar teaches him to read, and he grows into a prodigy whose learning amazes even the Chinese court.",
+        "Choe Chiwon (857–after 908) was a real Silla scholar who passed the civil examinations in Tang China as a young man and became one of the most celebrated writers in Korean history. A monstrous father explains a talent that seems more than human, but it also marks the child as an outsider, cast out by his own family at birth. That fits his historical reputation: a man of enormous ability whose career in Silla stalled and who withdrew to wander among mountains and temples. Later Korean storytellers made him a Daoist immortal who never died."
+      ]
+    },
+    {
+      "heading": "Who holds the knife",
+      "paragraphs": [
+        "Tellings disagree about who kills the beast. In many oral and popular versions the captive wife herself coaxes the pig into revealing what it fears, and the answer involves something of the deer: popular summaries name deerskin, some instead name the skin of a white horse or a sheep. On March 20, 2015, collectors in Boeun, North Chungcheong Province, asked Noh Yeong-il how the local mountain Geumdansan got its name. He answered that a golden pig once lived there, that it feared deer, and that the captive wife killed it with a knife hafted in deer horn; elders had told him that the scholar Choe Chiwon was the animal’s son, and he placed Choe’s studies at Sinseonbong, a nearby peak. The published transcript in the Academy of Korean Studies oral literature collection preserves his hesitations and laughter.",
+        "The literary tale survives in literary Chinese versions and later Korean-script adaptations, and details differ between manuscripts and retellings. Its Silla setting should not be confused with its date of writing: nothing in Silla-era sources records a golden pig."
+      ]
+    },
+    {
+      "heading": "Thread and deer horn",
+      "paragraphs": [
+        "No rite or charm against the Golden Pig is recorded. What defeats it in the tales is preparation and nerve: a thread tied before the loss, and a captive who learns her captor’s weakness from inside its lair and turns the deer it fears against it. The cave episode also resembles a widespread Korean tale-type in which a monster carries women off to an underground realm and a hero follows to rescue them. That resemblance is a comparison readers and scholars draw; the Golden Pig tale itself does not explain its own meaning."
+      ]
+    },
+    {
+      "heading": "Two trails into the mountain",
+      "paragraphs": [
+        "In this archive the Golden Pig sits beside the Jangsanbeom, the modern mountain mimic. The two have nothing to do with each other historically; one is a centuries-old literary and oral legend, the other an internet-era story. What they share is an older Korean sense that mountains hide animals with intentions toward people, and that the way into those mountains is easy to find and hard to come back from."
+      ]
+    }
+  ],
+  "nightmare": [
+    "Your husband tied the silk thread to your wrist himself the night he took the post, and laughed at his own fear. You wake on cold stone in the dark of the mountain, in the smell of an animal den, with something enormous breathing beside you, its bristles catching what little light comes through the crevice like wire of gold.",
+    "There is no one else here now. You do not ask what became of the others. Instead, night after night, you lie very still and ask it, softly, what in the world it fears. The thread is still on your wrist. Somewhere behind you it runs out through the rock, downhill, toward the town."
+  ],
+  "signs": [
+    "Women vanishing from an official residence, one after another",
+    "A thread or trail leading uphill into a crevice in the rocks",
+    "Golden bristles glimpsed in a mountain hollow"
+  ],
+  "responses": [
+    "Tie a thread to a loved one to track where she is taken",
+    "Learn the creature’s weakness from inside its lair",
+    "Turn the deer it fears against it, in oral and popular tellings"
+  ],
+  "archive_note": "",
+  "related": [
+    "jangsanbeom",
+    "sansin",
+    "imugi",
+    "gumiho"
+  ],
+  "sources": [
+    {
+      "title": "Oral account of the Golden Pig and Choe Chiwon, Boeun (Korean Oral Literature collection)",
+      "publisher": "Academy of Korean Studies",
+      "url": "https://kdp.aks.ac.kr/inde/gubi?id=POKS.GUBI.GUBI.2_27096"
+    },
+    {
+      "title": "Choe Goun jeon (The Tale of Choe Goun)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0057190"
+    }
+  ],
+  "caption": "An imagined plate: a huge golden-bristled boar sleeps in a cave beside spattered blood, an embroidered shoe and scattered hairpins, while a young woman sits near the moonlit cave mouth holding a thin thread that trails across the floor."
+}

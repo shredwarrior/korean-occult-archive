@@ -1,0 +1,51 @@
+Korean Occult Archive — v2
+===========================
+
+Run locally
+  node build.cjs
+  py -m http.server 8000 --bind 127.0.0.1 --directory dist
+  open http://localhost:8000/
+
+Deploy: upload the contents of dist/ to the domain root (links are root-relative).
+
+Layout of the project
+  content/            All writing, as JSON (edit here, then rebuild)
+    SCHEMA.md         Field reference + editorial rules (tradition vs. legend vs. fiction)
+    classes.json      The 7 classes, axes (origin / temperament / domain), glossary
+    entities/*.json   30 entries
+    journeys/*.json   4 guided journeys
+  static/             Copied verbatim into dist/
+    css/site.css      One stylesheet, WordPress-style class names
+    js/site.js        Menu, archive filters, sortable table, journey stepper
+    js/valley.js      The three.js 3D map (WebGL)
+    img/, vendor/     Plates, map sprites, three.js
+  build.cjs           Generator: templates for every page type + procedural talismans
+  dist/               Generated site (do not edit by hand)
+  legacy/             The v1 prototype, kept for reference
+
+Page templates (in build.cjs) and their WordPress equivalents
+  shell()            header.php + footer.php   (.site-header / .site-content / .site-main / .widget-area / .site-footer)
+  home               front-page.php
+  /archive/          archive.php               (static cards, JS filtering is an enhancement)
+  /entries/<id>/     single.php                (main column + sidebar widgets: plate, infobox)
+  /classification/   page-classification.php
+  /classification/<class>/  taxonomy.php / category.php
+  /journeys/<id>/    single-journey.php        (sophisticated: chaptered stepper)
+  /map/              page-map.php              (sophisticated: full-bleed WebGL)
+  about, sources, privacy, journal → page.php / single.php
+
+AdSense
+  Ad slots are already placed (leaderboard, in-content after section 2, sidebar).
+  They render as dashed placeholders. In build.cjs set SITE.ads.enabled = true and
+  fill in client + slot ids; the loader script and <ins> tags are emitted
+  automatically. A privacy-policy template lives at /privacy/ (review before launch).
+  Also set SITE.url for canonical / Open Graph tags.
+
+Plates (illustrations) — OpenAI Responses API + Batch API
+  Key: OPENAI_API_KEY in .env (git-ignored). Prompts: content/image-prompts.json.
+  py tools/plates.py one <id>                     render one plate now (test a prompt)
+  py tools/plates.py submit [ids...]              queue all unrendered plates as one Batch job
+  py tools/plates.py collect                      save plates from finished batches
+  py tools/plates.py refine <id> "<instruction>"  iterate on a plate in the same Responses thread
+  py tools/plates.py history <id>                 see a plate's prompt/refinement chain
+  Then: node build.cjs. Old art is kept in static/img/legacy/ and static/img/versions/.

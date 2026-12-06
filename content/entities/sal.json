@@ -1,0 +1,119 @@
+{
+  "id": "sal",
+  "name": "Sal",
+  "ko": "살",
+  "hanja": "煞",
+  "class": "sorcery",
+  "subtype": "Malign influence",
+  "tagline": "No face, no name — only a direction it kills from.",
+  "definition": "Sal is a Korean term, its character used interchangeably with 殺 (“to kill”), for a harsh, invisible influence that injures people, living things or objects, found in shamanic practice, geomancy, fortune-telling and everyday speech.",
+  "summary": "Sal is killing-force without a body. It rises from a funeral, a grave site, an ill-omened direction or the hour of one’s birth, and settles on a person. A grave on the wrong ground was said to bring disaster within a hundred days.",
+  "tradition": "Folk belief",
+  "origin_axis": "impersonal",
+  "disposition": "Neutral",
+  "danger": 2,
+  "domain": "body",
+  "facts": {
+    "Also written": "殺 (to kill), interchangeable with 煞 in older Chinese usage",
+    "Kind": "Impersonal harmful influence, not a spirit with a story",
+    "Contexts": "Shamanism, pungsu, saju fortune-telling, everyday speech",
+    "Common types": "Sangmun-sal, judang-sal, geup-sal; in saju, yeokma-sal and dohwa-sal",
+    "Remedies": "Salpuri and sangmun-puri rites, avoidance, talismans",
+    "Everyday idiom": "“Sal-i kkida” — sal has settled on someone"
+  },
+  "motifs": [
+    "Fate",
+    "Directions",
+    "Death pollution",
+    "Fortune-telling"
+  ],
+  "sections": [
+    {
+      "heading": "The character that means “to kill”",
+      "paragraphs": [
+        "Sal is one of the most pervasive and least visible ideas in Korean folk belief. The Encyclopedia of Korean Culture describes it as a harsh, fierce influence that harms people, creatures and things — something close to an evil spirit, but with no face, no name and no story. A ghost wants something and can be bargained with. Sal wants nothing. It strikes.",
+        "Its origins are not fully clear. In Chinese usage the characters 殺, “to kill,” and 煞 were treated as interchangeable, and 煞 came to mean malevolent spirits and inauspicious directions. These ideas likely reached Korea with geomancy and Daoist lore, probably by early Goryeo, and Korean shamanism absorbed them in a looser sense: harm in the air, waiting for someone to walk into it."
+      ]
+    },
+    {
+      "heading": "Carried home from the funeral",
+      "paragraphs": [
+        "Sal developed along three tracks — shamanism, pungsu (geomancy) and general folk usage — and shamanic tradition names it by the occasion that releases it. Sangmun-sal (喪門煞) spreads outward from the place or direction of a death and clings to those who come to mourn; a person can attend a funeral and bring the death home on their clothes.",
+        "Judang-sal gathers at the opening of a gut, the shaman’s rite. The encyclopedia lists eight spots in a house where one may be struck by it, and participants keep clear of them while it is being driven out. Geup-sal is the plainest of all: sudden, violent misfortune, arriving without warning."
+      ]
+    },
+    {
+      "heading": "Three hundred kinds of killing ground",
+      "paragraphs": [
+        "Geomancy keeps a longer and colder catalogue — the encyclopedia mentions some three hundred types of sal. Mugi-sal, hwangcheon-sal and paryo-sal are counted among the weightiest. Site a grave on ground touched by one of them, the belief ran, and disaster would follow within a hundred days. The dead were laid down to rest; the living paid for the choice of hillside."
+      ]
+    },
+    {
+      "heading": "Written into the birth chart",
+      "paragraphs": [
+        "In saju, “four pillars” fortune-telling based on the year, month, day and hour of birth, sal names patterns read from the chart. They come from the Chinese astrological system of auspicious and inauspicious stars rather than from shamanic practice, and readers differ in how they compute and weigh them. Here sal is not caught. It is born with you.",
+        "Yeokma-sal (驛馬煞, the “post-horse” sal) marks a life of restless wandering. Dohwa-sal (桃花煞, the “peach-blossom” sal) is defined by the Standard Korean Language Dictionary as a woman’s ill fate of not keeping to one husband — widowhood, or many men. Baekho-sal or baekho-daesal, the “white tiger,” is read as a sign of sudden, bloody misfortune, and wonjin-sal (元嗔煞) as an unexplained hatred between husband and wife, which is why it is checked when matching couples. Modern readers often soften yeokma and dohwa into neutral or even favourable signs, of mobility or charm; that is a modern gloss."
+      ]
+    },
+    {
+      "heading": "Shooting at nothing: salpuri",
+      "paragraphs": [
+        "Because sal is a knot of harm, the remedy is to puda — to untie it and cast it out. The salpuri rite recorded in the Encyclopedia of Korean Culture is a short preventive ritual performed by a female shaman, often on the afflicted person’s birthday. She sets food and bowls of grain in the courtyard, makes a bow from a peach branch and, chanting, shoots arrows tipped with buckwheat cake outward at something no one can see. In another form the afflicted person wears a winnowing basket painted with a face, and the rite ends only when the sal is declared caught.",
+        "Sangmun-sal has its own remedy, sangmun-puri, once performed by shamans and sometimes by blind scripture reciters. Otherwise people avoided ill-omened days and directions, and carried bujeok talismans against what they could not see coming."
+      ]
+    },
+    {
+      "heading": "The dance and the idiom",
+      "paragraphs": [
+        "The word survives most famously in salpuri-chum, the solo dance with a long white scarf. Its roots are traced to dances in shamanic rites, but the name became established through stage performances in the 1930s, associated with the dancer Han Seong-jun, and it is now performed as traditional dance rather than exorcism. The older fear lingers in an idiom: sal-i kkida, “sal has settled on him,” said of someone dogged by one disaster after another — though the encyclopedia notes it is heard less often now."
+      ]
+    }
+  ],
+  "nightmare": [
+    "You only went to pay your respects. You bowed at the mourning table, ate the funeral rice, walked home in the dark the way everyone walks home. Three days later your son falls from the roof he has climbed a hundred times. Five days later the ox will not stand.",
+    "The shaman comes on your birthday. She sets bowls of grain in the courtyard and bends a bow of peach wood, and she does not look at you while she chants. She looks past your shoulder, at the gate, at the empty dark beyond the wall. Then she draws, and looses, and the little arrow of buckwheat cake flies at something standing there that you cannot see — and you realise it has been standing there, facing you, since the funeral."
+  ],
+  "signs": [
+    "Illness or a run of deaths after attending a funeral (sangmun-sal)",
+    "Disaster within a hundred days of a burial on ill-omened ground",
+    "A fortune-teller finding a killing sal written in one’s birth chart",
+    "Accident after accident — sal has “settled” on someone"
+  ],
+  "responses": [
+    "A salpuri rite: peach-branch bow, buckwheat-cake arrows shot at the unseen",
+    "Sangmun-puri after contact with death",
+    "Avoiding ill-omened days, directions and grave sites",
+    "Carrying or posting a bujeok talisman"
+  ],
+  "archive_note": "",
+  "related": [
+    "dongti",
+    "pungsu",
+    "bujeok",
+    "geumjul",
+    "ssitgimgut"
+  ],
+  "sources": [
+    {
+      "title": "Sal (살, 煞)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026407"
+    },
+    {
+      "title": "Salpuri (살풀이)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026422"
+    },
+    {
+      "title": "Dongti (동티)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0016838"
+    },
+    {
+      "title": "Standard Korean Language Dictionary (entries 역마살, 도화살, 원진살)",
+      "publisher": "National Institute of Korean Language",
+      "url": "https://stdict.korean.go.kr/"
+    }
+  ],
+  "caption": "An imagined plate: a woman in white with a red sash draws a bow in a moonlit courtyard, aiming over the stone wall at a churning mass of darkness, while her family huddles under the eaves among bowls of grain."
+}

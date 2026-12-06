@@ -1,0 +1,101 @@
+{
+  "id": "yeogwi",
+  "name": "Yeogwi",
+  "ko": "여귀",
+  "hanja": "厲鬼",
+  "class": "gwisin",
+  "subtype": "Plague-bringing dead",
+  "tagline": "The unburied, the unfed — and the epidemic behind them.",
+  "definition": "Yeogwi are the ghosts of people who died unjust or violent deaths or left no descendants to feed them, believed in Korea to gather resentment and release it as epidemics, and appeased by the Joseon state at yeodan altars across the country.",
+  "summary": "The murdered, the drowned, the starved, the hanged, the war dead and the childless: Joseon listed them by category. Unfed, their resentment became plague, and the state built altars in every county to feed them three times a year.",
+  "tradition": "State ritual and folk belief",
+  "origin_axis": "human-dead",
+  "disposition": "Malevolent",
+  "danger": 5,
+  "domain": "village",
+  "facts": {
+    "Also called": "Musa gwisin (spirits without offerings); yeoyeoksin, yeokbyeongsin (plague spirits)",
+    "Era": "Concept and state rite adopted in early Joseon; belief in wronged dead far older",
+    "Made by": "Violent, unjust or lonely deaths; dying without descendants",
+    "Brings": "Epidemics — yeoyeok, measles and ‘strange diseases’ — and drought",
+    "Haunts": "Whole villages and counties rather than single houses",
+    "Wards & remedies": "Yeoje rites at yeodan altars three times a year; emergency rites in outbreaks"
+  },
+  "motifs": [
+    "Plague",
+    "Bad deaths",
+    "The unfed dead",
+    "State ritual"
+  ],
+  "sections": [
+    {
+      "heading": "A census of the bad dead",
+      "paragraphs": [
+        "Most ghosts in Korean tradition are individuals with a story. Yeogwi are a category — almost a census. The Joseon state, when it set out whom its plague rites were for, listed the kinds of dead that became them. In the summary given by the National Folk Museum’s Encyclopedia of Korean Folk Beliefs, the list includes people killed by spear or sword, by water, fire or bandits; those robbed or oppressed, or whose wives were taken; those wrongly punished; those killed in disasters or epidemics, or by wild beasts and venomous insects; the frozen and the starved; the war dead; those who hanged themselves in despair; those crushed by collapsing walls or houses; women who died in childbirth; the lightning-struck; those who fell from heights; and those who died with no descendants to make offerings to them.",
+        "Read as a list, it is a map of everything that could kill a person in Joseon Korea. Every item on it was also believed to come back."
+      ]
+    },
+    {
+      "heading": "How grievance becomes plague",
+      "paragraphs": [
+        "According to the encyclopedia, yeogwi were thought to accumulate wongi (怨氣), the breath of resentment, out of their suffering, injustice and loneliness. That resentment broke the harmony that held a community together, and what came through the break was disease and calamity. This is why yeogwi were also called yeoyeoksin and yeokbyeongsin — plague spirits.",
+        "The diseases laid at their door were community catastrophes rather than private illnesses: yeoyeok epidemics, measles, eruptive fevers and the ‘strange diseases’ the records call goejil. They were blamed for drought as well. A wave of death in a district was, in this logic, the district’s unfed dead collecting."
+      ]
+    },
+    {
+      "heading": "Altars in every county",
+      "paragraphs": [
+        "The answer was administrative. The Joseon state built yeodan (厲壇), altars for the yeogwi, in the capital and in the provinces; by early Joseon they were a standard part of county ritual alongside the altars of the soil and grain and of the city god. Yeoje rites were held three times a year, at Cheongmyeong, on the fifteenth of the seventh month and on the first of the tenth. When an epidemic broke out suddenly, an emergency rite, byeollyeoje, was held.",
+        "The rite worked like a summons. Three days beforehand the city god was informed and asked to gather the wandering dead. On the day, the god’s seat faced south on the altar, and fifteen tablets for the yeogwi were set below it in two rows, facing one another, to be fed. The encyclopedia notes that the terms yeogwi and yeoje came from China around the reign of King Taejong, but that belief in wronged, resentful dead was ancient in Korea, which is why the idea took root so easily."
+      ]
+    },
+    {
+      "heading": "In the villages",
+      "paragraphs": [
+        "The state rite seeped into village practice. On Jindo island there was a yeoje altar at which the ‘childless ghosts’ were said to be confined in the first month and released in the tenth. In southern Yeongdong, in Gangwon Province, many village shrines enshrined the plague spirit alongside the guardian god, and some villages added a roadside rite for nameless spirits. In Hamgyeong Province yeoje was especially important: in Dancheon County the village rite itself took the character of a yeoje, held two or three times a year when the mountain god was honoured only every three to five years.",
+        "The proportion says something. Where plague was frequent, the dead who caused it were fed more often than the gods who protected the village."
+      ]
+    }
+  ],
+  "signs": [
+    "An epidemic sweeping through a district",
+    "Measles or ‘strange disease’ appearing after war, famine or disaster",
+    "Unexplained drought",
+    "Many unburied or unmourned dead nearby"
+  ],
+  "responses": [
+    "Yeoje rites at county yeodan altars three times a year",
+    "Emergency byeollyeoje when an epidemic struck",
+    "Village rites feeding nameless and childless dead",
+    "Asking the city god to gather the wandering dead to be fed"
+  ],
+  "nightmare": [
+    "The magistrate has ordered the tablets set out early this year. You carry the fifteenth one to the altar on the hill outside town and set it down in its row, facing the others, and you try not to think about how many of your neighbours fit the categories painted on them. The drowned. The starved. The ones with no one left to feed them.",
+    "Below, in the town, someone is beating a gong for the fever house. The wind turns, and for a moment the smoke from the offering bends — not upward, but down the hill, toward the houses, as if the guests have decided to eat at home."
+  ],
+  "archive_note": "",
+  "related": [
+    "sonnim",
+    "gaekgwi",
+    "yeoksin",
+    "cheonyeo-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "Yeogwi (여귀, 厲鬼)",
+      "publisher": "Encyclopedia of Korean Folk Culture (Encyclopedia of Korean Folk Beliefs), National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/topic/detail/2530"
+    },
+    {
+      "title": "Gwisin (귀신)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0007205"
+    },
+    {
+      "title": "Japgwi (잡귀, 雜鬼)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0048201"
+    }
+  ],
+  "caption": "An imagined plate: two rows of wooden tablets and bowls of rice line a hilltop altar under a crescent moon, while ragged, faceless figures crowd up between them, a smoking town spread in the dark below."
+}

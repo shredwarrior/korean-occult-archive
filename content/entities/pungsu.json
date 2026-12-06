@@ -1,0 +1,105 @@
+{
+  "id": "pungsu",
+  "name": "Pungsu",
+  "ko": "풍수",
+  "hanja": "風水",
+  "class": "lore",
+  "subtype": "Geomancy",
+  "tagline": "Where the land holds its breath.",
+  "definition": "Pungsu (Korean feng shui) is the traditional art of reading how vital energy gathers and disperses in terrain, used to site capitals, houses and above all graves.",
+  "summary": "Pungsu reads mountains, water and direction to find where the land’s vital energy pools. A well-sited grave, a myeongdang, was believed to bless descendants; a badly sited or disturbed one, to harm them.",
+  "tradition": "Geomancy",
+  "origin_axis": "impersonal",
+  "disposition": "Neutral",
+  "danger": 1,
+  "domain": "land",
+  "facts": {
+    "Also called": "Pungsu-jiri (風水地理); gamyeo",
+    "Era": "Three Kingdoms onward; prominent in Goryeo and Joseon",
+    "Practised by": "Jigwan (geomancers), monks, scholars, families",
+    "Key ideas": "Saenggi (vital energy), janghung-deuksu (store wind, gain water), myeongdang",
+    "Two branches": "Yangtaek (dwellings, settlements) and eumtaek (graves)",
+    "Key figure": "The monk Doseon, honoured as patriarch of Korean geomancy"
+  },
+  "motifs": [
+    "Land",
+    "Graves",
+    "Ancestors",
+    "Fortune"
+  ],
+  "sections": [
+    {
+      "heading": "Wind and water",
+      "paragraphs": [
+        "The name pungsu is the Korean reading of the Chinese fengshui, “wind and water.” The Encyclopedia of Korean Culture traces the term to the Book of Burial attributed to Guo Pu of the Eastern Jin and describes the system as an attempt to explain fortune and misfortune through the land, beginning from how vital energy (saenggi) scatters or settles and organised by yin-yang and five-phase theory.",
+        "Its core phrase is janghung-deuksu: a good site stores the wind and gains water. Energy is thought to travel along mountain ridges like breath through veins and to pool where it is sheltered from wind and held by water."
+      ]
+    },
+    {
+      "heading": "Reading a myeongdang",
+      "paragraphs": [
+        "Geomancers judge a site by four components — mountains, water, direction and people — and a set of techniques for tracing the “dragon” of a ridge, testing shelter and water, locating the exact spot (hyeol), fixing the orientation and reading the overall shape of the landscape. The ideal site, a myeongdang, has a guardian mountain behind, enfolding ridges on either side and water arriving from a favourable direction, flowing gently and leaving through an unfavourable one.",
+        "The same principles apply to two kinds of site. Yangtaek concerns dwellings, villages and capitals, which need broad, open ground; eumtaek concerns graves, which need tighter, enclosed land."
+      ]
+    },
+    {
+      "heading": "Capitals, monks and kings",
+      "paragraphs": [
+        "Ideas about favourable land existed in Korea early, and Chinese geomantic texts were known in Silla. Tradition credits the late-Silla monk Doseon with shaping a distinctly Korean geomancy. Goryeo’s founder Wang Geon drew heavily on it, and his Ten Injunctions reflect its concerns. Early Joseon debated whether to build its capital at Hanyang, Gyeryongsan or elsewhere largely in geomantic terms.",
+        "Over the Joseon period attention shifted from capitals to graves. Families competed for auspicious burial ground, lawsuits over grave sites (sansong) became notorious, and Silhak scholars criticised the obsession. Geomantic prophecy also fed rebellion: figures such as Hong Gyeong-rae and Jeon Bong-jun drew on its messianic strands."
+      ]
+    },
+    {
+      "heading": "When the land is wounded",
+      "paragraphs": [
+        "Because the ancestors’ bones were thought to channel the land’s energy to descendants, a grave was not inert. Folk belief held that a bad site, water seeping into a coffin or tree roots binding a body could bring illness and failure on a family, and that disturbing land carelessly invited dongti. Unfavourable formations were classed as sal.",
+        "A modern popular belief extends this to the nation. It holds that during the colonial period the Japanese drove iron stakes (soe-malttuk) into mountain ridges to sever Korea’s energy veins. Stakes have certainly been found and pulled out in well-publicised campaigns from the 1980s and 1990s. Whether any were placed for geomantic sabotage is contested: critics argue that many were survey markers or other later fittings, that the stakes found are too short to “pin” a vein even by geomantic logic, and that no colonial order to that effect has been documented. The archive treats the story as a powerful, unresolved popular belief rather than established history."
+      ]
+    },
+    {
+      "heading": "Pungsu now",
+      "paragraphs": [
+        "Pungsu is often dismissed as superstition, yet some geographers and architects reassess it as a traditional landscape ethic. Families still consult geomancers on graves, and the 2024 occult thriller Exhuma (Pamyo), built around a cursed grave and the iron-stake rumour, brought these ideas to a vast new audience.",
+        "Its vocabulary also persists in ordinary speech and property markets: a house “with its back to the mountain and facing water” (baesan-imsu) is still advertised as desirable, and talk of a good or bad site comes up when businesses choose premises. Cremation has made grave geomancy less pressing for many families, but the underlying sense that place shapes fortune remains widespread."
+      ]
+    }
+  ],
+  "signs": [
+    "A family’s run of misfortune traced to an ancestor’s grave",
+    "Water or roots found in a coffin when a grave is opened",
+    "A house or grave facing an ill-omened direction",
+    "Iron objects found driven into a mountain ridge (modern belief)"
+  ],
+  "responses": [
+    "Consult a jigwan before siting a grave or house",
+    "Relocate (ijang) a grave judged to be badly sited",
+    "Hold rites to the mountain and earth gods before digging",
+    "Modern campaigns to pull out suspected iron stakes"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a sabotaged ancestral grave and an inherited run of disasters make a fictional extension of the belief. Specific stake curses and fatal fate-strikes vary in provenance and are treated here as story devices.",
+  "related": [
+    "dongti",
+    "human-pillar",
+    "sal",
+    "sansin",
+    "imugi"
+  ],
+  "sources": [
+    {
+      "title": "Pungsu (풍수, 風水)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0060401"
+    },
+    {
+      "title": "Sal (살, 煞)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026407"
+    },
+    {
+      "title": "명산정상 쇠말뚝뽑기 10년 (Ten years of pulling iron stakes, 1992)",
+      "publisher": "Seoul Shinmun",
+      "url": "https://www.seoul.co.kr/news/1992/08/15/19920815019001"
+    }
+  ],
+  "caption": "An imagined plate: a man in a gat holding a compass disc studies a stone-ringed burial mound in a misty hollow between ridges, a stake jutting from the summit behind and crows watching from a dead tree."
+}

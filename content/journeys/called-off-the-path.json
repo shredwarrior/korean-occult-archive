@@ -1,0 +1,73 @@
+{
+  "id": "called-off-the-path",
+  "number": 1,
+  "title": "Called Off the Path",
+  "ko": "길 밖에서 부르는 소리",
+  "question": "Why do Korean mountain tales make a familiar voice the most dangerous sound?",
+  "summary": "You walk one mountain path from dusk into full dark and hear it called four different ways: by its keeper, by a tiger’s ghost, by a modern mimic and by a trickster’s fire. Along the way you learn who, in Korean tradition, actually speaks in the hills, and why recognition is the bait.",
+  "duration": "9 min",
+  "setting": "A forested ridge path in the Korean hills, from the last light of evening to the hour before dawn.",
+  "how_it_works": "Each of the four stops opens with a short scene written in your shoes, set in the dark. Below it, clearly marked, is what the folklore and the records actually say, followed by one line to carry to the next stop.",
+  "stops": [
+    {
+      "entity": "sansin",
+      "place": "A stone shrine where the path leaves the village, dusk",
+      "title": "The mountain has a keeper",
+      "scene": [
+        "The path leaves the last terraced field and enters the pines. Just inside the treeline stands a low shrine no bigger than a woodshed, its door shut. Someone has left a cup of rice wine on the step, and it has not yet been drunk by the birds.",
+        "You stop without quite deciding to. Through a gap in the boards you can make out a painting: an old man with a white beard, seated, and at his knee a tiger lying as calmly as a dog. Nobody here would call the forest empty. You are entering somebody’s ground, and the polite thing is to say so. You bow, a little awkwardly, and go on uphill."
+      ],
+      "lore": [
+        "Sansin (산신, 山神) are mountain gods, each the guardian of a particular mountain and the communities beneath it. Villages held rites to their mountain, and many Buddhist temples keep a small hall, the sansingak, for the local mountain spirit. The best-known image shows an elder accompanied by a tiger; some traditions describe the guardian appearing as the tiger itself. In this framing the mountain is not wilderness but a domain with an owner, whose goodwill is asked for and whose protection can be counted on only within limits."
+      ],
+      "takeaway": "In Korean belief the mountain is already occupied, so anything that speaks there speaks on someone’s ground."
+    },
+    {
+      "entity": "changgwi",
+      "place": "A pine path below the ridge, nightfall",
+      "title": "The voice of someone you knew",
+      "scene": [
+        "Higher up, the light goes all at once. Then, from somewhere off the path to your left, you hear your name. It is said the way only one person ever said it, a neighbour who went up this ridge for firewood last winter and did not come down.",
+        "The voice is not frightened. It is coaxing, almost tender, and under it there is a sound like someone trying not to cry. It asks you to come and help. It tells you it is only a few steps. The pines between you and the voice are very still, and somewhere beyond them something heavy shifts its weight."
+      ],
+      "lore": [
+        "A changgwi (창귀, 倀鬼) is the ghost of a person killed by a tiger, bound afterwards to serve the animal. The National Folk Museum of Korea’s account says the ghost seeks out people it knew and leads them to the tiger, and that it can go free only when another victim takes its place. Unexplained weeping or mournful singing was associated with its presence, and sour plums and conch were said to distract it. Families took measures at the grave, such as setting a steamer over the mound, to hold the ghost there."
+      ],
+      "takeaway": "In the oldest form of this fear, the familiar voice really is the person you knew, which is exactly why it works."
+    },
+    {
+      "entity": "jangsanbeom",
+      "place": "A switchback on a hill above the city, near midnight",
+      "title": "A voice without its owner",
+      "scene": [
+        "The path bends and, below you, the lights of a city come into view: apartment towers, a bridge, the faint orange of the coast road. The century has changed around you, and the mountain has not.",
+        "From the dark slope above, your mother calls you in for dinner. The words are right. The pitch is right. But she is two hundred kilometres away, asleep, and the voice repeats the sentence again with the same small catch on the same syllable, like a recording. Something pale moves between the trunks, low and long-haired, and the call stops when you raise your torch."
+      ],
+      "lore": [
+        "Jangsanbeom (장산범) is a modern legend, not an old tradition. A Korea Heritage Agency article by Lee So-yun traces it to a post on an online horror-story site about a creature near Jangsan in Haeundae, Busan, which anonymous users then filled out with their own sightings. Online sightings, a smartphone app, a webtoon and a 2017 film spread and reshaped it; folklorist Lee So-yun has studied it as an urban horror story. Its signature is voice mimicry. Unlike the changgwi, the caller is not a dead acquaintance but something wearing a voice that does not belong to it."
+      ],
+      "takeaway": "The internet age kept the old fear of a familiar call but removed the person from it, leaving only the voice."
+    },
+    {
+      "entity": "dokkaebi",
+      "place": "A grassy saddle between two peaks, the small hours",
+      "title": "Fire in the hills and a challenge to wrestle",
+      "scene": [
+        "Across the saddle, lights are moving: blue-green flames, several of them, scattering and rejoining like a group of people who cannot agree on the way. They are too low for lanterns and too quick for anyone carrying one.",
+        "When you look back, a broad figure is standing on the path, grinning, too close. It does not call your name. It wants a wrestling match, here, now, and it will not let you pass until you have one. You grapple until your arms shake. Its weight feels oddly wrong, light at one side, as if it were missing a leg, and it laughs the whole time."
+      ],
+      "lore": [
+        "The dokkaebi (도깨비) is a goblin or trickster, not a ghost of the dead. Many tellings say dokkaebi arise from old household things, such as a worn broom, and that ghostly lights seen at night in hills and marshes were dokkaebibul, dokkaebi fire. A common tale-type has a traveller forced to wrestle one all night; dokkaebi are often said to have only one leg, and the trick is to hook that leg and throw it; in other tellings the creature turns out the next morning to have been an old broom. Dokkaebi can be mischievous, generous or punishing, but they rarely kill."
+      ],
+      "takeaway": "Not every voice in the hills wants a life: the dokkaebi wants a contest, and it plays by rules a clever person can learn."
+    }
+  ],
+  "conclusion": {
+    "heading": "What the mountain was saying",
+    "paragraphs": [
+      "You walked one path and heard it spoken four ways. The sansin made the mountain an owned place, a domain with a keeper whose favour has limits. The changgwi made the danger personal: in the old account, the dead you loved really can call you, because the tiger has put their affection to work. Jangsanbeom, born online in the internet age, kept the call but emptied it, so the voice is all that is left. The dokkaebi reminded you that the hills also hold tricksters whose lights and challenges are tests rather than traps.",
+      "So the answer to the question is this. In the mountain, sight fails first, and hearing takes over the work of knowing who is there. A familiar voice is dangerous because recognition is the one thing that will make a careful person leave the path. Korean tellings, old and new, keep returning to that weakness, and they disagree only about who is using it."
+    ]
+  },
+  "next": ["what-the-earth-remembers", "making-a-way-for-the-dead"]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "layered-spirit",
+  "name": "The Layered Spirit",
+  "ko": "겹귀신",
+  "hanja": "",
+  "class": "fiction",
+  "subtype": "Original fiction: composite haunting",
+  "tagline": "It speaks with your dead, all of them at once.",
+  "definition": "The Layered Spirit (gyeop-gwisin) is an original fictional entity created for this archive: a haunting that absorbs the voices and memories of a place’s unmourned dead until it can speak as an entire village.",
+  "summary": "Invented for this site, not drawn from Korean tradition: a haunting built from many dead at once, wearing the newest voice as a mask. Its dossier borrows the forms of real belief — han, enshrined voices, straw boundaries — to tell a new horror story.",
+  "tradition": "Original fiction",
+  "origin_axis": "invented",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "village",
+  "facts": {
+    "Status": "Original fiction for this archive; no basis in recorded tradition",
+    "Korean name": "Gyeop-gwisin, a coined term meaning ‘layered ghost’",
+    "Setting": "An unnamed inland valley village, present day",
+    "Manifests as": "A familiar voice that contradicts itself, then many voices at once",
+    "Grows by": "Absorbing the unmourned dead of one place",
+    "In-world ward": "A straw rope that holds only while people remember its purpose"
+  },
+  "motifs": [
+    "Original fiction",
+    "Voices",
+    "Collective memory",
+    "Boundaries"
+  ],
+  "sections": [
+    {
+      "heading": "Read this first: a fiction",
+      "paragraphs": [
+        "Everything in this entry is invented. The Layered Spirit is not a being of Korean folklore, and no shaman, village or text records it. It was written for the Korean Occult Archive as a piece of horror fiction, presented as a case dossier so that it can sit beside the documented entries while staying clearly apart from them.",
+        "It draws on real ideas, and each one has its own factual entry: the han of the unmourned dead, the child spirits who speak through mediums in the Myeongdu tradition, and the protective straw rope called geumjul. The fiction asks what happens when those ideas fail together."
+      ]
+    },
+    {
+      "heading": "Case file: the voice that disagreed with itself",
+      "paragraphs": [
+        "The dossier opens with a phone call. A woman in a valley village hears her late grandmother on the line, telling her where a lost deed is hidden. Ten minutes later the same voice calls back and names a different place, then a third, each time sure of itself. All three places turn out to hold something: the deed, a stranger’s letter, a child’s shoe.",
+        "The archive’s fictional investigator concludes that the grandmother is speaking, but not alone. The voice is a surface laid over others, as lacquer is laid in coats. Each coat is a different dead person from the same valley, and each remembers a different house. Later entries record the same pattern elsewhere: a son hears his drowned father give him two birthdays; a schoolteacher’s late colleague signs a note in three hands. None of the voices lie, the investigator writes. They simply do not agree on who they are."
+      ]
+    },
+    {
+      "heading": "How a layer is added",
+      "paragraphs": [
+        "In this setting, the dead who are not properly mourned do not wander separately. In a place where many such deaths have gathered — a flooded hamlet, a closed mine, a village emptied by migration — they settle onto one another. The newest death becomes the outermost layer and lends the whole presence its face and voice. Beneath it, older layers keep their own grievances, and none of them has finished wanting.",
+        "This is the story’s main departure from tradition. Korean belief generally treats a ghost as one person with one unresolved wrong, which is why rites can name, address and send it on. The Layered Spirit cannot be addressed by a single name, and a rite that resolves one layer only exposes the next."
+      ]
+    },
+    {
+      "heading": "What the callers leave behind",
+      "paragraphs": [
+        "In the fiction, the people who answer stop being sure of their own memories. The woman with the deed begins to remember a kitchen she has never stood in. The son with two birthdays keeps both. The investigator’s notes suggest the presence is not only speaking through the valley’s dead. It is sorting the living for the day they become its newest layer, and its warmest voice is always the one most recently lost."
+      ]
+    },
+    {
+      "heading": "The rope that forgets",
+      "paragraphs": [
+        "In the fiction, the village once kept the presence out with a straw rope strung across the valley road. The rope worked while the oldest residents still knew why it was there. As they died, it became decoration, then litter, and the boundary failed — not because the straw rotted, but because no one remembered whom it was meant to keep out.",
+        "That premise borrows the real geumjul, a left-twisted straw rope that marks sacred or protected space, but the idea that its power depends on memory is invented here. Readers should take the documented account from the geumjul entry, not from this story."
+      ]
+    },
+    {
+      "heading": "What the dossier recommends",
+      "paragraphs": [
+        "The fictional investigator offers no cure, only method: record every voice separately; ask each one a question only it could answer; never accept the outermost voice as the whole. The case closes unresolved, with the investigator transcribing a recording of the village’s festival in which, beneath the singing, more people can be heard than were present.",
+        "As a creative comparison, Korean occult cinema such as Na Hong-jin’s The Wailing (2016) and Jang Jae-hyun’s Exhuma (2024) also plays with spirits whose identity is uncertain or stacked. The Layered Spirit is this archive’s own variation on that theme, and it should be read as fiction throughout."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The phone rings at two in the morning. It is your grandmother, eight months buried, and she sounds exactly like herself. She tells you the deed is under the floor of the old kitchen. You thank her. You are crying. She hangs up.",
+    "It rings again. Same voice, same warmth, but now she says the deed is in the well, and she calls you by a name that is not yours. Behind her, faintly, other people are breathing on the line. A man coughs. A child asks whose house this is. Your grandmother says, gently, that you should come and look for yourself, and the breathing behind her grows louder, and closer, and more."
+  ],
+  "signs": [
+    "In the fiction: a dead relative’s voice that gives conflicting answers",
+    "In the fiction: objects found that belong to strangers from the same valley",
+    "In the fiction: recordings that hold more voices than were present",
+    "In the fiction: an old boundary rope no one can explain"
+  ],
+  "responses": [
+    "In the fiction: record and question each voice separately",
+    "In the fiction: renew a boundary only together with its story",
+    "In the fiction: never treat the outermost voice as the whole spirit"
+  ],
+  "archive_note": "This entire entry is original fiction for the Korean Occult Archive. It invents the gyeop-gwisin, its village and its case file; only the cross-referenced entries describe documented tradition.",
+  "related": [
+    "geumjul",
+    "myeongdu",
+    "godok",
+    "changgwi",
+    "mul-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "The Wailing (Gokseong), dir. Na Hong-jin, 2016 — creative comparison only",
+      "publisher": "Film",
+      "url": ""
+    },
+    {
+      "title": "Exhuma (Pamyo), dir. Jang Jae-hyun, 2024 — creative comparison only",
+      "publisher": "Film",
+      "url": ""
+    }
+  ],
+  "caption": "An imagined plate: a translucent figure built from dozens of overlapping faces, old and young, stands on a wet village road beyond a straw rope hung with paper strips, a telephone receiver dangling in a lit doorway nearby."
+}

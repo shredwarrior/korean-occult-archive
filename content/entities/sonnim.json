@@ -1,0 +1,106 @@
+{
+  "id": "sonnim",
+  "name": "Sonnim (Mama)",
+  "ko": "손님 · 마마 · 호구별성",
+  "hanja": "戶口別星",
+  "class": "reapers",
+  "subtype": "Smallpox god",
+  "tagline": "Smallpox arrives as a guest. Insult it, and children die.",
+  "definition": "Sonnim, also called Mama or Hogu byeolseong, is the Korean god of smallpox, addressed as an honoured guest in the hope it would pass lightly, and believed to punish with death the households that offended it.",
+  "summary": "Koreans called smallpox “the guest” and treated it as a god who must not be slighted. In the myth it kills a rude ferryman’s three sons, then him, and takes a rich man’s son; served well, it might leave a child scarred, not dead.",
+  "tradition": "Ritual narrative",
+  "origin_axis": "divine",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "body",
+  "facts": {
+    "Also called": "Mama (마마), Hogu byeolseong (호구별성); politely, “the guest”",
+    "Era": "Feared while smallpox was common; its rite survives within larger gut",
+    "Region": "Rites strongest on the east coast and in Honam; absent from Hamgyeong and Pyeongan rites",
+    "Home": "Gangnam, “south of the river”: fifty-three gods, of whom three make the journey",
+    "Victims": "Children above all; any household or ferryman that slights it",
+    "Wards & remedies": "Courtesy, a quiet household, Sonnim-gut, a bush-clover horse to carry it away"
+  },
+  "motifs": [
+    "Disease",
+    "Children",
+    "Hospitality",
+    "Divine punishment"
+  ],
+  "sections": [
+    {
+      "heading": "Fifty-three gods south of the river",
+      "paragraphs": [
+        "The Sonnim gods live in Gangnam, “south of the river,” a mythic southern land. In the east coast version of their sung myth they are neglected there, and so they set out for Korea. Of their fifty-three number, only three make the journey. Three is enough.",
+        "They cross river after river. A ferryman treats them rudely, and he loses his three sons and then his own life. Reaching Seoul, the gods are kindly received by a poor old woman in her hut, who directs them to the rich house of Kim Jangja. Kim treats them with contempt, and in their anger they take his son. Only after earnest pleading and devotion is the boy restored. The myth teaches one lesson, twice over: what becomes of people who do not show the guest respect."
+      ]
+    },
+    {
+      "heading": "A guest you do not refuse",
+      "paragraphs": [
+        "For centuries smallpox was among the most feared killers of Korean children, and people would not name it plainly. They spoke of it as mama, a respectful form of address, or as sonnim, “the guest.” The politeness was not affection. It was strategy: an honoured visitor treated well might leave gently, while a slighted one would punish the household.",
+        "So when the guest entered a house, in the shape of a child’s fever and then the pocks, the house became a host. Households with a stricken child were expected to behave accordingly while the guest stayed, keeping the house quiet and clean and avoiding anything that might give offence. Any lapse in that courtesy could be the one that turned a light visit into a death."
+      ]
+    },
+    {
+      "heading": "What the guest leaves behind",
+      "paragraphs": [
+        "The Encyclopedia of Korean Culture describes Sonnim as a god who shows its power through punishment rather than through benevolence. Its mercy, where it shows any, is restraint: the rich man’s son returned after pleading, the disease given lightly to a house that served it well.",
+        "Lightly is a relative word. The best a family could hope for was that the guest would pass through and leave a child alive, perhaps marked for life. The worst was what the ferryman and Kim Jangja were shown. The blessings sung at the end of its rite ask for children to stay free of illness, which says plainly what the guest was known to do."
+      ]
+    },
+    {
+      "heading": "Its names across the peninsula",
+      "paragraphs": [
+        "The guest’s rite goes by different names in different traditions: Byeolsang-geori or Hogu-geori in Seoul and the central region, Songut in Honam, Sonnim-puri in Gochang, Manura baesong on Jeju and Sonnim-gut on the east coast. Details of the narrative and the sending-off vary accordingly, and the deity’s companions and route are not the same in every telling. In central and Honam rites the road itself can be sung as a separate song of the journey.",
+        "Its reach in ritual had limits. The encyclopedia notes that the rite is central on the east coast and in Honam, performed by hereditary shamans (sesseummu), but absent from the great rites of the northern provinces such as Hamgyeong and Pyeongan, and on Jeju appears as an independent segment only in smaller rites."
+      ]
+    },
+    {
+      "heading": "Feeding it, then sending it away",
+      "paragraphs": [
+        "Sonnim-gut was how people tried to make the guest leave. In the east coast version the shaman, in a sleeveless ritual vest (kwaeja) and holding a pole (singan) hung with paper streamers, sings the gods’ coming: the rivers, the ferryman, the rich man’s son. Then come blessings for the village’s peace and for children to stay free of illness, while spectators tuck paper money into the streamers and pray for their families.",
+        "Then the guest is sent home. It needs a mount and provisions for the road back to Gangnam, so a horse is fashioned from bush clover twigs and sent off with straw figures, while a performer playing the groom sings the horse-driver’s song recounting the route. The hospitality has an exit built into it. The feast is the price of the departure."
+      ]
+    },
+    {
+      "heading": "After the guest stopped coming",
+      "paragraphs": [
+        "When smallpox was common, Sonnim-gut could be held as an independent healing rite for a stricken household. Vaccination and the disease’s decline changed that, and it became a fixed segment of larger rites. Today it is best seen within the east coast village byeolsin-gut, where audiences laugh at the comic exchanges, add their money to the streamers and watch the brushwood horse depart.",
+        "For historians and folklorists the rite is a record of how communities lived with epidemic disease before modern medicine: name the killer politely, feast it, and escort it beyond the village. It is the strategy of people negotiating with a danger they could not control."
+      ]
+    }
+  ],
+  "nightmare": [
+    "Your little brother has been burning for three days, and this morning the first pocks rose along his hairline. Nobody in the house says the word. Your grandmother calls it the guest, softly, as if it might be listening from the next room. You are told not to shout, not to quarrel, not to bring anything unclean through the gate.",
+    "At night you lie awake listening to his breathing, and to something else: a patience in the house, like a visitor seated in the best place and waiting to see how well it will be served. You think of the rich man in the shaman’s song, and of his son."
+  ],
+  "signs": [
+    "A child’s fever, then the pocks: the guest has entered the house",
+    "A household gone quiet and careful, hosting what it dares not offend",
+    "In the myth, a rude ferryman losing his three sons, then his own life",
+    "A rich man’s son taken after the guest was received with contempt"
+  ],
+  "responses": [
+    "Naming it only indirectly, as mama or sonnim, the guest",
+    "Keeping the house quiet, clean and free of offence while the guest stayed",
+    "Sonnim-gut: feasting the god, then sending it off on a bush-clover horse with straw figures",
+    "Tucking money into the shaman’s streamers with prayers for the family’s children"
+  ],
+  "archive_note": "",
+  "related": [
+    "myeongdu",
+    "ssitgimgut",
+    "geumjul",
+    "bujeok",
+    "bari"
+  ],
+  "sources": [
+    {
+      "title": "Sonnim-gut (손님굿)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0030480"
+    }
+  ],
+  "caption": "An imagined plate: bowed men in headbands carry a horse woven from twigs, three straw figures on its back, toward a seaside shrine strung with straw rope, while a man in a red robe and gat watches from a lit doorway."
+}

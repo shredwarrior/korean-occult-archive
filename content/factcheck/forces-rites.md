@@ -1,0 +1,62 @@
+# Fact-check log: forces and rites
+
+Format: file | claim | verdict | source
+
+- human-pillar.json | Wolseong western wall: human skeletons announced 2017, read as construction offerings | CONFIRMED (now says two skeletons, built 4th–5th c.) | https://www.newsis.com/view/NISX20210907_0001574750
+- human-pillar.json | Further Wolseong burial reported 2021 | CONFIRMED (a young adult woman) | https://www.newsis.com/view/NISX20210907_0001574750
+- human-pillar.json | Wolseong is the first such evidence in Korea | CONFIRMED (Newsis: the only wall in Korea confirmed as built with a human sacrifice) | https://www.newsis.com/view/NISX20210907_0001574750
+- human-pillar.json | Emille Bell child-sacrifice legend | CONFIRMED as legend | https://encykorea.aks.ac.kr/Article/E0047038
+- human-pillar.json | Analysis of the bell's metal found no bone | CORRECTED (the analysis found no phosphorus, which human remains would leave) | https://www.segye.com/newsView/20170314002695
+- human-pillar.json | Yeongam Sinhak-ri / Sobau, Jangheung Yongban-ri beggar struck by lightning, Jeju Susan-ri / Jinan Halmang shrine | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0047038
+- human-pillar.json | A monk or diviner names the sacrifice | CORRECTED (the encyclopedia's examples have a dosa, a wandering sage; a monk appears in the variant where he is thrown in) | https://encykorea.aks.ac.kr/Article/E0047038
+- human-pillar.json | "Sinjeung Dongguk yeoji seungnam" and town records | CORRECTED (the source names the Dongguk yeoji seungnam, eupji and jiriji) | https://encykorea.aks.ac.kr/Article/E0047038
+- human-pillar.json | Variant where villagers throw the monk in; scapegoat and guilt reading; Sim Cheong and the centipede/serpent offerings | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0047038
+- pungsu.json | Japanese iron-stake rumour | CONFIRMED as popular belief, unproven | https://www.seoul.co.kr/news/1992/08/15/19920815019001
+- pungsu.json | Stake-removal campaigns in the 1980s and 1990s | CONFIRMED (a civic group began in 1983; 35 of 62 sites cleared by Feb 1995) | https://www.seoul.co.kr/news/1992/08/15/19920815019001 ; https://www.seoul.co.kr/news/1995/02/28/19950228023003
+- pungsu.json | 1995 Liberation-50th project | NOT IN FILE (the entity gives no specific date; 1995 activity is confirmed, but no single government "project" was found) | https://www.seoul.co.kr/news/1995/02/28/19950228023003
+- pungsu.json | Survey-marker counter-explanation; no documented colonial order | CONFIRMED (press and historians' view); "climbing or military fittings" REMOVED as unsourced; added the point that the stakes are under 1 m | https://car.withnews.kr/society/exhuma-japanese-truth
+- pungsu.json | Exhuma (Pamyo), 2024, cursed grave and iron-stake plot | CONFIRMED | https://www.khan.co.kr/article/202402221701001
+- pungsu.json | Guo Pu's Book of Burial; four components; Doseon; Ten Injunctions; Hanyang vs Gyeryongsan; Silhak criticism; Hong Gyeong-rae and Jeon Bong-jun; yangtaek/eumtaek; reassessment by geographers | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0060401
+- pungsu.json | Grave-site lawsuits (sansong) notorious in Joseon | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0076264
+- sal.json | Yeokma-sal (驛馬煞): a life of restless wandering | CONFIRMED | https://stdict.korean.go.kr/ (entry 역마살)
+- sal.json | Dohwa-sal: romantic allure and entanglement | CORRECTED (dictionary: a woman's ill fate of widowhood or many men; the "charm" reading is a modern gloss, already flagged as such) | https://stdict.korean.go.kr/ (entry 도화살)
+- sal.json | Baekho-sal: the "white tiger", heavy connotation | CONFIRMED and specified (baekho-daesal, sudden bloody misfortune; no dictionary entry; based on a newspaper saju column) | https://www.busan.com/view/busan/view.php?code=20080213000539
+- sal.json | Wonjin-sal: mutual resentment, checked when matching couples | CORRECTED (dictionary: 元嗔煞, unexplained hatred between spouses); couple-matching use kept | https://stdict.korean.go.kr/ (entry 원진살)
+- sal.json | 殺/煞 interchangeable; arrived around early Goryeo; three tracks; sangmun-sal, judang-sal (eight spots), geup-sal; about 300 geomantic types; mugi-sal, hwangcheon-sal, paryo-sal; disaster within 100 days; sangmun-puri by blind reciters | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0026407
+- sal.json | Salpuri rite: female shaman, birthday, grain, peach-branch bow, buckwheat-cake arrows, winnowing basket with a face | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0026422
+- sal.json | Salpuri-chum name spread through stage programmes in the late 1930s | HEDGED (now "the 1930s, associated with Han Seong-jun"; sources give 1930 or 1936) | https://dspace.ewha.ac.kr/handle/2015.oak/198717?mode=full
+- ssitgimgut.json | Important Intangible Cultural Property No. 72, 1980 | CONFIRMED (designated 17 Nov 1980) | https://www.seoul.co.kr/news/1997/08/02/19970802011001 ; https://encykorea.aks.ac.kr/Article/E0054645
+- ssitgimgut.json | Park Byeong-cheon described as "the musician" | CORRECTED (a hereditary shaman-family performer and holder of the rite from 1980) | https://www.seoul.co.kr/news/1997/08/02/19970802011001
+- ssitgimgut.json | Sequence Andang → Jongcheon-megi | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0054645
+- ssitgimgut.json | Washing with mugwort, incense and clear water, in that order | HEDGED (all three waters confirmed; encykorea lists water, mugwort, incense, so the order is now given as varying; the "medicinal to clean" interpretation was removed) | https://encykorea.aks.ac.kr/Article/E0034204
+- ssitgimgut.json | Yeongdon: clothes rolled in a mat, bowl with the neok, pot lid | CONFIRMED and specified (a brass bowl of rice or the neok, with the pot lid as a hat) | https://encykorea.aks.ac.kr/Article/E0034204
+- ssitgimgut.json | Gopuri knots | CONFIRMED (seven knots) | https://encykorea.aks.ac.kr/Article/E0054645
+- ssitgimgut.json | Gilbe cloth as the road; the soul's basket moved along it | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0034204 ; https://new.suncheon.go.kr/file/pdf/kid_culture_4_1_18.PDF
+- ssitgimgut.json | Gilbe split or torn lengthwise at the end | REMOVED (no source found) | none found
+- ssitgimgut.json | Family members hold the gilbe taut | REMOVED from the entity (unsourced) | none found
+- ssitgimgut.json | "Living ssitgim" | CORRECTED to san-ssitgim-gut, a rite held by the living for their own deaths | https://db.koreascholar.com/Article/Detail/312313
+- ssitgimgut.json | Held for drowning victims | CONFIRMED (the geonjigi form) | https://encykorea.aks.ac.kr/Article/E0054645
+- ssitgimgut.json | Instruments | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0054645
+- geumjul.json | Left-twisted straw; also called injul | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0008002
+- geumjul.json | Boy: red chili and charcoal | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0008002
+- geumjul.json | Girl: charcoal and pine, "or strips of paper" | CORRECTED (charcoal and pine only; paper removed for girls; other regional variants added) | https://encykorea.aks.ac.kr/Article/E0008002
+- geumjul.json | 21-day samchiril period | CONFIRMED (se-ire; some families 49 days); taking the rope down and burning it confirmed | https://encykorea.aks.ac.kr/Article/E0008002
+- geumjul.json | Protected the offerings to Samsin from contamination | CORRECTED (outsiders were believed to anger Samsin and harm the child) | https://encykorea.aks.ac.kr/Article/E0008002
+- geumjul.json | Rope on sauce jars, shrine trees, village-rite sites and officiants' houses | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0008002
+- geumjul.json | Yellow earth before a village rite to the tutelary god | CORRECTED (the source ties it to household gosa / pudakgeori) | https://encykorea.aks.ac.kr/Article/E0008002
+- godok.json | Ming legal code, applied in Joseon, punished making gu poison | CONFIRMED (making or keeping gu poison was a capital crime under the Ming Code; Joseon used the Ming Code as its criminal law); wording tightened | https://core.ac.uk/download/213386045.pdf ; Jiang Yonglin, The Great Ming Code (UW Press 2005)
+- godok.json | Oju yeonmun jangjeon sango account; Book of Sui snake gu on the 5th day of the 5th month; Bencao gangmu; Jejung sinpyeon 1799 jageumdan; Bangyak happyeon 1884 taeeul jageumdan / manbyeong haedokdan | CONFIRMED | https://folkency.nfm.go.kr/topic/detail/12330
+- bujeok.json | Three-headed (one-legged) hawk, samdumae, on samjae charms | CONFIRMED (drawn on New Year's Day and posted outside the gate; traced to Goryeo) | https://dh.aks.ac.kr/sillokwiki/index.php/삼재(三災)
+- bujeok.json | Substitute for cinnabar is "a related mercury mineral" | CORRECTED (yeongsa, a preparation made by boiling mercury) | https://encykorea.aks.ac.kr/Article/E0024533
+- bujeok.json | Charm consecrated by reading scriptures over it, Thousand Hands Sutra first | CORRECTED (scriptures are read after the charm is made, with the Thousand Hands Sutra before the others) | https://encykorea.aks.ac.kr/Article/E0024533
+- bujeok.json | Two purposes; byeongbu most common; rock-art origin; Chinese and Indian influence; yellow and red symbolism; procedure; designs; chingnyeong; burned and drunk; the 10×15 cm size | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0024533
+- dongti.json | Son eomneun nal: the day when son is absent | CONFIRMED (stdict 손3: a spirit that shifts its direction by the date and obstructs human affairs) | https://stdict.korean.go.kr/ (entry 손)
+- dongti.json | Subtypes earth/wood/stone/metal dongti (토동티, 목동티, 석동티, 금동티) | REMOVED (no source found; replaced with the encyclopedia's almanac / son-direction precaution) | none found
+- dongti.json | Definition; seonangdang and jangseung; sansin/jisin rites first; impersonal force set beside sal; dongto god in the Dongto-gyeong (drive away or kill); pudakgeori; maenggyeok; "catching" the dongti | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0016838
+- sonnim.json | Regional names Byeolsang-geori / Hogu-geori (central), Songut (Honam), Manura baesong (Jeju) | CONFIRMED (Sonnim-puri for Gochang added) | https://encykorea.aks.ac.kr/Article/E0030480
+- sonnim.json | Absent from the far north; on Jeju only a short separate segment | CORRECTED (absent from Hamgyeong and Pyeongan; on Jeju an independent segment only in smaller rites) | https://encykorea.aks.ac.kr/Article/E0030480
+- sonnim.json | Gangnam origin; 53 gods, 3 come; ferryman loses three sons and his life; old woman in Seoul; Kim Jangja's son taken, then restored | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0030480
+- sonnim.json | Kwaeja vest, singan pole, money in the streamers, mabu song, a deity shown through punishment | CONFIRMED | https://encykorea.aks.ac.kr/Article/E0030480
+- sonnim.json | Bush-clover horse "loaded with small straw sacks" | CORRECTED (sent off with straw figures) | https://encykorea.aks.ac.kr/Article/E0030480
+- sonnim.json | Now survives within east coast byeolsin-gut | CONFIRMED (it became a fixed segment of large gut; east coast byeolsin-gut per the media item) | https://encykorea.aks.ac.kr/Article/E0030480
+- sonnim.json | Household taboos while a child had smallpox | NOT VERIFIED (left as written; general claim) | none found

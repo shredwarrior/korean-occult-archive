@@ -1,0 +1,115 @@
+{
+  "id": "mul-gwisin",
+  "name": "Mul Gwisin",
+  "ko": "물귀신",
+  "hanja": "",
+  "class": "gwisin",
+  "subtype": "Water ghost of the drowned",
+  "tagline": "What drowned here needs you to drown too.",
+  "definition": "A mul gwisin is the ghost of a drowned person, believed in Korean folk belief to stay in the water where it died and pull others under, because only another drowning can release it.",
+  "summary": "Korean belief holds that the drowned stay trapped in rivers and seas, dragging swimmers down to take their place. Shamans fish such souls out in the neokgeonjigi-gut, and the idiom “water-ghost tactics” names dragging others down with you.",
+  "tradition": "Folk belief",
+  "origin_axis": "human-dead",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "water",
+  "facts": {
+    "Also called": "Water ghost; sugwi (水鬼); the drowned dead (sumang)",
+    "Era": "Long-standing folk belief; still current in speech and local lore",
+    "Region": "Coasts, islands, rivers and mountain valleys nationwide",
+    "Haunts": "Whirlpools, deep pools, valley streams, places of repeated drownings",
+    "Appearance": "Seldom described; felt as a grip on the ankle or a pull downward",
+    "Wards & remedies": "Soul-retrieval rite (neokgeonjigi-gut); offerings to the Dragon King"
+  },
+  "motifs": [
+    "Drowning",
+    "Substitution",
+    "Han",
+    "Idioms"
+  ],
+  "sections": [
+    {
+      "heading": "The hand at the ankle",
+      "paragraphs": [
+        "The core of the belief is simple and widely repeated. A person who drowns does not leave the water. Their spirit stays where they died, cold and unrested, and it can only go free if someone else drowns in the same place. So the ghost waits, and when a swimmer passes overhead it takes hold.",
+        "Its hunting ground is ordinary: a summer stream, a reservoir, a familiar swimming hole. It is seldom described as having a shape. People speak of it as a grip on the ankle, a pull downward, the moment the bottom is no longer where it should be."
+      ]
+    },
+    {
+      "heading": "Places that keep taking",
+      "paragraphs": [
+        "The belief attaches itself to specific spots. A pool where several people have drowned over the years becomes a place where something is said to be waiting. A 2010 Weekly Kyunghyang article on an internet ghost story about a ‘standing corpse’ put the claim to Korean rescue divers. They rejected the standing-corpse tale, but one team leader observed that places where swimmers suddenly lose their footing, such as mountain valleys, do see repeated accidents, and older locals may explain them as a ghost pulling people under.",
+        "That is how the mul gwisin lives: in local warnings, in a grandparent’s refusal to let children swim at a certain bend of the river, and in the rumours that start again after the next accident at the same place."
+      ]
+    },
+    {
+      "heading": "What stays in the water",
+      "paragraphs": [
+        "Each drowning leaves something behind. The premise of the shaman’s rite for the drowned, as the Encyclopedia of Korean Culture describes it, is that a soul left wandering in the water must not be left there; it has to be brought out and sent on to the afterlife. Left alone, it stays. By the logic of substitution, the swimmer it takes stays in its place, and the pool has a new ghost waiting for the next one."
+      ]
+    },
+    {
+      "heading": "Ghosts that wait for a replacement",
+      "paragraphs": [
+        "No single classic text defines the mul gwisin; it belongs to everyday folk belief rather than to a named legend. Its logic of substitution is the same one that binds the tiger’s ghost, the changgwi, and it resembles Chinese tales of water ghosts that wait for a replacement.",
+        "Regional practice in dealing with it varies. The encyclopedia notes that in Jeju and in areas where spirit-possessed shamans predominate, the shaman may put on the drowned person’s clothes, take the soul bowl and wade into the water herself to bring the soul out. She goes, dressed as the dead, into the place where the dead are waiting."
+      ]
+    },
+    {
+      "heading": "Fishing the soul out of the sea",
+      "paragraphs": [
+        "The main defence is a rite aimed squarely at the drowned: the neokgeonjigi-gut, literally the rite of retrieving the soul, also known as neokgeonji-gut, neokgut, sumang-gut and hongeonji-gut.",
+        "On the east coast, in the encyclopedia’s account, the shaman first asks the Dragon King, Yongwang, to release the soul. A soul bowl is prepared from the dead person’s own rice bowl, filled with rice and topped with a small paper figure, then wrapped and tied. With a tall soul pole bearing the dead person’s name, it is carried by boat to the place of drowning and lowered into the water while the family holds its cord, calls the soul and weeps. Offerings for the Dragon King are thrown into the sea. When the bowl comes up, it is carried home and the ordinary rites for guiding the dead begin. Until it comes up, the soul belongs to the water."
+      ]
+    },
+    {
+      "heading": "Water-ghost tactics",
+      "paragraphs": [
+        "The mul gwisin is most alive today in an idiom. The National Institute of Korean Language’s Urimalsaem dictionary defines mul gwisin jakjeon, ‘water-ghost tactics’, as dragging others in with you when you are cornered: a politician who implicates rivals in his own scandal, a defendant who names accomplices to share the blame. The same dictionary gives mul gwisin itself a figurative sense for a person who does this.",
+        "The phrase keeps the ghost’s essential trait, the grip that will not let go. In the folk belief, the drowned pull at the living because it is the only way out. In the idiom, the drowning is a career, and the hand at the ankle belongs to a colleague."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The valley pool is clear and cold, and the older children dared you. Halfway across, where the green turns black, the bottom drops away. You kick down, expecting stone, and find a hand.",
+    "It closes around your ankle, patient and very strong. Above you the light wobbles on the surface, close enough to touch. You pull and the grip pulls back, steady, unhurried, as if it has done this before at this exact spot. It has. On the bank, the old man who warned you this morning is already shouting. You cannot hear him. You can only feel the fingers, and how badly whatever owns them wants to leave."
+  ],
+  "signs": [
+    "Repeated drownings at the same pool, bend or valley stream",
+    "A swimmer suddenly losing footing or feeling a grip below the surface",
+    "A body that does not surface where a person went under",
+    "Old people warning children off one particular stretch of water"
+  ],
+  "responses": [
+    "Hold a soul-retrieval rite to haul the drowned soul out and send it on",
+    "Ask the Dragon King, Yongwang, to release the soul, and throw offerings into the sea",
+    "Never swim where others have drowned",
+    "Give the drowned full funeral rites so they are not left in the water"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a soul bowl that comes up from the water holding the wrong name would be a striking horror premise — the rite retrieves someone, but not the person the family called.",
+  "related": [
+    "changgwi",
+    "cheonyeo-gwisin",
+    "ssitgimgut",
+    "bari",
+    "jeoseung-saja"
+  ],
+  "sources": [
+    {
+      "title": "Neokgeonjigi-gut (넋건지기굿)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0012609"
+    },
+    {
+      "title": "Underground net: Must a standing drowned body never be touched? (2010)",
+      "publisher": "Weekly Kyunghyang",
+      "url": "https://weekly.khan.co.kr/article/201008252315311"
+    },
+    {
+      "title": "Mul-gwisin (물귀신) and mul-gwisin jakjeon (물귀신 작전)",
+      "publisher": "Urimalsaem, National Institute of Korean Language",
+      "url": "https://opendict.korean.go.kr/search/searchResult?query=%EB%AC%BC%EA%B7%80%EC%8B%A0"
+    }
+  ],
+  "caption": "An imagined plate: an old fisherman on a rocky bank peers into a dark pool at dusk; below the surface a bare foot dangles, a hand clamped around its ankle, and more pale hands reach up from the depths."
+}

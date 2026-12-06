@@ -1,0 +1,106 @@
+{
+  "id": "dongti",
+  "name": "Dongti",
+  "ko": "동티 · 동토",
+  "hanja": "動土",
+  "class": "sorcery",
+  "subtype": "Punishment for disturbing the sacred",
+  "tagline": "Break the ground, and what lives in it breaks you.",
+  "definition": "Dongti is the Korean folk term for the punishment, usually illness and in grave tellings death, believed to fall on anyone who disturbs earth, trees, stones or objects that a spirit owns or inhabits.",
+  "summary": "Dig in the wrong place, fell the wrong tree or move the wrong stone, and sickness pours out of the opened ground. Dongti strikes whether or not the trespass was meant; the cure is to name it, then drive it off or kill it.",
+  "tradition": "Folk belief",
+  "origin_axis": "impersonal",
+  "disposition": "Neutral",
+  "danger": 2,
+  "domain": "land",
+  "facts": {
+    "Also called": "Dongto (動土, “moving the earth”)",
+    "Kind": "Retribution for a broken taboo; close to an impersonal force",
+    "Triggered by": "Digging, felling trees, moving stones, repairing houses, disturbing shrines",
+    "Effects": "Sudden illness, in severe tellings death",
+    "Remedies": "Shamanic exorcism (pudakgeori); a blind reciter chanting the Dongto-gyeong",
+    "Prevention": "Choosing an auspicious day; offerings to mountain or earth spirits first"
+  },
+  "motifs": [
+    "Taboo",
+    "Earth",
+    "Illness",
+    "Boundaries"
+  ],
+  "sections": [
+    {
+      "heading": "The shovel that broke a taboo",
+      "paragraphs": [
+        "The word dongti comes from dongto, written with characters meaning “moving the earth.” In Korean folk belief it names the punishment that falls on someone who has disturbed something a spirit regards as its own: a patch of ground, an old tree, a stone, a shrine, a household object in which a god is lodged. The Encyclopedia of Korean Culture defines it simply as the penalty incurred by angering a spirit through a forbidden act.",
+        "What makes dongti frightening is that intention hardly matters. A farmer turning soil for a new wall, a family re-roofing the house, a crew clearing a slope for a grave — any of them can let it out without ever knowing anything was there. Ignorance is no defence. The ground does not ask."
+      ]
+    },
+    {
+      "heading": "What counts as a trespass",
+      "paragraphs": [
+        "Recorded examples fall into a few patterns. The most flagrant is damage to an object that stands for a deity — tearing down a village tutelary shrine (seonangdang) or burning a carved village guardian post (jangseung). Another is handling natural features under a spirit’s care without the proper procedure: cutting a tree or breaking ground without checking whether the day allowed it.",
+        "Big household projects were the most dangerous. Building, repairing a house, digging a new grave or moving an old one were traditionally preceded by rites to the mountain god (sansin) or the earth god; skip them, and dongti followed."
+      ]
+    },
+    {
+      "heading": "A penalty that does not care",
+      "paragraphs": [
+        "Dongti is framed as a spirit’s anger, but folklorists note that it behaves almost mechanically: the breach is made, the penalty falls. The Encyclopedia of Korean Culture describes it as essentially an impersonal supernatural force and sets it beside sal, an even more faceless idea of harmful influence. There is no one to apologise to and nothing that can be talked round.",
+        "The usual result is illness — sudden, unexplained, striking soon after the digging or the felling. In grave cases, the tellings say, it kills."
+      ]
+    },
+    {
+      "heading": "Catching the dongti",
+      "paragraphs": [
+        "Because the cause determines the cure, the first task is to find which disturbance let the misfortune out — a process often called “catching” the dongti. A household might call a mudang (shaman) to perform a pudakgeori, a small exorcistic rite, or summon a blind scripture reciter (maenggyeok, also called pansu) to chant the Dongto-gyeong.",
+        "That scripture does give the force a figure, a “dongto god,” but the figure has no story or character of its own. It is the misfortune given a name so that it can be addressed — and the Dongto-gyeong addresses it with hostility. Its content is largely about driving the dongto god far away, or killing it."
+      ]
+    },
+    {
+      "heading": "The day the roaming spirit is gone",
+      "paragraphs": [
+        "Prevention was the safer course, and it meant watching the calendar as closely as the ground. Before cutting a tree or breaking earth, people checked the day’s sign in the almanac, worked facing a direction free of son — a roaming spirit — and made offerings first.",
+        "Son is understood as a spirit that shifts its direction by the date and obstructs human affairs. The popular idea of son eomneun nal, a day when son is absent from every direction, still guides some families when they schedule moves and construction. On every other day, it is somewhere."
+      ]
+    },
+    {
+      "heading": "Dongti today",
+      "paragraphs": [
+        "Few Koreans now fear literal punishment for moving a stone, but the word survives: to say a project has “caught dongti” is to say it has gone wrong as though cursed. The gosa rite before construction, with a pig’s head and rice cakes, is still a familiar sight at building sites and openings, and it carries the old logic — ask before you open the ground.",
+        "The pattern also keeps resurfacing as rumour. Stories of a curse after an old tree is felled for a road, or of sickness among workers who moved a village guardian post, still circulate in local news and online, following exactly the shape the folk accounts describe."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The old post at the village edge is cracked and leaning, and the road crew is paid by the day. You lever it out of the ground before noon. The earth underneath is darker than it should be, and cold, and it smells like a cellar that has never been opened.",
+    "That night you cannot get warm. By the second night your hands shake too badly to hold a bowl, and your wife sends for the blind reciter. He sits by your mat and asks you, patiently, what you moved and where and on what day. You tell him. He nods and begins to chant — and you understand from the words that he is not asking anything to forgive you. He is telling it to go far away, or die."
+  ],
+  "signs": [
+    "Sudden illness soon after digging, building or felling a tree",
+    "Sickness or death following damage to a shrine, guardian post or sacred tree",
+    "Trouble after grave work done without a prior rite",
+    "A shaman or diviner tracing the illness back to the disturbance that let it out"
+  ],
+  "responses": [
+    "Rites to the mountain or earth god before breaking ground",
+    "Working only on safe days, facing directions free of son",
+    "A shaman’s pudakgeori, or a blind reciter chanting the Dongto-gyeong to drive off or kill the dongto god",
+    "Today: a gosa rite at construction sites and openings"
+  ],
+  "archive_note": "Adaptation idea, not tradition: the breach can be inherited through a house whose residents no longer know what lies beneath it.",
+  "related": [
+    "pungsu",
+    "sansin",
+    "sal",
+    "seongju",
+    "geumjul"
+  ],
+  "sources": [
+    {
+      "title": "Dongti (동티)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0016838"
+    }
+  ],
+  "caption": "An imagined plate: a spade stands in freshly dug earth beside a cracked, carved boulder, pale mist curling from the open pit, while a fringed straw rope hung with rags droops from a split post to a crow-filled tree."
+}

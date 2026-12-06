@@ -1,0 +1,112 @@
+{
+  "id": "yeommae",
+  "name": "Yeommae",
+  "ko": "염매",
+  "hanja": "魘魅",
+  "class": "sorcery",
+  "subtype": "Child-spirit sorcery",
+  "tagline": "A starved child, made into a weapon.",
+  "definition": "Yeommae is a form of black magic recorded in Korean sources in which a child is said to be kidnapped and starved to death so that its spirit can be used to harm people and extort property.",
+  "summary": "Steal a child, starve it, and keep what is left: that is yeommae as Korean folk-belief scholarship records it. The child’s spirit becomes a working curse, sent against enemies and fed on other people’s wealth.",
+  "tradition": "Historical curse belief",
+  "origin_axis": "practice",
+  "disposition": "Malevolent",
+  "danger": 5,
+  "domain": "house",
+  "facts": {
+    "Also called": "Grouped under mugo (巫蠱, witchcraft-curse) and bangjae (龐災, harm-magic)",
+    "Era": "Joseon period, as recorded by scholars and court sources",
+    "Key sources": "Encyclopedia of Korean Folk Beliefs; Seongho saseol cited as reference",
+    "The victim": "A kidnapped child, starved to death",
+    "Purpose": "To harm others and extort property through the child’s spirit",
+    "Countered by": "Shamans and ritual specialists who find and undo curses"
+  },
+  "motifs": [
+    "Curses",
+    "Children",
+    "Starvation",
+    "Bound spirits"
+  ],
+  "sections": [
+    {
+      "heading": "The hunger that was made on purpose",
+      "paragraphs": [
+        "Most Korean ghosts are accidents of grief: someone died badly and would not leave. Yeommae is the opposite. It names a ghost made deliberately, by a person, for use. In the Encyclopedia of Korean Folk Beliefs, the folklorist Suh Young-dae records that Korea had a custom called yeommae in which a child was kidnapped and starved to death, and the child’s spirit was then used to harm people and to extort their property.",
+        "The record is short, and it does not give a recipe. What it gives is enough: a stolen child, a death drawn out by hunger, and a spirit that afterwards belongs to whoever arranged that death. The hunger is the point. In Korean belief the dead who die wanting carry that want with them, and a child who died of starvation is a want with nothing else in it."
+      ]
+    },
+    {
+      "heading": "A spirit that works like poison",
+      "paragraphs": [
+        "Suh files yeommae under the first and worst kind of Korean curse-magic, the kind that works through gu (蠱), the poison-creature of East Asian sorcery. The classic gu is made by sealing venomous animals in a jar until one survivor becomes a spirit of harm. Suh notes that the jar method itself is not confirmed in Korea, but that the starved child’s spirit plays the same role: a captive thing, kept and directed, that kills on command.",
+        "The Joseon Annals wiki of the Academy of Korean Studies, in its entry on bangjae (龐災, harm-magic), defines yeommae the same way: a technique that uses the spirit of a dead child to harm another person. It lists yeommae alongside gu poison as the two forms of bangjae, the term the court records used for the magic of witches."
+      ]
+    },
+    {
+      "heading": "What the sources do and do not say",
+      "paragraphs": [
+        "The record is thin, and honesty requires saying so. The encyclopedia entries do not name a particular yeommae case, a village, a sorcerer or a date. They do not describe how the spirit was bound, where it was kept or how it was sent. Anything more specific than kidnapping, starvation and use of the spirit is not in the sources gathered here.",
+        "What the Joseon court records do document, in grim detail, is the wider trade in children’s remains for curse-work. In the investigation recorded in the Injo Sillok for 1647, servants confessed under interrogation to procuring bones they were told were a young child’s, to grinding bones into powder, and to obtaining a child’s foot with the toes still on it, all sent into the palace for cursing. That case is not called yeommae in the annals, but it shows that the bodies of dead children were imagined as curse material at the highest level of Joseon society."
+      ]
+    },
+    {
+      "heading": "Undoing the work",
+      "paragraphs": [
+        "Because a curse kept working until it was found, Suh notes that punishing a sorcerer was not enough. Shamans and ritual specialists (sulsa) were called in to locate the hidden curse and neutralise it. Goryeo and Joseon law, following Chinese precedent, treated curse-making as a grave crime; as early as 1371, under Goryeo, curse offenders were excluded from a general amnesty.",
+        "The encyclopedia also warns that curses were usually revealed through accusation, and that accusations could be false. Most of the famous royal curse cases, it says, were fabricated. Yeommae should be read in that light: a terrifying belief about what a neighbour or a rival might do, documented as a belief rather than as a proven practice."
+      ]
+    },
+    {
+      "heading": "The drama that woke it",
+      "paragraphs": [
+        "For most Korean viewers the word yeommae arrived with Revenant (악귀, Akgwi), the 2023 SBS occult drama written by Kim Eun-hee. As reported by the Kyunghyang Shinmun, its evil spirit is a taejagwi, a child ghost, created in a fictional 1958 village when a shaman is paid to starve a young girl to death, after which a family grows very rich.",
+        "The drama’s village, its date and its family are invented. Its core, a starved child turned into a spirit that brings someone else wealth and brings others ruin, follows what the folk-belief encyclopedia records about yeommae closely."
+      ]
+    }
+  ],
+  "signs": [
+    "A missing child, never found",
+    "Sudden illness or ruin in a rival household",
+    "A neighbour whose wealth rises as others fall",
+    "Hidden curse objects found when a house is searched"
+  ],
+  "responses": [
+    "Shamans and ritual specialists hired to find and break the curse",
+    "Prosecution of curse-making as a grave crime under Joseon law",
+    "Exclusion of curse offenders from amnesties"
+  ],
+  "nightmare": [
+    "The house at the end of the lane has been rich for three years now, and in all that time nobody has heard a child in it. You hear one tonight. Not crying — asking. A small voice behind the storeroom door, saying it is hungry, saying it in the polite form a child is taught to use with adults.",
+    "When the voice stops you realise it has moved. It is under your own floor now, beneath the warm stones, and the rice in your kitchen jar has gone grey. In the morning your neighbour bows to you at the well and asks, kindly, whether your family has been sleeping well."
+  ],
+  "archive_note": "The sources describe yeommae only in outline. The voice, the rice and the neighbour in the dramatised scene are invented; the kidnapping, starvation and use of the spirit for harm and gain are what the folk-belief encyclopedia records.",
+  "related": [
+    "godok",
+    "mugo",
+    "cheonyeo-gwisin",
+    "sal"
+  ],
+  "sources": [
+    {
+      "title": "Mugo (무고, 巫蠱)",
+      "publisher": "Encyclopedia of Korean Folk Culture (Encyclopedia of Korean Folk Beliefs), National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/topic/detail/2099"
+    },
+    {
+      "title": "Bangjae (방재, 龐災)",
+      "publisher": "Joseon Wangjo Sillok Sajeon (sillokwiki), Academy of Korean Studies",
+      "url": "http://dh.aks.ac.kr/sillokwiki/index.php/%EB%B0%A9%EC%9E%AC(%E9%BE%90%E7%81%BD)"
+    },
+    {
+      "title": "Injo Sillok, 25th year (1647), 4th month, 25th day",
+      "publisher": "Annals of the Joseon Dynasty, National Institute of Korean History",
+      "url": "https://sillok.history.go.kr/popup/print.do?id=kpa_12504025_001&gubun=kor"
+    },
+    {
+      "title": "Interview with Kim Eun-hee on the drama Akgwi (Revenant)",
+      "publisher": "Kyunghyang Shinmun, 6 August 2023",
+      "url": "https://www.khan.co.kr/article/202308061146011"
+    }
+  ],
+  "caption": "An imagined plate: a padlocked storeroom door in a prosperous house, bolts of silk and a full rice jar glimpsed beside it, a small straw shoe on the stone step and a wisp of smoke curling from under the door."
+}

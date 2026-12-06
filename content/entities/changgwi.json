@@ -1,0 +1,115 @@
+{
+  "id": "changgwi",
+  "name": "Changgwi",
+  "ko": "창귀",
+  "hanja": "倀鬼",
+  "class": "gwisin",
+  "subtype": "Bound ghost",
+  "tagline": "The tiger’s last meal is calling for its next.",
+  "definition": "A changgwi is the ghost of a person killed and eaten by a tiger, enslaved to the animal that ate it and freed only by leading someone else to the same death.",
+  "summary": "A person eaten by a tiger becomes its ghostly servant, bound until another victim takes its place. It weeps, sings sad songs and lures the people who knew it best toward the tiger.",
+  "tradition": "Folk belief",
+  "origin_axis": "human-dead",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "mountain",
+  "facts": {
+    "Also called": "Tiger’s ghost; the servant ghost of the tiger",
+    "Era": "Premodern folk belief, within a wider East Asian tiger-ghost idea",
+    "Region": "Mountain districts across the Korean peninsula",
+    "Haunts": "Mountain paths, ridges and the edges of villages near tiger country",
+    "Appearance": "Rarely described; known by weeping, sad singing and a familiar voice",
+    "Wards & remedies": "Sour plums and conch shells; a sealed, stone-piled grave left alone"
+  },
+  "motifs": [
+    "Lures travelers",
+    "Tigers",
+    "Familiar voices",
+    "Substitution"
+  ],
+  "sections": [
+    {
+      "heading": "The tiger’s servant",
+      "paragraphs": [
+        "The person you hear calling has already been eaten. In the belief recorded by the National Folk Museum of Korea, death does not release a tiger’s victim. The dead person becomes a changgwi, a ghost enslaved to the animal that killed them. It walks beside the tiger, scouts for its food and shows it the way.",
+        "There is one way out, and it runs through someone else. Another person must be eaten. When that happens the bond passes to the new victim, who inherits the same work. The changgwi is not hungry itself, and it need not hate anyone. It simply needs a replacement, and the people it knows best are the easiest to bring."
+      ]
+    },
+    {
+      "heading": "A friend’s voice on the ridge",
+      "paragraphs": [
+        "According to the museum’s account, the changgwi lures neighbours, friends and acquaintances rather than strangers. It hunts through the relationships it had in life. A call in a known voice, an errand that sounds plausible, a familiar figure at the edge of the path: the trust that once belonged to a living person becomes the tiger’s bait.",
+        "It is known by sound more than by shape. It weeps, and it sings mournful songs. The museum entry adds that a living person who cried or sang sad songs for no reason could be suspected of being possessed by one, so the ghost could be heard in a neighbour’s mouth as well as in the dark above the path."
+      ]
+    },
+    {
+      "heading": "A chain through the village",
+      "paragraphs": [
+        "What a changgwi leaves behind is the next changgwi. Every successful lure makes a new ghost with its own circle of friends, and that ghost in turn needs someone it knows. By the belief’s own logic, one tiger death does not end at the funeral. It moves outward through the dead person’s acquaintances, one familiar voice at a time.",
+        "That is what makes the belief so cruel. The victim is never a stranger to the thing that betrays them. In the changgwi belief the caller really is someone you knew, which separates it from the modern Jangsanbeom legend, where a mountain creature imitates a voice whose owner is absent."
+      ]
+    },
+    {
+      "heading": "Helping the tiger: an idiom with teeth",
+      "paragraphs": [
+        "The word comes from the wider Sinosphere. The character 倀 names this kind of tiger’s ghost in Chinese writing, and the four-character idiom 爲虎作倀, “to act as the changgwi for the tiger”, means helping a wrongdoer do harm. The Zdic dictionary traces it to Pei Xing’s Chuanqi, as preserved in the Taiping guangji.",
+        "Korean keeps the accusation alive. The Urimalsaem dictionary gives changgwi a figurative sense: a person who leads others into wrongdoing. The ghost’s crime survives in the language as a name for the living."
+      ]
+    },
+    {
+      "heading": "Stones, a steamer and an iron spike",
+      "paragraphs": [
+        "The tradition’s defences are blunt. The museum records that the changgwi is fond of sour plums and conch; if it eats them, it forgets to escort its tiger. Nothing in the account frees the ghost. The appetite works only as a distraction, a way to leave the tiger without its guide for a while.",
+        "Folklorist Cheon Jinki, writing for the museum, describes what a family did when a relative was taken by a tiger. Whatever remains were found were cremated. Stones were piled into a mound and covered with a siru, the round earthenware steamer used for rice cakes, and an iron skewer of the kind fitted to a spinning wheel was driven into the grave. He reads the round steamer as the sky, confining the ghost, and the iron as thunder, keeping it turning in place as a spinning wheel turns without travelling.",
+        "Then the family turned its back. The grave was not to be approached, ties with the dead were to be cut, and the weeds were left to grow. The ordinary duties of mourning were deliberately withheld from one of their own, to break the chain of substitution before it reached the next person on the list."
+      ]
+    },
+    {
+      "heading": "The changgwi now",
+      "paragraphs": [
+        "In modern Korea the changgwi appears in horror fiction, webtoons and online explanations of tiger lore, often alongside Jangsanbeom. Those retellings tend to give the ghost a body and a face. The documented belief needs neither: a voice you know, crying somewhere above the path, and a tiger waiting wherever it leads."
+      ]
+    }
+  ],
+  "nightmare": [
+    "Dusk on the ridge path, and you are the last one heading down. From the pines above, someone is singing, a slow, sad tune you know, in a voice you know. It is your neighbour, the one who went up for firewood last month and never came back. She calls to you. She says she needs help with her load, just a few steps off the path.",
+    "You stop. The singing turns to weeping. Behind it, in the dark between the trunks, something heavy shifts its weight. You remember what the old women say: she cannot go free until someone takes her place. She is still calling, kindly, patiently. She knows you. She knows you will want to help."
+  ],
+  "signs": [
+    "Weeping or mournful singing on a mountain path with no one in sight",
+    "A friend or neighbour, already taken by a tiger, calling you away from company",
+    "A living person crying or singing sad songs without cause, read as possession",
+    "Tiger deaths that follow one another through a circle of acquaintances"
+  ],
+  "responses": [
+    "Carry sour plums and conch, said to make the ghost forget its tiger",
+    "Cremate the remains, pile a stone mound and cap it with a siru steamer",
+    "Drive an iron spinning-wheel skewer into the grave to keep the ghost turning in place",
+    "Abandon the grave: no visits, no weeding, no ties with the dead"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a useful tension for a retelling is how much of the ghost’s old affection survives its need to escape. A changgwi that chooses whom to call, and agonises over it, turns a predator’s tool into a tragic character.",
+  "related": [
+    "jangsanbeom",
+    "sansin",
+    "arang",
+    "mul-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "Changgwi (Encyclopedia of Korean Folk Culture)",
+      "publisher": "National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/en/topic/detail/10291"
+    },
+    {
+      "title": "Changgwi (창귀, 倀鬼)",
+      "publisher": "Urimalsaem, National Institute of Korean Language",
+      "url": "https://opendict.korean.go.kr/search/searchResult?query=%EC%B0%BD%EA%B7%80"
+    },
+    {
+      "title": "為虎作倀",
+      "publisher": "Zdic (Han Dian)",
+      "url": "https://www.zdic.net/hant/為虎作倀"
+    }
+  ],
+  "caption": "An imagined plate: a translucent ghost in a torn gat and tattered robes stands on a moonlit mountain path, mouth open as if calling, while a tiger’s glowing eyes watch from the pines behind; a broken lantern lies at his feet."
+}

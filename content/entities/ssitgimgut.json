@@ -1,0 +1,105 @@
+{
+  "id": "ssitgimgut",
+  "name": "Jindo Ssitgimgut",
+  "ko": "진도 씻김굿",
+  "hanja": "珍島 씻김굿",
+  "class": "lore",
+  "subtype": "Mortuary rite",
+  "tagline": "Washing the way open for the dead.",
+  "definition": "Jindo Ssitgimgut is the shamanic rite of Jindo Island for washing away the resentments of the dead and guiding them to the next world, designated a national intangible heritage of Korea in 1980.",
+  "summary": "On Jindo, the dead are washed: a rolled effigy is cleansed with mugwort water, incense water and clear water, knots of grief are untied, and a long white cloth becomes the road to the other world.",
+  "tradition": "Ritual tradition",
+  "origin_axis": "practice",
+  "disposition": "Protective",
+  "danger": 0,
+  "domain": "underworld",
+  "facts": {
+    "Also called": "Ssitgimgut; a cheondo-gut (rite for sending the dead onward)",
+    "Region": "Jindo Island, South Jeolla",
+    "Performed by": "Hereditary dangol shamans with musicians",
+    "Status": "Important Intangible Cultural Property No. 72 (1980)",
+    "Key objects": "Yeongdon effigy, neok paper soul, gilbe cloth, three waters",
+    "Purpose": "Cleanse the dead of grudges and open the road to the afterlife"
+  },
+  "motifs": [
+    "Death",
+    "Washing",
+    "Journeys",
+    "Grief"
+  ],
+  "sections": [
+    {
+      "heading": "Why the dead need washing",
+      "paragraphs": [
+        "In southwestern Korea a death was not complete when the body was buried. The dead were thought to carry their han — grievances, regrets and unfinished attachments — and a soul weighed down by them might linger and trouble the living. Ssitgimgut, literally “washing rite,” is the Jeolla region’s answer: a cheondo-gut that cleanses the deceased of what binds them so that they can travel on to paradise.",
+        "The Jindo form is the most celebrated. It was designated Important Intangible Cultural Property No. 72 in 1980, a status now listed as national intangible heritage."
+      ]
+    },
+    {
+      "heading": "From the house gods to the open road",
+      "paragraphs": [
+        "A full rite runs through the night and into the morning, and its order varies with the occasion. The Encyclopedia of Korean Culture gives a typical sequence: Andang, honouring the household and village gods; Chogamangseok, calling the dead; Sonnim, for the smallpox deity; Jeseok-gut, for the gods of fortune; Seonyeong, for the family’s ancestors; Huiseol; then Ssitgim, the washing itself; Gopuri, the untying of knots; Gil-dakkeum, clearing the road; and Jongcheon-megi, which feeds the stray spirits who gathered to watch.",
+        "The early segments make the place safe and welcome; the later ones turn to the dead person alone.",
+        "Ssitgimgut is held for different occasions. It may follow a funeral, mark the anniversary of a death, or be performed for someone whose death was violent or untimely; one form, geonjigi, is for a drowning at sea, when the family fears the soul has not found rest. A related rite, san-ssitgim-gut, is held by the living in preparation for their own deaths. Throughout, the shaman may speak in the voice of the dead, letting relatives hear a last word."
+      ]
+    },
+    {
+      "heading": "Mugwort, incense and clear water",
+      "paragraphs": [
+        "For the washing, the deceased’s clothes are rolled inside a straw mat and stood upright as the yeongdon, a stand-in for the body. A brass bowl holding rice or the neok — a paper cut-out representing the soul — is set on top as a head, capped with a pot lid to make a hat. The dangol then sweeps the effigy with a broom dipped in water steeped with mugwort, water steeped with incense, and plain water; accounts list the three in differing orders. The washing is symbolic: it cleanses the soul rather than any body.",
+        "In Gopuri, a long cloth tied into seven knots stands for the knots of the dead person’s grievances, and the shaman loosens them one by one as she sings, often to the visible release of the mourners."
+      ]
+    },
+    {
+      "heading": "The gilbe and the parting road",
+      "paragraphs": [
+        "In Gil-dakkeum the road to the other world is made visible. A long white cotton cloth, the gilbe (also jilbe), is stretched out to stand for the road, and the shaman moves the soul’s container — the neok or the spirit basket — along it from one end to the other, singing the dead along the way. The cloth is the last stretch of the journey the living can share: when the soul reaches its end, the dead go one way and the living another."
+      ]
+    },
+    {
+      "heading": "Shamans, music and the living",
+      "paragraphs": [
+        "Jindo’s rite is the work of dangol, hereditary shamans who served particular families, together with musicians on drum, hourglass drum, gong, oboe, flute, fiddle and zithers. Its sung laments and sinawi ensemble music are admired as art in their own right. Park Byeong-cheon, born into a Jindo hereditary shaman family, was named a holder of the rite at its designation in 1980 and became its best-known modern performer.",
+        "Its purpose has always been double. The washing frees the dead, and the long night of song, weeping and laughter lets the living grieve together. The rite is still performed on Jindo and on stage, and it has inspired composers, dancers and filmmakers."
+      ]
+    }
+  ],
+  "signs": [
+    "Elements: the yeongdon, a mat-rolled bundle of the dead person’s clothes",
+    "Elements: washing with mugwort water, incense water and clear water",
+    "Elements: knotted cloth untied in Gopuri",
+    "Elements: the gilbe cloth stretched out as the road to the other world"
+  ],
+  "responses": [
+    "Today: commissioned by families on Jindo after a death",
+    "Transmitted through a designated heritage organisation",
+    "Staged in performances and festivals in Korea and abroad",
+    "Drawn on in modern music, dance and film"
+  ],
+  "archive_note": "Adaptation idea, not tradition: “Banjeon-gut,” an inverted ceremony that binds the dead, is an invented counterpart for this setting.",
+  "related": [
+    "bari",
+    "geumjul",
+    "sonnim",
+    "jeoseung-saja",
+    "human-pillar"
+  ],
+  "sources": [
+    {
+      "title": "Jindo Ssitgimgut (진도 씻김굿)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0054645"
+    },
+    {
+      "title": "Ssitgimgut (씻김굿)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0034204"
+    },
+    {
+      "title": "무악인 박병천 (Profile of Park Byeong-cheon, 1997)",
+      "publisher": "Seoul Shinmun",
+      "url": "https://www.seoul.co.kr/news/1997/08/02/19970802011001"
+    }
+  ],
+  "caption": "An imagined plate: on a dark shore a shaman in a white peaked hat sprinkles water with a brush over a straw-wrapped body, a long white cloth running toward the sea with a small paper figure on it, mourners kneeling around."
+}

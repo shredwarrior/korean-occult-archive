@@ -1,0 +1,124 @@
+{
+  "id": "yacha",
+  "name": "Yacha & Rakshasa",
+  "ko": "야차 · 나찰",
+  "hanja": "夜叉 · 羅刹",
+  "class": "akgwi",
+  "subtype": "Buddhist man-eaters and hell wardens",
+  "tagline": "Flesh-eaters of the burning grounds, leashed by a vow.",
+  "definition": "Yacha (yakṣa) and nachal (rākṣasa) are fierce beings from South Asian tradition who entered Korea through Buddhism: man-eating demons of the cremation ground and jailers of hell, some of them bound by vow into guardians of the dharma.",
+  "summary": "Imported with Buddhist scripture, rākṣasas haunt cremation grounds and eat human flesh; in Korean hell paintings nachal drive sinners through their torments. Yakṣas leashed by a vow stand guard among the Eight Classes — the closest thing Korea has to demons.",
+  "tradition": "Buddhist tradition",
+  "origin_axis": "foreign",
+  "disposition": "Ambivalent",
+  "danger": 4,
+  "domain": "underworld",
+  "facts": {
+    "Also called": "Yaksha, yakṣa; nachal, rākṣasa; nachalnyeo (female rākṣasas)",
+    "Era": "Arrived with Buddhism from the Three Kingdoms period onward",
+    "Region": "Temples, scriptures and Buddhist painting across Korea",
+    "Haunts": "Cremation grounds and strange shores in sutra tales; the hells; temple gates",
+    "Appearance": "Fierce, muscular, fanged; ox- and horse-headed wardens in hell; one yaksha in a lion crown",
+    "Wards & remedies": "Refuge in the Buddha, sutra recitation, rites for the dead before the Ten Kings"
+  },
+  "motifs": [
+    "Man-eaters",
+    "Hell",
+    "Buddhism",
+    "Foreign origins"
+  ],
+  "sections": [
+    {
+      "heading": "Eaters at the cremation ground",
+      "paragraphs": [
+        "They were feared long before they reached Korea. In early South Asian belief rākṣasas were night creatures that changed their shape, haunted the grounds where the dead were burned, and devoured human flesh. Yakṣas were older and stranger: powerful spirits linked to trees, wealth and particular places, able to bless or to harm whoever passed. Both were older than Buddhism.",
+        "Buddhism did not destroy them. Its scriptures describe such beings being converted by the Buddha and vowing to protect his teaching — a leash, not a cure. The Korean words yacha and nachal are the Chinese transcriptions of their Sanskrit names, read in Korean pronunciation, and they came to the peninsula with the rest of the Buddhist vocabulary from the fourth century onward."
+      ]
+    },
+    {
+      "heading": "Beautiful strangers on the shore",
+      "paragraphs": [
+        "The sutra tales are plain about what an unconverted rākṣasa does. It eats travellers. One well-known story tells of merchants shipwrecked on an island of rākṣasa women, welcoming and lovely, and flesh-eaters underneath. The disguise is the method: the face that greets you on a strange shore belongs to the thing that means to devour you.",
+        "Korean speech kept the plainest sense of the word. The Standard Korean Language Dictionary defines yacha simply as a fierce, malicious demon. Whatever the temples made of it, in ordinary mouths the yacha stayed a monster."
+      ]
+    },
+    {
+      "heading": "The jailers of hell",
+      "paragraphs": [
+        "Death does not take you out of the rākṣasa’s reach. The same dictionary records that nachal are said to torment sinners in hell. In Korean hell paintings and the Ten Kings imagery used in rites for the dead, the wardens who drive the damned through their punishments, including ox-headed and horse-headed jailers, may be called by that name.",
+        "Here the devourer has been given work. It no longer hunts at random; it is the instrument of a moral order, and every soul that order condemns is handed to it. Families who held rites for their dead before images of the Ten Kings were asking for a merciful judgement — and, with it, for their dead to be kept out of those hands."
+      ]
+    },
+    {
+      "heading": "Fangs turned outward",
+      "paragraphs": [
+        "Leashed, yakṣas join the palbujung, the Eight Classes of beings who guard the dharma alongside gods, dragons, gandharvas and others. The Korean cultural-heritage terminology dictionary defines yacha in exactly these terms: an Indian folk deity who became a protector within Buddhism and one of the Eight Classes. It notes a temple painting in Gyeongbuk where a yaksha wears a lion-crown cap.",
+        "The Eight Classes are carved in the antechamber of Seokguram grotto, and in many temples the Four Heavenly Kings at the gate command hosts of fierce attendants and trample lesser demons underfoot. Nothing in these figures has been softened. The fangs and the muscle are the same; the vow only points them away from the worshipper. The Lotus Sutra shows how thin that line is: it names ten rākṣasa daughters who vow to protect its devotees — man-eaters by nature, guardians by promise."
+      ]
+    },
+    {
+      "heading": "A country with few demons",
+      "paragraphs": [
+        "Honesty matters here. Korean folk tradition has few beings that match the Western idea of a demon: an independent, essentially evil spirit opposed to the divine. Yakṣas and rākṣasas come closest, and they are imported, and even they can be converted.",
+        "Most dangerous beings in Korean belief are something else. Many are the human dead, especially those who died wronged, young, unmarried or far from home, such as wongwi and cheonyeo gwisin, whose harm stems from grievance and lasts until a rite resolves it. Others are spirits angered by neglect or trespass, as in dongti. Still others are not beings at all but impersonal forces such as sal, a harmful influence that strikes by circumstance. The general terms japgwi and jabsin, miscellaneous ghosts and spirits, cover a crowd of minor nuisances rather than a hierarchy of evil. Modern words for devils, such as magwi and angma, owe much to Buddhist and later Christian vocabulary. The Korean dark is crowded; very little of it was born evil."
+      ]
+    },
+    {
+      "heading": "Masks of the fierce",
+      "paragraphs": [
+        "Against the devourers, Buddhist practice offered refuge in the Buddha and the recitation of sutras — the very teaching the converted beings had sworn to defend. For the dead it offered rites before the Ten Kings, so that the soul might be judged mercifully.",
+        "Today yacha and nachal appear mostly in temple art, in Buddhist literature, and in fantasy games, webtoons and dramas that borrow their names for monsters. Those uses usually flatten them into villains. The temple tradition is more unsettling: fierce, flesh-eating power placed under a vow, standing at the edge of the sacred, and dangerous on whichever side of that edge you meet it."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The ship breaks on the reef in the dark, and by morning you are lying on white sand with the other survivors. Women come down from the trees to meet you. They are beautiful and they are kind; they bring water, lead you inland, ask for nothing.",
+    "That night one of them sits beside you combing out her hair, and you notice the smell first — old smoke and something under it, like a burning ground after rain. Then you notice how few of the merchants who came ashore with you are still anywhere on the island. She smiles without opening her mouth. Somewhere behind the huts something is being eaten, slowly, and she is waiting for you to fall asleep."
+  ],
+  "signs": [
+    "In sutra tales, beautiful strangers on a strange shore who are flesh-eaters underneath",
+    "Ox- and horse-headed wardens driving sinners through the hells in Ten Kings paintings",
+    "Fanged, armoured figures at temple gates and in grotto reliefs, their fierceness turned outward"
+  ],
+  "responses": [
+    "Taking refuge in the Buddha and reciting the sutras the converted beings swore to protect",
+    "Rites for the dead before images of the Ten Kings, pleading for a merciful judgement"
+  ],
+  "archive_note": "Adaptation ideas, not tradition: bargains with fallen Sinjang and inherited debts are worldbuilding premises for this archive’s fiction.",
+  "related": [
+    "jeoseung-saja",
+    "sansin",
+    "layered-spirit",
+    "sal",
+    "dongti",
+    "cheonyeo-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "야차 (Yaksha), Cultural Heritage Terminology Dictionary",
+      "publisher": "Korean terminology database, kli.korean.go.kr",
+      "url": "https://kli.korean.go.kr/term/trgtWord/indexTrgtWord.do?trgtWordNo=1905"
+    },
+    {
+      "title": "The Princeton Dictionary of Buddhism (entries on yakṣa and rākṣasa)",
+      "publisher": "Robert E. Buswell Jr. and Donald S. Lopez Jr., Princeton University Press",
+      "url": ""
+    },
+    {
+      "title": "팔부중상 (Images of the Eight Classes)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059742"
+    },
+    {
+      "title": "나찰 and 야차 entries",
+      "publisher": "Standard Korean Language Dictionary, National Institute of Korean Language",
+      "url": ""
+    },
+    {
+      "title": "The Lotus Sutra, chapter 26 (Dhāraṇī)",
+      "publisher": "Kumārajīva’s Chinese translation; various English translations",
+      "url": ""
+    }
+  ],
+  "caption": "An imagined plate: a monk with a small gong kneels before candles as a crowned, fanged, armoured giant looms out of smoke above him, ox- and horse-headed wardens below driving bowed, naked figures through flames."
+}

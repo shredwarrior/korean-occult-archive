@@ -1,0 +1,102 @@
+{
+  "id": "bari",
+  "name": "Princess Bari",
+  "ko": "바리공주",
+  "hanja": "",
+  "class": "lore",
+  "subtype": "Guide of the dead",
+  "tagline": "The abandoned daughter who guides the dead.",
+  "definition": "Princess Bari is the abandoned seventh daughter of a king in a Korean shamanic narrative song, who journeys to the otherworld for life-restoring water and becomes a guide for the souls of the dead.",
+  "summary": "Thrown away at birth for being a seventh daughter, Bari alone agrees to fetch the water that can save her dying parents. Sung in mortuary rites across Korea, her story makes her the escort who leads the dead onward.",
+  "tradition": "Ritual narrative",
+  "origin_axis": "divine",
+  "disposition": "Protective",
+  "danger": 0,
+  "domain": "underworld",
+  "facts": {
+    "Also called": "Baridegi, Biridegi; the song is also called Bari-gongju muga or Ogu-puri",
+    "Era": "Oral shamanic tradition; about a hundred versions collected in modern fieldwork",
+    "Region": "Nationwide, with distinct Seoul, Honam and East Coast versions",
+    "Sung in": "Rites for the dead: Seoul jinogwi-gut, Honam ssitgim-gut, East Coast ogu-gut",
+    "Appearance": "In performance, evoked by the shaman’s costume and song rather than a fixed image",
+    "Role": "Leads the souls of the dead safely to the other world"
+  },
+  "motifs": [
+    "Abandonment",
+    "Journeys to the otherworld",
+    "Filial devotion",
+    "Rites for the dead"
+  ],
+  "sections": [
+    {
+      "heading": "The seventh daughter in a box",
+      "paragraphs": [
+        "In the shamanic narrative song, King Ogu and his queen long for a son and have daughter after daughter. When the seventh child is also a girl, the king orders her thrown away. Many versions set her adrift in a box on the water, and her name is often explained from the verb for discarding: Bari, the one who was thrown away.",
+        "In the central-western versions summarised by the Academy of Korean Studies, an elderly couple, Biri Gongdeok and his wife, take the infant in and raise her. The details of the rescue vary; in some tellings divine helpers or animals protect the box before it is found."
+      ]
+    },
+    {
+      "heading": "Water from the western world",
+      "paragraphs": [
+        "Years later the king and queen fall mortally ill. A diviner or a dream tells them that only medicinal water from a distant, otherworldly land can cure them. The six elder daughters, raised in the palace, each find a reason not to go. The abandoned seventh daughter is found and, though she owes her parents nothing, she agrees.",
+        "Her road crosses mountains, thorny fields and waters where the dead suffer. At its end the water is kept by a guardian, named Mujangseung in the central-western versions and Dongsuja in East Coast versions. He sets her years of labour, drawing water, cutting wood and tending fire, and in many tellings he becomes her destined husband and she bears him sons before she may leave with the water."
+      ]
+    },
+    {
+      "heading": "The funeral procession",
+      "paragraphs": [
+        "When Bari returns, she is often too late: she meets her parents’ funeral procession on the road. She stops it, opens the coffins and revives the king and queen with the water. Several versions add flowers from the otherworld that restore bone, flesh and breath before the water completes the cure.",
+        "Offered a reward, she does not ask for land or treasure. In many versions she chooses instead to become a guide for the dead, and her husband and sons receive roles in the ritual world as well. Some tellings present her as the founding deity of shamans, which is why her story belongs to the shaman’s own sacred history."
+      ]
+    },
+    {
+      "heading": "Sung for the newly dead",
+      "paragraphs": [
+        "The story is not simply told; it is performed. About a hundred versions have been collected. In Seoul it is sung in the malmi section of the jinogwi-gut for the dead; in Honam it belongs to the ogu-puri of the ssitgim-gut, the cleansing rite best known from Jindo; on the East Coast it is part of the ogu-gut.",
+        "In these rites the singer walks the deceased along the road that Bari once travelled. The long journey in the song becomes a map for the soul’s own crossing, and the cloth that is torn or opened in many mortuary rites gives that road a physical form. For the mourners, hearing how Bari brought her parents back makes the separation bearable without denying it."
+      ]
+    },
+    {
+      "heading": "A heroine for new readers",
+      "paragraphs": [
+        "Modern readers have found many meanings in Bari: the unwanted daughter who proves most faithful, a critique of son preference, a woman who travels where no man of her family will go. Novels, theatre, dance and picture books have retold her story, among them Hwang Sok-yong’s novel Princess Bari, which places a modern North Korean refugee girl in the role.",
+        "These are interpretations and adaptations. In ritual tradition, Bari is above all a compassionate escort, invoked so that the dead do not wander and the living can let them go."
+      ]
+    }
+  ],
+  "signs": [
+    "The narrative song sung at a rite for the recently dead",
+    "A ritual cloth torn or opened to make a road for the soul",
+    "Shamans in her section of the rite dressed as the travelling princess"
+  ],
+  "responses": [
+    "Holding a jinogwi-gut, ssitgim-gut or ogu-gut so the dead are guided onward",
+    "Commissioning the narrative song for a death thought to be troubled or untimely"
+  ],
+  "archive_note": "",
+  "related": [
+    "ssitgimgut",
+    "jeoseung-saja",
+    "arang",
+    "samsin",
+    "geumjul"
+  ],
+  "sources": [
+    {
+      "title": "바리공주 (Princess Bari)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0020479"
+    },
+    {
+      "title": "진도 씻김굿 (Jindo Ssitgimgut)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0054645"
+    },
+    {
+      "title": "Princess Bari (novel)",
+      "publisher": "Hwang Sok-yong; English translation by Sora Kim-Russell, Periscope",
+      "url": ""
+    }
+  ],
+  "caption": "An imagined plate: a woman in torn robes, a gourd at her waist and a willow staff in hand, wades a black river toward a flowering, sunlit bank while drowned faces and grasping hands rise around her."
+}

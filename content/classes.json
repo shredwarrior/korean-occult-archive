@@ -1,0 +1,254 @@
+{
+  "order": [
+    "gwisin",
+    "akgwi",
+    "yogoe",
+    "reapers",
+    "cosmic",
+    "sorcery",
+    "fiction"
+  ],
+  "classes": {
+    "gwisin": {
+      "name": "Wongwi",
+      "ko": "원귀 · 귀신",
+      "hanja": "鬼",
+      "plural": "The vengeful dead",
+      "color": "#a8c6d8",
+      "lede": "People who died wrong and refused to leave. Grief curdled into hunger — and the dead remember every name.",
+      "body": [
+        "In Korean belief a bad death makes a bad ghost. Murder, drowning, a woman dying unmarried, a child dying before its parents: each leaves han (한), a knot of grievance that does not dissolve with the body. The wongwi (원귀, grudge-ghost) carries that knot back to the living.",
+        "They do not haunt at random. They return to the house, the road and the family that wronged them, and the tellings are blunt about what follows — sickness, madness, a run of deaths, the next magistrate found dead at dawn."
+      ],
+      "traits": [
+        "Once human",
+        "Driven by han — a grievance that outlives the body",
+        "Targets the living who wronged it, and anyone in the way"
+      ]
+    },
+    "akgwi": {
+      "name": "Akgwi",
+      "ko": "악귀 · 야차",
+      "hanja": "魔",
+      "plural": "Demons and devourers",
+      "color": "#c9415b",
+      "lede": "Malice with a body. Man-eaters, plague-bringers and things that were never human and never meant well.",
+      "body": [
+        "Akgwi (악귀) is the blunt word for a spirit that does harm because harm is what it is. Many arrived with Buddhism — the yaksha and rakshasa of Indian scripture, flesh-eaters who haunt charnel grounds — and settled into Korean temple art and nightmare alike.",
+        "Others are native: the crowd of nameless japgwi (잡귀) that gather at every death and every rite, waiting to be fed or to take what is not offered."
+      ],
+      "traits": [
+        "Malevolent by nature",
+        "Devourers of flesh, breath or fortune",
+        "Driven off, bound or bribed — rarely reasoned with"
+      ]
+    },
+    "yogoe": {
+      "name": "Yogoe",
+      "ko": "요괴",
+      "hanja": "妖",
+      "plural": "Monsters and shapeshifters",
+      "color": "#e0703f",
+      "lede": "Things that were never human: foxes that wear dead women, serpents that rot in lakes for a thousand years, a beast that eats iron until the country burns.",
+      "body": [
+        "Yogoe (요괴) are uncanny creatures — animals grown wrong with age, objects that woke, predators that learned to wear faces. They hunt, mimic, devour and multiply.",
+        "Not all of them want you dead. Some want your liver, your voice, your wealth or a wrestling match until dawn. The ones that seem friendly are the ones the tellings warn about most."
+      ],
+      "traits": [
+        "Never human",
+        "Shapeshifting, mimicking or growing without limit",
+        "Predators first; bargains second"
+      ]
+    },
+    "reapers": {
+      "name": "Jeoseung",
+      "ko": "저승 · 신벌",
+      "hanja": "冥",
+      "plural": "Reapers and wrathful powers",
+      "color": "#8f9bd6",
+      "lede": "The powers that collect the dead and punish the living: underworld messengers, plague gods who arrive as guests, mountain lords whose anger empties villages.",
+      "body": [
+        "Korean tradition gives death its own officials. Messengers from jeoseung (저승) arrive with a list of names; the smallpox god comes as an honoured guest who must not be offended; a mountain spirit can withdraw its protection and let the tiger in.",
+        "These are not demons, but they are not merciful. They follow rules — and the stories are about what happens when someone breaks them."
+      ],
+      "traits": [
+        "Agents of death, disease and divine punishment",
+        "Bound by rules, not by mercy",
+        "Feared, placated, never safely ignored"
+      ]
+    },
+    "cosmic": {
+      "name": "Cheonbyeon",
+      "ko": "천변 · 우주의 괴이",
+      "hanja": "天",
+      "plural": "Cosmic horrors",
+      "color": "#7fd1e6",
+      "lede": "Terrors at the scale of the sky: hounds that bite the sun, serpents that would be dragons, omens written across the heavens.",
+      "body": [
+        "Some Korean tales reach past the village and the mountain to the sky itself. Eclipses are wounds left by the teeth of fire-dogs from a kingdom of darkness; comets and strange lights were recorded by court astronomers as warnings of catastrophe.",
+        "This class gathers the beings and portents that threaten the order of the world rather than a single household."
+      ],
+      "traits": [
+        "Sky, sea and world-scale threats",
+        "Explain eclipses, comets and catastrophes",
+        "Omens as much as monsters"
+      ]
+    },
+    "sorcery": {
+      "name": "Jeoju & Sasul",
+      "ko": "저주 · 사술",
+      "hanja": "咒",
+      "plural": "Curses and black arts",
+      "color": "#9cb46f",
+      "lede": "Harm made on purpose, or released by mistake: poison-sorcery in a sealed jar, curses buried under a rival’s floor, a child walled into a foundation.",
+      "body": [
+        "Korean records are full of people accused of making harm — breeding venomous creatures into gu poison, burying cursed objects near a rival, binding a dead child’s spirit into service. Court annals record executions for it.",
+        "Alongside deliberate sorcery stand the impersonal killing-forces: sal (살) that attaches to a date or a direction, and dongti, the misfortune that pours out of disturbed ground."
+      ],
+      "traits": [
+        "Black magic, curses and sacrificial lore",
+        "Impersonal killing-forces released by mistake",
+        "Documented in court records and village tellings alike"
+      ]
+    },
+    "fiction": {
+      "name": "Original Fiction",
+      "ko": "창작",
+      "hanja": "幻",
+      "plural": "Original fiction",
+      "color": "#a28fd0",
+      "lede": "Inventions written for this archive, built from the logic of the real traditions — and labelled so you never mistake one for the other.",
+      "body": [
+        "Some entries are not folklore at all. They are original horror concepts that borrow the grammar of Korean belief: han, possession, inherited curses, the voices of the dead.",
+        "They are kept in their own class so the rest of the archive stays trustworthy."
+      ],
+      "traits": [
+        "Invented for this archive",
+        "Built on documented motifs",
+        "Never presented as tradition"
+      ]
+    },
+    "lore": {
+      "name": "Rites & Wards",
+      "ko": "굿 · 부적",
+      "hanja": "符",
+      "plural": "Rites, wards and guardians",
+      "color": "#64b9a6",
+      "lede": "Not monsters — the human side of the war. The ropes, talismans, rites and household guardians people raised against everything in the bestiary.",
+      "body": [
+        "Every terror in this archive has a countermeasure. Straw ropes close a gate after a birth; cinnabar talismans burn against sal and spirits; shamanic gut ceremonies wash the dead so they will not return.",
+        "These are human practices and the guardian figures people invoked, kept apart from the bestiary on purpose."
+      ],
+      "traits": [
+        "Made, performed or invoked by people",
+        "Defences against the bestiary",
+        "Not classed as beings"
+      ]
+    }
+  },
+  "axes": {
+    "origin": [
+      [
+        "human-dead",
+        "The human dead"
+      ],
+      [
+        "divine",
+        "Divine or deified"
+      ],
+      [
+        "animal",
+        "Animal or beast"
+      ],
+      [
+        "object",
+        "Made or transformed things"
+      ],
+      [
+        "foreign",
+        "Imported (Buddhist)"
+      ],
+      [
+        "impersonal",
+        "Impersonal force"
+      ],
+      [
+        "practice",
+        "Human practice"
+      ],
+      [
+        "invented",
+        "Invented"
+      ]
+    ],
+    "disposition": [
+      "Protective",
+      "Neutral",
+      "Ambivalent",
+      "Malevolent"
+    ],
+    "domain": {
+      "mountain": "Mountains",
+      "water": "Water & shore",
+      "house": "The house",
+      "village": "The village",
+      "road": "Roads & crossings",
+      "underworld": "The other world",
+      "land": "Land & graves",
+      "body": "Body & birth",
+      "sky": "The sky"
+    }
+  },
+  "glossary": [
+    [
+      "Han",
+      "한",
+      "A knot of grief, resentment and longing left by injustice or loss; the most common reason a Korean ghost remains."
+    ],
+    [
+      "Gut",
+      "굿",
+      "A shamanic ceremony in which a mudang addresses gods and the dead through song, dance, offerings and possession."
+    ],
+    [
+      "Mudang",
+      "무당",
+      "A shaman, usually a woman, who mediates between people and spirits."
+    ],
+    [
+      "Jeoseung",
+      "저승",
+      "The other world of the dead; set against iseung (이승), this world."
+    ],
+    [
+      "Sal",
+      "살",
+      "A malign force or influence that can attach to a person, time or place."
+    ],
+    [
+      "Japgwi japsin",
+      "잡귀잡신",
+      "The crowd of minor, nameless spirits that hover at the edges of every rite and receive offerings so they do no harm."
+    ],
+    [
+      "Bujeok",
+      "부적",
+      "A paper talisman, traditionally drawn in red cinnabar on yellow paper."
+    ],
+    [
+      "Myeongdang",
+      "명당",
+      "An auspicious site in pungsu, where vital energy gathers."
+    ],
+    [
+      "Seonangdang",
+      "서낭당",
+      "A village guardian shrine, often a stone cairn and an old tree hung with cloth at a pass or village entrance."
+    ],
+    [
+      "Jangseung",
+      "장승",
+      "Carved wooden or stone guardian posts that stand in pairs at village entrances."
+    ]
+  ]
+}

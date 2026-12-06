@@ -1,0 +1,93 @@
+{
+  "id": "dokkaebi",
+  "name": "Dokkaebi",
+  "ko": "도깨비",
+  "hanja": "",
+  "class": "yogoe",
+  "subtype": "Goblin and trickster",
+  "tagline": "A thing of old brooms and blood that plays rough.",
+  "definition": "A dokkaebi is a Korean goblin, often born from a worn-out household object stained with human blood, that waylays people at night, forces them into contests and tricks, and can make or ruin a fortune.",
+  "summary": "Dokkaebi spring from discarded things such as an old broom, often stained with blood, and come out at night to wrestle, mislead and torment. Their favour can bring sudden gold; their offence brings beatings, wrecked households and fire.",
+  "tradition": "Oral tradition",
+  "origin_axis": "object",
+  "disposition": "Ambivalent",
+  "danger": 2,
+  "domain": "village",
+  "facts": {
+    "Also called": "Dochaebi, Yeonggam (Jeju) and other forms; dokkaebi call men ‘Kim seobang’",
+    "Era": "Long-standing oral tradition; widely collected in the 20th century",
+    "Region": "Nationwide; strong fishing-village cults in the southwest",
+    "Haunts": "Abandoned houses, crossroads, marshes, mills, shorelines at night",
+    "Appearance": "Varies; tall, shaggy, often one-legged or unseen; horned image is late",
+    "Wards & remedies": "Cockcrow and dawn drive it off; offerings of buckwheat food"
+  },
+  "motifs": ["Tricksters", "Fire", "Wealth", "Wrestling"],
+  "sections": [
+    {
+      "heading": "A broom left in the dark",
+      "paragraphs": [
+        "Dokkaebi are not ghosts. Korean tradition keeps a clear line between gwisin, the spirits of dead people, and dokkaebi, which are a different kind of being altogether. In many tellings they come into existence when an ordinary household object, worn out and thrown away, takes on a life of its own: an old broom, a pestle, a fragment of some broken household thing. Trees, stones and other natural things can become dokkaebi too.",
+        "Both the Academy of Korean Studies and the National Folk Museum add the detail that makes the origin uncanny: objects worn by human hands become dokkaebi especially when they have been stained with human blood, often women’s menstrual blood. Among the best-known stories are those in which a man fights a dokkaebi at night and ties it up, only to find an old broom in its place the next morning."
+      ]
+    },
+    {
+      "heading": "A stranger who wants to wrestle",
+      "paragraphs": [
+        "Dokkaebi hunt for play, and above all for ssireum, Korean wrestling. A traveller walking home at night may be stopped by a large stranger who demands a match and will not let him pass. The contest can last until the cock crows, when dokkaebi are said to flee. Dokkaebi are often described as having only one leg, and in a tale summarised by the Academy of Korean Studies the young man wins by hooking that single leg and throwing it down.",
+        "They are said to know only one surname, Kim, and so address every man they meet as Kim seobang. They are drawn by buckwheat foods such as meomil-muk, buckwheat jelly, and by drink. A clever person in the tales can win a dokkaebi’s favour with food; a careless one finds that its games do not stop when he wants them to."
+      ]
+    },
+    {
+      "heading": "Pots on the roof, fire in the night",
+      "paragraphs": [
+        "Dokkaebi can be destructive, especially when they have been offended. In some tellings they move a family’s cooking pots onto the roof overnight, drive a cow into an impossible place, throw sand at the windows or set fires. A household that has crossed one wakes to find its world rearranged by something it never saw.",
+        "Dokkaebibul (도깨비불), dokkaebi fire, is the name for unexplained lights seen at night over fields, graveyards, marshes and the sea. Tales describe lights that split and recombine, move in procession, or lead travellers astray in the dark. The phrase is still used in Korean for will-o’-the-wisp phenomena."
+      ]
+    },
+    {
+      "heading": "The club and the price of greed",
+      "paragraphs": [
+        "The dokkaebi’s most famous possession is the bangmangi (방망이), a magic club. Strike the ground with it, name what you want, and gold or silver pours out. In the tale of the good and greedy brothers, a poor, kind woodcutter accidentally scares a band of dokkaebi into fleeing and leaving the club behind; his greedy brother tries to repeat the trick and is beaten for his trouble.",
+        "Dokkaebi are notoriously gullible and forgetful, and popular retellings play on it: a man tells them that what he fears most is money, and they bury him in coins to punish him; a dokkaebi borrows money and repays it every night, forgetting that it already has. These two tales were not located in the reference works this archive checked. Names vary by region, among them Dochaebi and, on Jeju, Yeonggam."
+      ]
+    },
+    {
+      "heading": "Bargain and expulsion",
+      "paragraphs": [
+        "On the southwestern coast and islands, the dokkaebi was addressed in ritual, and the relationship was a bargain. Fishing communities made offerings of buckwheat food to dokkaebi, in rites called dokkaebi gosa, so that they would drive shoals of fish into fixed nets; on Jeju the dokkaebi god Yeonggam is offered pork, millet dumplings and soju.",
+        "Where the bargain failed, people drove them out. On Jindo a dokkaebi-gut was held at night on the first day of the second lunar month by married women only. Faces masked or blackened with charcoal, they went from house to house making noise, one carrying a petticoat stained with menstrual blood on a pole, to drive out dokkaebi and other spirits; a photo caption in the encyclopedia links the rite to epidemic. Beyond rites, the oldest defences are the simplest: hold out until cockcrow and dawn."
+      ]
+    },
+    {
+      "heading": "Horns and the modern image",
+      "paragraphs": [
+        "Today dokkaebi are often drawn with horns, tiger-skin loincloths and spiked iron clubs. Folklorists such as Kim Jong-dae argue that this image is the Japanese oni, spread through colonial-era Korean-language school readers: from the 1923 edition, the lump-removing old man tale (혹부리 영감), which has a Japanese counterpart, was illustrated with a horned oni. The oldest known Korean painting of a dokkaebi, from 1892, shows no horns. How far older Korean tellings lacked any horned imagery is still debated, but the traditional dokkaebi was more shapeless and varied, often described by sound and behaviour rather than appearance, a presence on a night road rather than a costume. Recent Korean dramas and festivals have tried to recover that older, stranger figure."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The man who steps out of the dark at the bend in the road is a head taller than you and smells of damp straw. ‘Kim seobang,’ he says, though that is not your name, and he wants to wrestle. You try to walk around him and he is in front of you again.",
+    "So you grapple in the dust, hour after hour, and he does not tire. Your arms shake. Across the paddies, lights that are not lanterns split apart and drift together. No cock crows. Then you remember what your grandfather told you, feel down for his leg, the only one, hook it and throw. In the grey of morning you are kneeling in the road on an old broom, bound tight with your own sash."
+  ],
+  "signs": [
+    "A stranger on a night road who will not let you pass without a match",
+    "Lights splitting and drifting over a marsh",
+    "Pots found on the roof, or a cow in an impossible place",
+    "An old broom found at dawn where a night opponent stood"
+  ],
+  "responses": [
+    "Wrestle it, hooking its single leg to throw it",
+    "Hold out until cockcrow, when it is said to flee",
+    "Buy its favour with buckwheat jelly or drink",
+    "Coastal offerings for a catch, or a dokkaebi-gut to drive it out"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a dokkaebi born from an object that witnessed a crime, still holding the memory in the bloodstain that woke it.",
+  "related": ["gumiho", "bulgasari", "seongju", "sonnim", "dongti", "haetae"],
+  "sources": [
+    { "title": "Dokkaebi (도깨비)", "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies", "url": "https://encykorea.aks.ac.kr/Article/E0015527" },
+    { "title": "Dokkaebi-gut (도깨비굿)", "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies", "url": "https://encykorea.aks.ac.kr/Article/E0015529" },
+    { "title": "Dokkaebi", "publisher": "Encyclopedia of Korean Folk Culture, National Folk Museum of Korea", "url": "https://folkency.nfm.go.kr/en/topic/detail/11917" },
+    { "title": "Report on the horned dokkaebi image and colonial-era textbooks (in Korean)", "publisher": "Newsis", "url": "https://www.newsis.com/view/NISX20260704_0003695674" }
+  ],
+  "caption": "An imagined plate: a farmer in white clothes wrestles a towering shaggy figure of straw-like hair with glowing eyes and a grin, on a moonlit path between flooded paddies where pale lights hover; a broken frame and straw hat lie nearby."
+}

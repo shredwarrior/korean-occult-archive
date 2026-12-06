@@ -1,0 +1,109 @@
+{
+  "id": "godok",
+  "name": "Godok",
+  "ko": "고독",
+  "hanja": "蠱毒",
+  "class": "sorcery",
+  "subtype": "Poison curse",
+  "tagline": "Three creatures go into the jar. One comes out hungry.",
+  "definition": "Godok is the East Asian poison-curse made by sealing venomous creatures in a vessel until a single survivor becomes gu, a spirit-like agent of killing, recorded in Korean texts of the late Joseon period.",
+  "summary": "Seal a toad, a centipede and a snake in a jar until one has eaten the others; the survivor is gu, a poison with a will. Its victims vomited blood and wasted. Its keeper grew rich. Making it was a capital crime.",
+  "tradition": "Historical curse belief",
+  "origin_axis": "practice",
+  "disposition": "Neutral",
+  "danger": 2,
+  "domain": "house",
+  "facts": {
+    "Also called": "Gu poison; a form of mugo (巫蠱), witchcraft-curse",
+    "Era": "Ancient Chinese roots; recorded in Korea in Joseon-era texts",
+    "Key Korean source": "Yi Gyu-gyeong’s Oju yeonmun jangjeon sango (19th century)",
+    "Key objects": "A sealed vessel; toad, centipede, snake",
+    "Effects": "Stomach and chest pain, vomiting blood, wasting",
+    "Remedies": "Medicinal pills such as jageumdan in Joseon medical books"
+  },
+  "motifs": [
+    "Curses",
+    "Poison",
+    "Vessels",
+    "Hidden harm"
+  ],
+  "sections": [
+    {
+      "heading": "Three creatures in a jar",
+      "paragraphs": [
+        "Godok, written with characters meaning “gu” and “poison,” names both a deadly poison and the curse-magic that breeds it. The National Folk Museum of Korea summarises the method as the nineteenth-century Joseon scholar Yi Gyu-gyeong recorded it in his encyclopaedic miscellany Oju yeonmun jangjeon sango: a toad, a centipede and a snake are shut together in a vessel and left to devour one another. The lid stays on. The last one living becomes the gu.",
+        "What crawls out of that account is no longer an animal. It is a spirit-like thing that can kill, made by starvation and slaughter, and it does not stay in the jar."
+      ]
+    },
+    {
+      "heading": "Fed on wine and meat",
+      "paragraphs": [
+        "The gu has a keeper, and the keeper feeds it — wine and meat, the record says, as if it were a guest of the house. Then the keeper sends it out, into other people’s food. The victim eats at a neighbour’s table, or takes something offered in kindness, and carries the curse home inside the body.",
+        "This is what made godok frightening rather than merely poisonous. It was not a weapon used once and thrown away. It was a hungry household dependant, kept and fed for years, and every year it needed to be sent out again."
+      ]
+    },
+    {
+      "heading": "Blood, wasting, and a neighbour’s good fortune",
+      "paragraphs": [
+        "The same record lists what the gu leaves behind. Its victims suffer pain in the stomach and chest, vomit blood and bleed, and waste away; they die as though insects had crept into their joints.",
+        "Meanwhile the keeper prospers. The curse was believed to drain the wealth of other households into the keeper’s own, so that one family’s rise was paid for by another family’s funerals. That double edge — secret killing paired with unexplained gain — made godok a ready accusation. A neighbour whose fortunes swelled while others sickened could be suspected of keeping something in a jar, and once that suspicion took hold, it was hard to prove otherwise."
+      ]
+    },
+    {
+      "heading": "A hundred creatures on the fifth day of the fifth month",
+      "paragraphs": [
+        "Godok came to Korea from a long East Asian lineage. Chinese histories such as the Book of Sui describe a “snake gu” bred from a hundred creatures set to fight in a vessel on the fifth day of the fifth month, and the Ming physician Li Shizhen’s Bencao gangmu discusses both the making and the curing of gu.",
+        "The law set the price at a life. Under the Great Ming Code, which Joseon applied as its criminal law, making or keeping gu poison was a capital crime."
+      ]
+    },
+    {
+      "heading": "Pills against the poison",
+      "paragraphs": [
+        "Korean physicians kept cures for malice beside their remedies for fever and cough. Kang Myeong-gil’s Jejung sinpyeon (1799) prescribes jageumdan against it, and Hwang Pil-su’s Bangyak happyeon (1884) lists taeeul jageumdan — also called manbyeong haedokdan, the pill that resolves the poison of ten thousand illnesses.",
+        "What these texts document is a belief, a set of recipes and a set of cures. They show that people feared gu, wrote it down and prescribed against it; they do not show how often anyone actually made one. As with witchcraft charges elsewhere, the fear likely did much of its work as an explanation for sudden wasting illness and as an accusation against an enemy. The National Folk Museum traces the core belief to an old faith in the special power of venomous animals, carried from ancient society onward."
+      ]
+    },
+    {
+      "heading": "The jar in modern horror",
+      "paragraphs": [
+        "The sealed jar of fighting creatures has become a stock image in East Asian horror fiction, film and games, usually much embellished. Gu used for love spells, possession, or a vengeful ghost living in the jar are modern developments, not what the Korean records describe.",
+        "The historical sources hold something plainer and worse: a world in which a man vomiting blood could look across the wall at a prospering neighbour and believe he knew why."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The rice is good and your neighbour keeps refilling your bowl. His house has a new roof this year, a new ox, a new grandson. Yours has had two funerals. On the way home the first cramp folds you over in the lane, low under the ribs, like something turning to find a better place to sit.",
+    "By the third night you are spitting red into the basin and your knees ache as if something is walking in them. Your wife has gone to the physician for jageumdan. You lie listening to the dark and think of the earthenware jar you once glimpsed on his back shelf, lidded and tied, and of the bowl of wine that sat beside it — poured, as though for a guest."
+  ],
+  "signs": [
+    "Sudden stomach and chest pain after eating at another’s table",
+    "Vomiting blood, bleeding, and a wasting that feels like insects in the joints",
+    "A household growing rich while the neighbours sicken and die",
+    "A sealed vessel kept in secret and fed wine and meat"
+  ],
+  "responses": [
+    "Jageumdan or taeeul jageumdan, prescribed in Joseon medical books",
+    "Death: making or keeping gu was a capital crime under the Ming Code Joseon applied",
+    "Suspicion and accusation against a supposed keeper"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a spirit emerging from the vessel is a fictional extension.",
+  "related": [
+    "pungsu",
+    "layered-spirit",
+    "sal",
+    "bujeok"
+  ],
+  "sources": [
+    {
+      "title": "Godok (고독, 蠱毒)",
+      "publisher": "Encyclopedia of Korean Folk Culture, National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/topic/detail/12330"
+    },
+    {
+      "title": "The Great Ming Code / Da Ming lü (trans. Jiang Yonglin)",
+      "publisher": "University of Washington Press, 2005",
+      "url": ""
+    }
+  ],
+  "caption": "An imagined plate: a lidded earthenware jar bound with cord and a red-stained paper strip sits on a dark shelf, a centipede’s legs bristling from under the lid; a cup of red liquid and a plate of meat before it, a snakeskin below."
+}

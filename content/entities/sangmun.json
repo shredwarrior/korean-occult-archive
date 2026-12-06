@@ -1,0 +1,112 @@
+{
+  "id": "sangmun",
+  "name": "Sangmun",
+  "ko": "상문 · 상문살",
+  "hanja": "喪門",
+  "class": "gwisin",
+  "subtype": "The newly dead and death’s contagion",
+  "tagline": "The dead are most dangerous in their first month.",
+  "definition": "Sangmun is, in Korean shamanic belief, the dangerous spirit of a person dead less than a month, and by extension the malign force (sangmunsal) that spreads from a death and strikes those who visit a house of mourning.",
+  "summary": "For the first month the dead are not yet ancestors; they are sangmun, raw and dangerous. Visit the house of mourning and the death can come home with you as sangmunsal — sickness that only a rite of the dead can lift.",
+  "tradition": "Folk belief",
+  "origin_axis": "human-dead",
+  "disposition": "Malevolent",
+  "danger": 3,
+  "domain": "house",
+  "facts": {
+    "Also called": "Sangmunsal (喪門煞); sangmunsalgwi (喪門殺鬼) for spirits gathering at a mourning house",
+    "Who becomes one": "Anyone in roughly the first month after death",
+    "Spreads from": "The direction in which a person died; funeral goods and death notices",
+    "Symptoms": "Illness or unease after visiting a house of mourning",
+    "Region": "Across Korea; named types in Seoul’s shamanic rites",
+    "Wards & remedies": "Sangmun-puri rite; peppers roasted in an iron pot; funeral songs"
+  },
+  "motifs": [
+    "The newly dead",
+    "Funerals",
+    "Contagion",
+    "Death pollution"
+  ],
+  "sections": [
+    {
+      "heading": "Not yet an ancestor",
+      "paragraphs": [
+        "Korean belief does not treat a corpse as finished. In the Encyclopedia of Korean Culture, sangmun (喪門) is defined as the spirit of a person who died less than a month before — the soul in its first, raw state, before rites have carried it on. That newly dead soul is regarded as dangerous, troubling to the living around it. The entry compares it to the Japanese aramitama, the ‘rough spirit’ of the recently dead.",
+        "The name is broader than a single ghost. Some sources use sangmun for the bad energy that rises from any death, or for the impurity of the funeral itself (sangsa-bujeong). The danger is not a grudge against anyone in particular. It is closer to contagion: death leaks, and those nearby can catch it."
+      ]
+    },
+    {
+      "heading": "Struck at the house of mourning",
+      "paragraphs": [
+        "That contagion has a name: sangmunsal (喪門煞), the sal or killing-force of the mourning gate. The Encyclopedia of Korean Culture’s entry on sal describes it as a vicious energy said to spread from the direction in which a person died. Someone who visits a house of mourning and comes home feeling ill or wrong is said to have been struck by sangmunsal.",
+        "It travels with things as well as people. The shamanic songs of Seoul name sangmun that move with the candles and condolence money carried between houses, and with the paper notice that announces a death. They name sangmunsalgwi (喪門殺鬼), the evil spirits that gather at a mourning house — the crowd that comes when the gate is open."
+      ]
+    },
+    {
+      "heading": "A roll call of the newly dead",
+      "paragraphs": [
+        "In Seoul’s twelve-part shamanic ceremony, the opening purification episode, bujeong-geori, calls the sangmun by type so that none is overlooked: male sangmun and female sangmun, elderly and young, the sangmun of a woman with unbound hair in mourning, inner and outer sangmun. A shamanic song from Hwaseong speaks of ‘floating’ and ‘wet’ sangmun without explaining the distinction.",
+        "The prescription in every case is the same. The encyclopedia describes sangmun as a dangerous spirit that must be briefly entertained and then quickly driven out. It is not invited to stay, and it is never ignored.",
+        "The Encyclopedia of Korean Culture’s survey of japgwi, the nameless lower spirits, files sangmun among the spirits of the dead, beside the wandering gaekgwi and the ghosts of the unmarried — while defining the word in a note as an extremely unlucky direction. The two senses never fully separate. Sangmun is both the new ghost and the bearing from which its death leaks out."
+      ]
+    },
+    {
+      "heading": "Peppers, songs and the sending-off",
+      "paragraphs": [
+        "The rite for lifting it is sangmun-puri (상문풀이). The Encyclopedia of Korean Culture describes it as a purification for the impurity of a death, usually performed together with dwitjeon-geori, the closing episode of a gut in which the stray spirits who followed the ceremony are sent away. When sangmunsal strikes a person, a shaman is called to perform it; in the past people might go instead to a pansu, a blind scripture-reader. The household cure is cruder: when someone falls ill after a funeral visit, red peppers are stir-fried in an iron pot and set out with shredded radish in a fixed place.",
+        "The psychiatrist Rhi Bou-yong read sangmun as the shock, despair and emptiness a death leaves in the living, a complex attached to the dead. The tradition puts it more simply: for a month, the new dead are hungry, and they are near."
+      ]
+    }
+  ],
+  "signs": [
+    "Sudden illness or unease after a funeral visit",
+    "A death in a direction judged unlucky",
+    "Funeral goods or a death notice brought into the house",
+    "Sickness in the month after a death in the family"
+  ],
+  "responses": [
+    "Sangmun-puri, performed by a shaman or, in the past, a blind pansu",
+    "Stir-frying red peppers in an iron pot and setting them out with radish",
+    "Sending stray spirits off in the closing episode of a gut",
+    "Feeding the spirit briefly, then driving it out"
+  ],
+  "nightmare": [
+    "You stayed late at the mourning house because it would have been rude to leave. You drank what you were offered. On the walk home you notice the lantern in your hand pulling, very slightly, back toward the way you came.",
+    "Three days later you cannot get warm. Your grandmother takes one look at you and goes for the iron pot; the kitchen fills with the stinging smoke of roasting peppers until everyone is weeping. Through the smoke you can hear her asking who died, and which way the house faced, and how long ago."
+  ],
+  "archive_note": "",
+  "related": [
+    "sal",
+    "gaekgwi",
+    "jeoseung-saja",
+    "ssitgimgut"
+  ],
+  "sources": [
+    {
+      "title": "Sangmun (상문)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0027087"
+    },
+    {
+      "title": "Sangmun-puri (상문풀이)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0027090"
+    },
+    {
+      "title": "Sal (살)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026407"
+    },
+    {
+      "title": "Japgwi (잡귀, 雜鬼)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0048201"
+    },
+    {
+      "title": "Hanguk muga jip (한국무가집) by Kim Tae-gon",
+      "publisher": "1979",
+      "url": ""
+    }
+  ],
+  "caption": "An imagined plate: a grieving family huddles in a dark kitchen as red peppers roast in an iron pot over embers, red smoke drifting toward an open door where a paper lantern hangs and a hazy figure waits outside."
+}

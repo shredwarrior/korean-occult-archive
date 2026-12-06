@@ -1,0 +1,9 @@
+.env
+.env.*
+tools/plates-state.json
+tools/batches/
+tools/render-log.json
+dist/
+node_modules/
+__pycache__/
+*.pyc

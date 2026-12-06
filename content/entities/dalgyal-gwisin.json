@@ -1,0 +1,105 @@
+{
+  "id": "dalgyal-gwisin",
+  "name": "Dalgyal Gwisin",
+  "ko": "달걀귀신",
+  "hanja": "",
+  "class": "gwisin",
+  "subtype": "Faceless schoolyard ghost",
+  "tagline": "Smooth as an egg; the stories say seeing it kills.",
+  "definition": "The dalgyal gwisin, or egg ghost, is a featureless, egg-smooth ghost of modern Korean children’s horror lore, said in some tellings to kill whoever sees it.",
+  "summary": "A blank, egg-like ghost with no eyes, nose or mouth haunts twentieth-century Korean schoolyard stories, where to see it is said to mean death. Its folklore record is thin, and nothing documented explains where it came from.",
+  "tradition": "Modern legend",
+  "origin_axis": "human-dead",
+  "disposition": "Malevolent",
+  "danger": 3,
+  "domain": "village",
+  "facts": {
+    "Also called": "Egg ghost",
+    "Era": "20th-century children’s lore; earlier history undocumented",
+    "Region": "Nationwide, through schools, comics and television",
+    "Haunts": "Night roads, school corridors, toilets, empty rooms in children’s stories",
+    "Appearance": "A smooth oval head or body with no features; sometimes limbless",
+    "Wards & remedies": "None recorded in tradition; children’s rules vary by telling"
+  },
+  "motifs": [
+    "Facelessness",
+    "Children’s lore",
+    "Urban legend"
+  ],
+  "sections": [
+    {
+      "heading": "A face like a peeled egg",
+      "paragraphs": [
+        "Ask Koreans who grew up in the late twentieth century about the ghosts they feared as children and the dalgyal gwisin often comes up beside the maiden ghost in white. The image is simple. Where a face should be there is nothing: a smooth, pale oval, like a peeled egg, without eyes, nose or mouth. In some descriptions the whole ghost is egg-shaped, with no limbs at all.",
+        "The horror is the blankness. A ghost with a face can at least be read: angry, grieving, pleading. The egg ghost offers nothing to read, nothing to bargain with and nothing to pity."
+      ]
+    },
+    {
+      "heading": "Death at a glance",
+      "paragraphs": [
+        "Because it lives mainly in children’s storytelling, its behaviour changes from teller to teller. The most common claim, repeated in popular reference works, is that anyone who sees an egg ghost will die. Other rumours say it can shrink into an ordinary egg, hide, and come out when it chooses, and that it grows more wicked over time.",
+        "The stories rarely say what is found afterwards. Children’s versions often end at the instant it turns around, and the silence after that is the point. These are playground variants rather than fixed tradition, but they agree on the essential rule: the danger is in looking."
+      ]
+    },
+    {
+      "heading": "No origin anyone can prove",
+      "paragraphs": [
+        "The dalgyal gwisin is poorly documented. It does not appear in the major Korean folklore encyclopedias consulted for this archive, and no premodern text is known to describe it. Its best-attested life is in twentieth-century children’s culture, comic books and television horror segments, and later in internet lists of Korean ghosts.",
+        "Online explanations sometimes attach a confident origin or a scholarly interpretation to the egg ghost, but none that this archive has checked names a specific scholar, study or recorded telling. Until one does, any account of what the egg ghost originally was, or what its blank face is meant to signify, is commentary rather than documented tradition. It arrives with no grave, no grievance and no name."
+      ]
+    },
+    {
+      "heading": "Cousins without faces",
+      "paragraphs": [
+        "Faceless ghosts are not unique to Korea. Japan’s nopperabō, a smooth-faced apparition that reveals its blank face to startled passers-by, is the closest and best-known neighbour, and readers often wonder about a connection. Some Korean ghost imagery did take shape under Japanese cultural influence during the colonial period, and a 2015 Weekly Kyunghyang feature argues that the familiar white-robed maiden ghost is a modern, film-made image. Whether the egg ghost has a similar path has not been documented, and the resemblance alone does not prove borrowing.",
+        "What can be said is that the egg ghost belongs to the same modern layer of Korean horror as school ghost stories and the white-robed maiden: images spread through print, film and broadcast within living memory."
+      ]
+    },
+    {
+      "heading": "No ward but running",
+      "paragraphs": [
+        "Tradition records no rite, charm or offering against the egg ghost. What children pass on instead are rules: do not look at it, and if you see it, run without turning back. There is nothing to appease, because nothing is known about what it wants."
+      ]
+    },
+    {
+      "heading": "The egg ghost now",
+      "paragraphs": [
+        "Today the dalgyal gwisin turns up in webtoons, games, character goods and nostalgic lists of childhood fears, sometimes as a joke and sometimes as a genuinely eerie blank. Its very lack of story makes it adaptable: writers can give it any history they like, which is why the archive keeps a clear line between what children have said about it and what anyone can say it was. The honest summary is short. A widely remembered modern figure, a few recurring rumours of death, and a face that is not there."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The school corridor after dark is longer than it is in daytime. At the far end, under the one working light, someone is standing with their back to you: a small figure, very still, its head pale and oddly round.",
+    "You know the story. Everyone in your class knows it. You tell yourself to turn and walk the other way, but your feet stay where they are, and the figure begins, slowly, to turn. There is no hair. There is no ear. There is no profile at all, only a curve of smooth white shell coming round toward you, and you understand that in a moment you will have seen it."
+  ],
+  "signs": [
+    "A figure seen from behind on a night road or in an empty school corridor",
+    "A face that turns and proves to be entirely smooth",
+    "An ordinary egg lying where no egg should be, in some playground rumours"
+  ],
+  "responses": [
+    "Do not look at it, in tellings that make sight fatal",
+    "Run without turning back, the usual ending of schoolyard versions",
+    "Expect no help from ritual: no response is recorded in tradition"
+  ],
+  "archive_note": "Adaptation idea, not tradition: an egg ghost whose face fills in, feature by feature, each time someone remembers a forgotten ancestor’s name, would tie its blankness to the Korean fear of the unremembered dead, as invention rather than fact.",
+  "related": [
+    "cheonyeo-gwisin",
+    "jangsanbeom",
+    "myeongdu",
+    "dokkaebi"
+  ],
+  "sources": [
+    {
+      "title": "Where did the ‘white mourning dress and long hair’ come from? (context on modern Korean ghost imagery, 2015)",
+      "publisher": "Weekly Kyunghyang",
+      "url": "https://weekly.khan.co.kr/article/201508041855381"
+    },
+    {
+      "title": "Egg ghost (popular reference; its claims are uncited)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Egg_ghost"
+    }
+  ],
+  "caption": "An imagined plate: a figure in a dark sailor-collared school uniform stands at the end of a decaying school corridor beneath a single fluorescent tube, its head a smooth, featureless white egg; a lost shoe lies in the foreground."
+}

@@ -1,0 +1,99 @@
+{
+  "id": "agwi",
+  "name": "Agwi",
+  "ko": "아귀",
+  "hanja": "餓鬼",
+  "class": "akgwi",
+  "subtype": "Hungry ghost",
+  "tagline": "A belly like a mountain, a throat like a needle.",
+  "definition": "Agwi (Sanskrit preta) are the hungry ghosts of Buddhist cosmology, beings reborn into endless hunger and thirst for greed in life, depicted in Korean Buddhist painting with swollen bellies, needle-thin necks and mouths of flame.",
+  "summary": "Their bellies are as large as mountains and their throats as narrow as needles, and whatever food reaches their lips turns to fire. Korean temple paintings show them crowding the edges of rites for the dead, waiting to be fed.",
+  "tradition": "Buddhist tradition",
+  "origin_axis": "foreign",
+  "disposition": "Malevolent",
+  "danger": 3,
+  "domain": "underworld",
+  "facts": {
+    "Also called": "Preta (Sanskrit); hungry ghosts",
+    "Era": "Arrived with Buddhism; prominent in Joseon Buddhist painting",
+    "Realm": "Agwi-do, one of the three evil paths of rebirth with hell and animal birth",
+    "Caused by": "Stinginess, greed and ignorance in life",
+    "Appearance": "Swollen belly, needle-thin neck, long hair, flaming mouth",
+    "Wards & remedies": "Offerings of clean water poured out after temple meals; rites for the dead"
+  },
+  "motifs": [
+    "Hunger",
+    "Buddhism",
+    "Rebirth",
+    "Fire"
+  ],
+  "sections": [
+    {
+      "heading": "Food that turns to fire",
+      "paragraphs": [
+        "The Encyclopedia of Korean Culture defines agwi in a single image: beings whose bellies are as large as mountains and whose throats are as narrow as needles, so that they suffer hunger without end. The worst of their torments are hunger and thirst. In the caption to a nineteenth-century Korean painting of one, food turns to flame before it can be swallowed, and the creature is left starving with fire in its mouth.",
+        "They belong to the samakdo, the three evil paths of Buddhist rebirth, alongside hell and birth as an animal. What sends a person there, in the encyclopedia’s summary, is ganttam — stinginess and grasping greed — and ignorance. The punishment fits the fault exactly: a life of hoarding is answered by an eternity of wanting. The Encyclopedia of Korean Culture adds that in the painting caption the suffering is attributed to gluttony in life."
+      ]
+    },
+    {
+      "heading": "Faces at the edge of the feast",
+      "paragraphs": [
+        "Agwi are not abstractions in Korea. They are painted. The genre called gamno-taenghwa, ‘sweet dew paintings’, used in rites for the dead from the Joseon period on, sets a great offering table at the centre, and around and below it crowd the agwi: emaciated, pot-bellied, long-haired, fierce-eyed. The encyclopedia illustrates two examples, a 1649 painting from Boseoksa in Geumsan now held by the National Museum of Korea, and an 1887 painting from Gyeongguksa in Seoul by the monk-painter Chugyeon, which shows an agwi with a flaming mouth, a thin neck and a bulging belly.",
+        "In hell paintings, too, the agwi appear with long hair and a ferocious look. They are the audience every rite for the dead assumes is present: the starving who are always nearby when food is set out for the dead. To look closely at the lower edge of one of these paintings is to see the logic of every Korean offering to the dead: set out food, and the hungry come."
+      ]
+    },
+    {
+      "heading": "Older than the Buddha",
+      "paragraphs": [
+        "The encyclopedia traces the idea through several layers. In India, ancestral spirits who were neglected by their descendants were believed to fall into the realm of ghosts; in Indian myth the first man to die, Yama, became lord of the realm of the dead, where agwi live. Chinese translators rendered the term with the word for ghost, and so the hungry ghost entered East Asian Buddhism carrying the native fear of the unfed dead with it.",
+        "That fear was already at home in Korea, whose own folk belief is full of spirits — the wandering gaekgwi, the yeogwi with no descendants — defined by not being fed. The Joseon scholar Yi Ik, as quoted in the encyclopedia’s entry on gwisin, includes agwi in his list of yeogwi, the restless dead."
+      ]
+    },
+    {
+      "heading": "Water on the courtyard stone",
+      "paragraphs": [
+        "Korean temples kept a small, daily act of mercy for them. After the formal monastic meal, the encyclopedia records, monks pour out clean water onto a stone in the courtyard to ease the suffering of the agwi. The larger rite comes once a year. The Ullambana Sutra tells how the disciple Mokryeon found his mother reborn as a hungry ghost, tormented by hunger and thirst, and saved her through offerings on the fifteenth day of the seventh month; the Encyclopedia of Korean Culture notes that Korea received this sutra early and still holds the Ullambana rite on Baekjung, that same midsummer day.",
+        "In ordinary Korean speech, agwi has become an insult for someone greedy and grasping, and a fight over food or money can be called an agwi-dagum — a hungry ghosts’ brawl."
+      ]
+    }
+  ],
+  "signs": [
+    "Food that will not satisfy, however much is eaten",
+    "Painted figures crowding the lower edge of a rite-for-the-dead painting",
+    "Greed so complete it consumes the greedy"
+  ],
+  "responses": [
+    "Pouring clean water on a courtyard stone after temple meals",
+    "Ullambana rites on Baekjung, the fifteenth of the seventh month",
+    "Offerings to monks on behalf of the dead"
+  ],
+  "nightmare": [
+    "The monks have finished eating and gone in. You are the last novice in the courtyard, and you have forgotten to pour the water on the stone. It is dark before you remember.",
+    "When you come out with the bowl, the courtyard is not empty. They are standing all around the stone, very thin, very still, their bellies hanging like sacks of grain, and every one of them is looking at the bowl in your hands. One opens its mouth. Inside, where a tongue should be, is a small steady light, like a coal."
+  ],
+  "archive_note": "",
+  "related": [
+    "yacha",
+    "yeogwi",
+    "gaekgwi",
+    "jeoseung-saja"
+  ],
+  "sources": [
+    {
+      "title": "Agwi (아귀)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0034218"
+    },
+    {
+      "title": "Gwisin (귀신)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0007205"
+    },
+    {
+      "title": "Uranbun-gyeong (우란분경, Ullambana Sutra)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0039850"
+    }
+  ],
+  "caption": "An imagined plate: a shaven-headed young monk offers a bowl beside a stone offering table as gaunt, long-haired figures with swollen bellies crowd a lantern-lit temple yard, the nearest gaping with an ember glowing in its throat."
+}

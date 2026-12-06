@@ -1,0 +1,108 @@
+{
+  "id": "yagwangi",
+  "name": "Yagwangi",
+  "ko": "야광이 · 야광귀",
+  "hanja": "夜光鬼",
+  "class": "akgwi",
+  "subtype": "New Year’s night shoe-thief",
+  "tagline": "It comes on New Year’s night to try your shoes.",
+  "definition": "Yagwangi is a ghost of Korean New Year folklore that enters houses on the night of Seollal and tries on the family’s shoes, taking any pair that fits and leaving its owner a year of bad fortune.",
+  "summary": "On the first night of the year something walks from yard to yard, trying on shoes. Whoever’s shoes it takes has a bad year ahead. Households hid every pair, went to bed early and hung a sieve at the gate.",
+  "tradition": "Seasonal custom",
+  "origin_axis": "divine",
+  "disposition": "Malevolent",
+  "danger": 2,
+  "domain": "house",
+  "facts": {
+    "Also called": "Yagwanggwi; in fieldwork, sinbal-gwisin, dalgwi-gwisin, angwaengi, yanggwaengi, yagwi-halmeom",
+    "Era": "Recorded in the late 18th century by Yu Deuk-gong",
+    "When": "The night of Seollal, the lunar New Year",
+    "Takes": "Shoes left in the yard — and with them, a year’s luck",
+    "Appearance": "Undescribed; read by one folklorist as a ghost that shines at night",
+    "Wards & remedies": "Hide all shoes; sleep early; hang a sieve at the gate"
+  },
+  "motifs": [
+    "New Year",
+    "Shoes",
+    "Sieves",
+    "Bad luck"
+  ],
+  "sections": [
+    {
+      "heading": "The visitor on the first night",
+      "paragraphs": [
+        "Korean houses traditionally left shoes outside, on the stone step below the raised floor. On one night of the year that was dangerous. According to the folk custom recorded in the Encyclopedia of Korean Culture, a ghost called yagwangi comes into houses on the night of Seollal, the lunar New Year, and tries on the shoes it finds. If a pair fits its feet, it takes them away. The owner of those shoes will have bad luck for the whole year to come.",
+        "The visit is short, silent and personal. Nothing is broken and no one is attacked. In the morning a pair of shoes is gone, and someone in the house knows that the year has already turned against them."
+      ]
+    },
+    {
+      "heading": "Hiding the shoes",
+      "paragraphs": [
+        "So on New Year’s night every pair was brought inside. Children and adults alike went to bed early, the encyclopedia notes, and the yard was left bare. The late-eighteenth-century scholar Yu Deuk-gong described the custom in his record of the capital’s seasonal customs, Gyeongdo japji, under New Year’s Day: the ghost, the shoes, the fear of the year ahead.",
+        "In some places, the encyclopedia adds, households did not wait for midnight. From about five in the evening they set off toy cap-guns to drive the ghost away and then hung the sieve."
+      ]
+    },
+    {
+      "heading": "The sieve at the gate",
+      "paragraphs": [
+        "The ward is the strangest part. A sieve was hung over the gate, or tied to a long pole planted in the yard. The yagwangi, coming upon it, cannot help counting its holes. It loses count, starts again, loses count again, over and over — until the rooster crows at dawn and it has to leave, the shoes forgotten.",
+        "The folklorist Choi Sang-su, who wrote the encyclopedia entry, explains the sieve through a wider belief that eyes repel evil spirits. He compares it to the four-eyed bangsangssi mask carried before funeral processions: a sieve is a field of eyes, so many that the ghost freezes, then counts, until morning comes."
+      ]
+    },
+    {
+      "heading": "Angwaengi and the ghost day",
+      "paragraphs": [
+        "Village fieldwork shows the shoe-thief was not confined to the capital or to one night. The National Folk Museum’s Encyclopedia of Korean Folk Culture, in its entry on gwisin-nal — ‘ghost day’, usually the sixteenth of the first lunar month — records the same ghost under many names: the shoe ghost, angwaengi, yanggwaengi, the night-ghost grandmother, or simply ‘the ghost’. There the stakes are higher. If the ghost walks off in your shoes, you suffer bad luck — or you die.",
+        "The wards multiplied to match. Shoes were hidden or turned upside down. A sieve or basket went on the gate, sometimes stuck through with needles; in Eumseong and Donghae a winnowing basket was stood upside down; in Taebaek, Gimcheon, Yeongju and Uiseong a fistful of pine twigs was set upside down at the gate for the ghost to count. After sunset, red-pepper seeds, cotton seeds or hair were burned at the gate for their stench, and bamboo was burned to crack like firecrackers. People stayed home all day: going out risked a ghost clinging to clothes or hair."
+      ]
+    },
+    {
+      "heading": "Medicine King or night-shining ghost",
+      "paragraphs": [
+        "What the yagwangi actually is, no one in the record says. Yu Deuk-gong thought the name was a corruption of Yagwang, the Medicine King bodhisattva, and that the ghost story was invented to get children to sleep early. Choi rejects that reading. He takes the name at face value: yagwang, ‘night light’, a ghost that appears in the dark and gives off its own glow.",
+        "Either way, the record gives it no face, no voice and no body beyond a pair of feet that might fit your shoes. That is all that tradition needed."
+      ]
+    }
+  ],
+  "signs": [
+    "A pair of shoes missing on New Year’s morning",
+    "A sieve hanging over a neighbour’s gate on Seollal night",
+    "A year that goes wrong from its first day",
+    "Shoes found overturned or moved in the morning"
+  ],
+  "responses": [
+    "Bringing every pair of shoes indoors, or turning them upside down",
+    "Hanging a sieve over the gate; pine twigs or a winnowing basket in some regions",
+    "Burning pungent seeds or hair at the gate after sunset",
+    "Staying home on ghost day"
+  ],
+  "nightmare": [
+    "Your mother counted the shoes twice before she barred the door, and you all slept early, as you were told. But you are awake now, and there is a faint light in the yard, and a sound you know very well: the soft scuff of someone stepping into a shoe that is slightly too big.",
+    "You did not bring your new shoes in. You left them on the step so they would be the first thing you saw in the new year. Outside, under the sieve, something has begun to count under its breath — one, two, three — and it is counting slowly, and it is nowhere near the gate."
+  ],
+  "archive_note": "",
+  "related": [
+    "dokkaebi",
+    "geumjul",
+    "bujeok",
+    "sal"
+  ],
+  "sources": [
+    {
+      "title": "Yagwangi jjotgi (야광이 쫓기)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0035251"
+    },
+    {
+      "title": "Gyeongdo japji (京都雜志) by Yu Deuk-gong",
+      "publisher": "Late 18th-century record of Seoul seasonal customs",
+      "url": ""
+    },
+    {
+      "title": "Gwisin-nal (귀신날)",
+      "publisher": "Encyclopedia of Korean Folk Culture, National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/topic/detail/3338"
+    }
+  ],
+  "caption": "An imagined plate: on a moonlit, frosted night a shadowy long-haired figure stands at the step of a thatched house turning a straw shoe in its hands, another pair on the step, a sieve hanging on the brushwood fence."
+}

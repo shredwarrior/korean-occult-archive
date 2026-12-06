@@ -1,0 +1,86 @@
+{
+  "id": "guarding-the-threshold",
+  "number": 4,
+  "title": "Guarding the Threshold",
+  "ko": "문턱을 지키다",
+  "question": "How did a traditional Korean household protect itself from what it could not see?",
+  "summary": "You spend three weeks inside one house after a child is born, moving from the gate to the birth room, the roof beam, the lintel and finally a sickroom. Each stop shows a different layer of the household’s defences, and by the end you will understand the house as a guarded and inhabited space, full of gods and boundaries.",
+  "duration": "9 min",
+  "setting": "A tiled farmhouse in a Joseon-era village, from the day of a birth through the weeks that follow.",
+  "how_it_works": "Five stops, each starting with a short scene in your shoes inside the house. A clearly separated section then explains what customs and ritual records actually say, followed by one line to carry forward.",
+  "stops": [
+    {
+      "entity": "geumjul",
+      "place": "The front gate, the morning after a birth",
+      "title": "A straw rope draws the line",
+      "scene": [
+        "You come to the gate with a gift of dried seaweed and stop. Across the opening hangs a rope of rice straw, twisted the wrong way round, and tucked into it are lumps of charcoal and bright red chilli peppers.",
+        "You know what it means before anyone comes out: a boy, born last night. You also know that you will not be going in. A servant takes your seaweed through the gap and thanks you without opening the gate further. For three weeks, the rope says, this house belongs to the child, and the world outside will wait."
+      ],
+      "lore": [
+        "A geumjul (금줄) is a taboo rope of rice straw, twisted leftwards against the usual direction. After a birth it was hung across the gate, commonly for about three weeks, to announce the birth and keep out visitors, illness and malign influences. Customs varied, but red peppers and charcoal often signalled a boy, while charcoal with pine sprigs marked a girl. Geumjul also marked other sacred boundaries, such as village shrines, guardian trees and the jars of soy sauce."
+      ],
+      "takeaway": "The first defence of a Korean household is a visible line that tells both people and spirits where they may not go."
+    },
+    {
+      "entity": "samsin",
+      "place": "The birth room, the third day",
+      "title": "The grandmother of birth",
+      "scene": [
+        "Inside, the warm-floored room smells of seaweed soup. In the corner nearest the mother, on a small tray, sit a bowl of clear water, a bowl of rice and a bowl of the same soup. No one eats from them.",
+        "The baby’s grandmother kneels before the tray and rubs her palms together, murmuring. She is asking for the child to grow, to eat, to sleep without crying. When the baby wakes, she points to the bluish mark at the base of its back and smiles. That, she says, is where the birth grandmother slapped it to send it out into the world."
+      ],
+      "lore": [
+        "Samsin (삼신), often Samsin halmeoni, “Grandmother Samsin,” is the goddess of conception, childbirth and the health of infants. Households set out a samsin table of rice and seaweed soup in the birth room and prayed to her for an easy birth and a thriving child; the mother’s first seaweed soup was often offered to her first. A common folk explanation credits her with the birthmark on newborns’ backs. In Jeju the corresponding deity is Samseung halmang, with her own ritual narrative."
+      ],
+      "takeaway": "Inside the line, the house is not empty: it has a goddess whose particular work is the child."
+    },
+    {
+      "entity": "seongju",
+      "place": "The main hall beneath the ridge beam, the night of a family rite",
+      "title": "The god of the house beam",
+      "scene": [
+        "In the main hall you look up. High on a post near the great beam a folded wad of paper is fixed, threaded with cotton thread and dusted with grains of rice. It has hung there since the house was built.",
+        "When the household makes its autumn offering, a small table is set beneath it before any other god in the house is served. The father bows towards the beam as he would to an elder. A shaman once sang here, you are told, about where the god of the house came from: a place called Jebiwon in Andong, where the first seeds of house-timber were sown."
+      ],
+      "lore": [
+        "Seongju (성주) is the guardian god of the house and of its head, the highest of the household deities. It was enshrined near the main beam or a central post, often as folded paper with thread and rice, or as a jar of grain. Seongju rites accompany building, raising the ridge beam and moving house, and a ritual narrative, Seongju puri, traces the god’s origin and the art of house-building; well-known versions name Jebiwon in Andong as its home. The god’s presence makes the house itself a sacred body."
+      ],
+      "takeaway": "The house protects its people partly because it is a god’s seat, and the beam is where that god sits."
+    },
+    {
+      "entity": "bujeok",
+      "place": "The lintel above the inner door, a windy afternoon",
+      "title": "Paper that keeps watch",
+      "scene": [
+        "A gust lifts a corner of something pasted above the inner door: a strip of yellow paper covered in red strokes that are almost characters and not quite. The red is dark and slightly glossy, like dried lacquer.",
+        "The grandmother sees you looking. She bought it from a monk at the temple fair, she says, after the boy was born. She has another, folded small, sewn inside the baby’s quilt. She does not know what the strokes say. That is not the point. The point is that whatever comes through the door will meet it first."
+      ],
+      "lore": [
+        "Bujeok (부적, 符籍) are talismans, usually written or printed in red cinnabar ink on yellow paper, combining stylized characters, symbols and images. They were made by shamans, Buddhist monks and specialists in divination for particular purposes: warding off misfortune, illness or sal, protecting a child, bringing luck or harmony. They were pasted over doors, carried, folded into clothing or burned and taken in water. Among well-known designs is a three-headed hawk talisman against the samjae, the three calamities."
+      ],
+      "takeaway": "Talismans move the household’s defence from places to objects that can be pasted, carried and sewn in."
+    },
+    {
+      "entity": "sonnim",
+      "place": "A neighbour’s sickroom, a hushed fortnight",
+      "title": "Smallpox arrives as a guest",
+      "scene": [
+        "In the house next door, a child has the spots. No one there speaks of illness. They say a guest has come, and the whole house behaves as if a great official were staying.",
+        "Voices are lowered. No one quarrels, no one fries anything in oil, no one patches the walls or drives a nail. Clean water and a small table are set for the visitor. You are told that after about twelve days, if the guest has been well treated, a shaman will see it off, with a little horse of twigs and provisions for the road, and the household will bow as it leaves."
+      ],
+      "lore": [
+        "Smallpox was personified as a visiting deity, called sonnim (손님, “guest”), hosin or mama, said in many tellings to arrive from the south of China. Households facing the disease observed taboos against noise, quarrels, cooking with oil and disturbing the house, and treated the illness with the courtesy owed an honoured guest. Sonnim-gut, prominent on the east coast and in Honam, addresses the deity through ritual narrative and sends it off, often with a straw or twig horse. Hospitality became a way to negotiate with what could not be cured."
+      ],
+      "takeaway": "When a threat had already crossed every boundary, the household’s last defence was to turn the invader into a guest."
+    }
+  ],
+  "conclusion": {
+    "heading": "A house with layers",
+    "paragraphs": [
+      "You moved inward through one household’s protections. At the gate, the geumjul drew a line that both neighbours and spirits were expected to respect. In the birth room, Samsin watched over the child. Under the beam sat Seongju, who made the house itself a god’s home. On the lintel and in the quilt, bujeok carried protection anywhere it was needed. And next door, where smallpox had already come in, the family met it with taboos and courtesy rather than force.",
+      "The answer to the question is that the traditional household did not rely on one ward. It layered boundaries, resident gods and portable objects, and when all of them failed it changed the terms of the encounter, receiving the danger as a guest and seeing it off with ceremony. Protection was less a wall than a set of relationships, kept up daily, with everything that might come through the door."
+    ]
+  },
+  "next": ["called-off-the-path", "what-the-earth-remembers"]
+}

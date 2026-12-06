@@ -1,0 +1,108 @@
+{
+  "id": "seongju",
+  "name": "Seongju",
+  "ko": "성주신",
+  "hanja": "城主神",
+  "class": "lore",
+  "subtype": "House guardian",
+  "tagline": "The god who lives in the roof beam.",
+  "definition": "Seongju is the chief Korean household god, a guardian of the house building and of the family’s fortune, invited into the main roof beam when a house is built.",
+  "summary": "Each house has one Seongju, but it must be invited in. Families welcomed the god at the raising of the ridge beam, kept it in a rice jar or a folded paper on the beam, and honoured it with seasonal rites and the Seongju-gut.",
+  "tradition": "Folk belief",
+  "origin_axis": "divine",
+  "disposition": "Protective",
+  "danger": 1,
+  "domain": "house",
+  "facts": {
+    "Also called": "Seongjo, Seongju daegam; the rite is Seongju-gut, Seongju-baji or Seongju-maji",
+    "Era": "Long-standing household belief; rites still performed by some families and shamans",
+    "Region": "Nationwide, with rice jars most common in the south and centre",
+    "Haunts": "The main ridge beam and the wooden-floored hall, the daecheong",
+    "Appearance": "No fixed image: a rice jar, folded paper, or paper soaked in wine on the beam",
+    "Wards & remedies": "Sangnyang rite, New Year and autumn household rites, Seongju-gut"
+  },
+  "motifs": [
+    "Household gods",
+    "Houses",
+    "Carpenters",
+    "Rice"
+  ],
+  "sections": [
+    {
+      "heading": "A god that must be invited",
+      "paragraphs": [
+        "Among the gasin, the gods of the household, Seongju ranks highest. It guards the building itself and, through it, the fortunes of the family and especially of the head of the house. The Academy of Korean Studies stresses a key belief: Seongju does not arrive on its own. Each house has one, but it must be ritually received.",
+        "The god can also leave. Impurity such as a death or birth in the house, or a danger such as fire, may drive it away, and then it has to be welcomed back. A house without its Seongju was thought to be exposed, which is why household rites so often began by greeting it."
+      ]
+    },
+    {
+      "heading": "Raising the ridge beam",
+      "paragraphs": [
+        "The natural moment to invite Seongju is the sangnyang, the raising of the ridge beam that completes the timber frame of a traditional house. Builders write the date and phrases of blessing on the beam, often with characters for the dragon and the turtle, guardians against fire and water, and the family makes offerings of food and wine as the beam goes up.",
+        "Some households later held a dedicated Seongju-baji, the receiving of Seongju, on an auspicious day. In this rite a shaman summoned the god into the beam. The head of the house might hold a pine branch, standing at once for the timber of the house and for the god descending into it, and the shaman fixed paper soaked in wine to the beam and threw rice so that it stuck there."
+      ]
+    },
+    {
+      "heading": "Jars, paper and pine",
+      "paragraphs": [
+        "Seongju had no common painted image. Many farming and fishing families in the Chungcheong, Gyeongsang and Jeolla regions kept a jar or crock of rice, the seongju dok or seongju danji, in a corner of the daecheong, the raised wooden hall. The rice was replaced with new grain at harvest and the old rice eaten by the family.",
+        "Yangban households more often kept folded paper as the god’s body, sometimes with thread or coins, attached to the beam or a pillar. The practice was not fixed, and the same village could show several forms. What mattered was that the god had a seat in the house."
+      ]
+    },
+    {
+      "heading": "Songs of the carpenter god",
+      "paragraphs": [
+        "At the centre of the Seongju-gut is the Seongju-puri, a long song sung by a shaman to the drum. In Seoul it is also called Hwangje-puri. Its content varies widely: some versions are origin myths of the god, others blessing chants. In East Coast versions Seongju climbs a mountain, chooses good timber and builds a house; in Jeju and Hwanghae the rite stages a playful house-building by carpenters.",
+        "A version from southern Gyeonggi tells of Hwang Uyang, a master carpenter summoned to repair a collapsed palace in heaven, whose wife is carried off by the schemer So Jinrang after he tricks Hwang Uyang into swapping clothes on the road. Husband and wife are reunited, So Jinrang is turned into a jangseung post, and the couple become household gods, he as Seongju and she as the earth god, jisin. The Seongju-puri folk song, which grew out of the shaman’s song, names Jebiwon in Andong as Seongju’s root, where pine seeds were gathered and sown to grow the timber for houses. These are regional narratives; the encyclopedia notes that the god’s ultimate origin, whether a castle lord, a carpenter or a heavenly deity, remains uncertain."
+      ]
+    },
+    {
+      "heading": "Keeping the house god content",
+      "paragraphs": [
+        "Families honoured Seongju in the antaek, a household rite for peace held at New Year or after the autumn harvest, sometimes with a blind sutra reader chanting, and in a fuller Seongju-gut every few years or at turning points in the household head’s life. Moving house, rebuilding or cutting into the frame without care could bring dongti, misfortune from disturbing a spirit’s domain.",
+        "With apartments and concrete, the ridge beam and its god have largely disappeared from daily life, though sangnyang ceremonies still take place for traditional buildings and some shamans still perform Seongju rites. The Seongju-puri survives as a well-known folk song far beyond the ritual."
+      ]
+    }
+  ],
+  "signs": [
+    "Paper or thread fixed to the main beam of an old house",
+    "A rice jar kept in a corner of the wooden hall",
+    "Writing on the ridge beam giving the date of its raising"
+  ],
+  "responses": [
+    "Holding a sangnyang rite when the ridge beam is raised",
+    "Receiving the god in a Seongju-baji or Seongju-gut",
+    "Renewing the rice in its jar at harvest and offering food at New Year"
+  ],
+  "archive_note": "",
+  "related": [
+    "samsin",
+    "dongti",
+    "pungsu",
+    "sansin",
+    "human-pillar"
+  ],
+  "sources": [
+    {
+      "title": "성주 (Seongju)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029558"
+    },
+    {
+      "title": "성주굿 (Seongju-gut)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029567"
+    },
+    {
+      "title": "성주풀이 (Seongju-puri, shamanic narrative song)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029609"
+    },
+    {
+      "title": "성주풀이 (Seongju-puri, folk song)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029611"
+    }
+  ],
+  "caption": "An imagined plate: candlelight on a hanok ridge beam where a fold of paper and scattered rice grains cling to the wood, a rice jar on the shelf below, and a pair of eyes opening in the dark grain above."
+}

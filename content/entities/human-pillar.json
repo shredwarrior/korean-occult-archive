@@ -1,0 +1,108 @@
+{
+  "id": "human-pillar",
+  "name": "Human Pillar Tales",
+  "ko": "인주설화",
+  "hanja": "人柱說話",
+  "class": "sorcery",
+  "subtype": "Tale type",
+  "tagline": "The wall would not stand until a child went in.",
+  "definition": "Human pillar tales (injuseolhwa) are Korean legends in which a failing wall, dike, bridge or reservoir holds only after a living person is buried or sacrificed in it.",
+  "summary": "A dike keeps bursting until a passing sage says a living child must go into it. Such tales are pinned to real places across Korea; they prove no killings — but at Silla’s Wolseong fortress, excavators found skeletons at the foot of the wall.",
+  "tradition": "Oral tradition",
+  "origin_axis": "practice",
+  "disposition": "Neutral",
+  "danger": 1,
+  "domain": "land",
+  "facts": {
+    "Also called": "Insin-gonghui seolhwa (human-offering tales)",
+    "Kind": "Legend tale type, mostly oral",
+    "Structures": "Fortress walls, dikes, reservoirs, bridges",
+    "Typical victim": "A child, a young woman, or an outsider",
+    "Region": "Widespread; examples in Yeongam, Jangheung, Jeju",
+    "Related tale": "The Emille Bell legend"
+  },
+  "motifs": [
+    "Sacrifice",
+    "Construction",
+    "Scapegoats",
+    "Guilt"
+  ],
+  "sections": [
+    {
+      "heading": "The wall that would not stand",
+      "paragraphs": [
+        "The pattern is remarkably stable. A community needs a fortress wall against invaders or a dike against floods. The work keeps collapsing. A stranger — most often a passing dosa, a wandering sage; in some tellings a monk or a diviner — announces that the structure will hold only if a living person is buried in it. A victim is chosen. The earth goes in on top of them. The wall stands.",
+        "Afterwards come grief, guilt or misfortune, then a shrine or a rite, and a story told for generations. The Encyclopedia of Korean Culture classifies this as a literary tale type, also called a human-offering tale (insin-gonghui seolhwa), and notes that it survives mainly in oral tradition."
+      ]
+    },
+    {
+      "heading": "Sobau and the others",
+      "paragraphs": [
+        "The tales are pinned to specific places, and the victims often have names. In Sinhak-ri, Yeongam County, a dike that kept breaking held only after a child called Sobau was buried in it; the village is said to carry the child’s name still. At Yongban-ri in Jangheung, a beggar sold his own son to be the sacrifice for a failing embankment — and was later struck by lightning. At Susan-ri on Jeju, the walls of the Susan fortress held after a young woman was offered up. She was enshrined as a village deity at the Jinan Halmang shrine, and people still go there to pray for their children’s success: the living asking favours of the one they walled in."
+      ]
+    },
+    {
+      "heading": "Bones in the western wall",
+      "paragraphs": [
+        "Geographical records such as the Dongguk yeoji seungnam, along with local gazetteers (eupji) and regional geographies (jiriji), mention walls finished after sacrificial rites, and many such sites became places of worship. That shows the stories and the beliefs were real and old; a tale about a foundation is still weak evidence of what was actually built into any particular wall.",
+        "Archaeology has supplied one case that is not a tale. Excavations at Wolseong, the Silla royal fortress in Gyeongju, uncovered two human skeletons at the base of the western wall, announced in 2017; a further burial, a young adult woman, was reported in 2021. The excavators read them as offerings made while the wall was being built, in the fourth to fifth centuries — the only wall in Korea confirmed as built with a human sacrifice. It shows that building sacrifice happened in early Silla. It does not confirm any of the later folk tales, which concern other places and periods."
+      ]
+    },
+    {
+      "heading": "Who goes into the wall",
+      "paragraphs": [
+        "The victim is nearly always someone at the margins — a child, a girl, a beggar’s son, a stranger. Scholars read the tales as scapegoat stories: great works were risky, failed often and reshaped the land, so building seemed to demand a life, and the group chose whose life it would be. The death purifies the community that caused it.",
+        "Such violence breeds guilt, and the tellings show it working. Many blame the victim, or present the death as fate, so that no one in particular has to have done it. Retelling then becomes mourning and testimony, which is why shrines and rites cluster at these sites. Some tellings turn on the accuser instead: in one variant the villagers seize the monk who demanded a victim and throw him into the water, declaring that he should be the pillar himself."
+      ]
+    },
+    {
+      "heading": "The bell that cries for its mother",
+      "paragraphs": [
+        "The most famous relative is the legend of the Divine Bell of King Seongdeok, nicknamed the Emille Bell: a child was thrown into the molten bronze, and the bell’s tone is her voice calling for her mother. Analysis of the bell’s metal found no phosphorus, which human remains in the melt would have left, and the story is generally read as a later legend.",
+        "The sacrifice of Sim Cheong to the sea, and maidens offered to giant centipedes or serpents, belong to the same family of ideas. Further afield stand the Japanese hitobashira and the Balkan ballads of the walled-up wife — a sign that the thought is old and widespread: that something built to last must have someone inside it."
+      ]
+    }
+  ],
+  "nightmare": [
+    "Three times the dike has gone out with the spring tide, and three times you have carried the earth back in baskets until your shoulders bled. Now the sage has spoken, and no one in the village will look at anyone else. The beggar’s boy is the only one who does not understand what the silence is for.",
+    "They give him rice cakes. They set him down in the gap where the stones keep failing, and he sits there eating, and someone says, too loudly, to start. You tip your basket. Then the next. You do not look down, and he does not call out until the earth is at his chest — and by then the sound of the sea is louder, and everyone is working very fast."
+  ],
+  "signs": [
+    "A wall, dike or bridge that collapses again and again",
+    "A wandering sage, monk or diviner who names a living sacrifice as the cure",
+    "A shrine or village rite standing at the site of the structure",
+    "A place or village that still carries the victim’s name"
+  ],
+  "responses": [
+    "In the tales: a victim is chosen, buried, and the work holds",
+    "Afterwards: shrines, memorial rites and worship of the one who was buried",
+    "Retelling the story — as mourning, testimony and guilt",
+    "In some variants: villagers turn on the one who demanded the sacrifice and throw him in"
+  ],
+  "archive_note": "Adaptation idea, not tradition: the idea of a trapped soul guarding a structure forever is an adaptation.",
+  "related": [
+    "pungsu",
+    "ssitgimgut",
+    "dongti",
+    "imugi",
+    "cheonyeo-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "Injuseolhwa (인주설화, 人柱說話)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0047038"
+    },
+    {
+      "title": "135cm 20대女 제물로 바쳤다…경주 월성 서성벽서 또 발굴 (Wolseong western wall sacrifice, 2021)",
+      "publisher": "Newsis",
+      "url": "https://www.newsis.com/view/NISX20210907_0001574750"
+    },
+    {
+      "title": "에밀레종 설화 근거 없다 (Choi Eung-cheon on the Emille Bell legend, 2017)",
+      "publisher": "Segye Ilbo",
+      "url": "https://www.segye.com/newsView/20170314002695"
+    }
+  ],
+  "caption": "An imagined plate: villagers with torches and baskets of earth stand back from a gap in a seaside stone wall at night; in the gap sits a small pair of straw sandals, watched by a cloaked figure in a conical hat."
+}

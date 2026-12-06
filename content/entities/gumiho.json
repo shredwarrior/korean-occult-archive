@@ -1,0 +1,94 @@
+{
+  "id": "gumiho",
+  "name": "Gumiho",
+  "ko": "구미호",
+  "hanja": "九尾狐",
+  "class": "yogoe",
+  "subtype": "Nine-tailed fox shapeshifter",
+  "tagline": "It wears your sister’s face and eats the liver.",
+  "definition": "A gumiho is a nine-tailed fox of Korean folklore that takes human form, usually a beautiful woman and sometimes a beloved child, to get close to people and prey on them.",
+  "summary": "An ancient fox grows nine tails and learns to wear a human face, then feeds: on livers, on the strength drawn out of a boy through a kiss. Korean tellings make it far more consistently murderous than its Chinese and Japanese cousins.",
+  "tradition": "Oral tradition",
+  "origin_axis": "animal",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "mountain",
+  "facts": {
+    "Also called": "Yeou (fox); kumiho in older romanisation",
+    "Era": "Folk tales recorded from Joseon into the 20th century",
+    "Region": "Nationwide",
+    "Haunts": "Mountain passes, graveyards, lonely houses at night",
+    "Appearance": "A beautiful woman, or a fox with nine tails; a tail may show",
+    "Wards & remedies": "Dogs, which can sense it; exposing its true form"
+  },
+  "motifs": ["Shapeshifters", "Seduction", "Liver-eating", "Fox bead"],
+  "sections": [
+    {
+      "heading": "The daughter who went out at night",
+      "paragraphs": [
+        "One of the most widely told fox tales is Yeou nui (여우누이), ‘the fox sister’. A family that has only sons prays for a daughter, even one who is a fox, and the wish is granted all too literally. Then the cattle begin to die, one each night. A son who keeps watch sees his little sister slip out to the animals, reach into a cow and eat its liver.",
+        "No one believes him. He is driven from home, and the thing he saw stays behind at the family table, wearing a child’s face. This is the gumiho at its most frightening: not a monster on a mountain road but a predator inside the family, welcomed in, fed, and loved."
+      ]
+    },
+    {
+      "heading": "A kiss that takes something back",
+      "paragraphs": [
+        "Another well-known tale, found nationwide, shows the fox hunting by intimacy. A schoolboy at the village school meets a lovely girl who kisses him and passes a bead from her mouth into his, then draws it back again. The meetings go on. The boy weakens. The bead is the yeou guseul (여우구슬), the fox bead, the jewel that holds the fox’s power.",
+        "His teacher recognises the work of a nine-tailed fox and tells him to swallow the bead and then look up at the sky. The boy swallows it but looks at the ground first. The tale is told to explain why people understand the affairs of the earth but not those of heaven; it is also a measure of how close the fox gets before anyone notices.",
+        "In the tales the gumiho is detected by what goes missing and what goes pale: livestock found dead with the liver gone, a young man wasting after secret meetings, a beautiful stranger alone on a mountain road at night, a dog barking at a guest the household has already welcomed."
+      ]
+    },
+    {
+      "heading": "The emptied house",
+      "paragraphs": [
+        "Years later the fox sister’s brother comes home. The household is emptied of everyone but his sister, who is waiting for him. The cattle were only the beginning.",
+        "He survives because of what he picked up on his travels: magic bottles which, thrown behind him as he runs, become a thicket of thorns, a river and a wall of fire between him and the thing pursuing him. The tale’s aftermath is not a body on a road but a home hollowed out from the inside, by the very child its family begged for."
+      ]
+    },
+    {
+      "heading": "Livers, hearts and other foxes",
+      "paragraphs": [
+        "Across East Asia, foxes that survive for centuries were believed to gather power, and the nine-tailed fox is the culmination of that idea. In China the jiuweihu could be an auspicious omen as well as a seductress; in Japan the kitsune can be a messenger of the rice deity Inari, a faithful wife or a trickster. Korean folk tales are much less forgiving. In the stories most often collected and retold, the gumiho takes human form to get close to people, and what it wants from them is their life, though kindlier or more pitiable foxes do appear in some Korean tellings.",
+        "Liver-eating is its signature appetite. In the fox sister story it is the cattle’s livers that vanish, and popular retellings extend the hunger to human livers and hearts. The claim that a fox becomes human by eating a set number of human livers is widely repeated, but it is hard to trace in older collections and is best read as part of the modern image.",
+        "Local versions of the fox bead tale attach the boy to known historical figures, among them the monk Doseon, the poet Yun Seon-do and the scholars Jo Mok and Yi Sik; these attributions vary by region and should be read as legend."
+      ]
+    },
+    {
+      "heading": "Unmasking the fox",
+      "paragraphs": [
+        "In the tales a gumiho is defeated less by force than by being recognised. Dogs bark at it; a tail slips out from under a skirt; a reflection or a shadow betrays its true shape; a careful watcher sees what it does at night. Once exposed it usually flees or reverts to fox form. What saves people is cleverness, endurance and outside help, like the fox sister’s brother and his bottles, and the price of that help is that someone first has to be believed."
+      ]
+    },
+    {
+      "heading": "The fox on television",
+      "paragraphs": [
+        "Much of what audiences now ‘know’ about the gumiho comes from modern television and film rather than older collections. The fox first reached Korean television in 1977 in the long-running anthology series Hometown of Legends (전설의 고향), whose fox wives typically lose their chance at a human life when a husband breaks a promise of secrecy. The idea that a fox can become fully human if it avoids killing, or keeps its secret, for a hundred days, and the many sympathetic, romantic gumiho heroines of dramas from the 2000s onward, owe a great deal to this screen tradition. They are real parts of contemporary Korean popular culture, but they should not be presented as old folk tradition. The older tales do not ask anyone to pity the fox."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The lamp is out and the shed smells of straw and warm animals. You have sat up three nights because three cows have died, and tonight you hear the house door slide. It is your little sister, barefoot. She steps between the cattle as if she knows each one, lays her small hand flat on a cow’s flank, and then the hand is inside it, to the wrist, to the elbow. The cow does not even cry out.",
+    "In the morning she sits beside your mother at breakfast with her hair neatly combed. When you tell them what you saw, it is you they look at as if you were the stranger in the house."
+  ],
+  "signs": [
+    "Livestock found dead with the liver gone",
+    "A beautiful stranger alone on a mountain road at night",
+    "A young man growing pale and weak after secret meetings",
+    "Dogs that bark at a guest no one else suspects"
+  ],
+  "responses": [
+    "Keep watch at night to see what the stranger really does",
+    "Take or swallow the fox bead, in the bead tales",
+    "Flee with magic objects that become thorns, a river and fire behind you",
+    "Expose its true form; recognition breaks its power"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a fox bead that carries the memories of everyone whose breath it has drawn, so that swallowing it means inheriting their lives as well as their knowledge.",
+  "related": ["dokkaebi", "imugi", "golden-pig", "pungsu", "yacha"],
+  "sources": [
+    { "title": "Yeou guseul seolhwa (여우구슬 설화, The Fox Bead Tale)", "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies", "url": "https://encykorea.aks.ac.kr/Article/E0036434" },
+    { "title": "Encyclopedia of Korean Folk Literature (2014)", "publisher": "National Folk Museum of Korea", "url": "" },
+    { "title": "Report on the gumiho in Hometown of Legends from 1977 (in Korean)", "publisher": "Segye Ilbo", "url": "https://www.segye.com/newsView/20090818003248" },
+    { "title": "Ryu Hyun-joo, ‘여우와 구미호’ 이미지ㆍ형상에 관한 연구: 드라마 ‘구미호’를 중심으로 (2012)", "publisher": "Contents Culture (콘텐츠문화)", "url": "https://m.earticle.net/Article/A297356" }
+  ],
+  "caption": "An imagined plate: a girl in a white jeogori kneels in a cattle shed, her hand resting on a dead cow with white eyes, while her shadow on the plank wall is a fox with nine tails; a bristling beast waits outside."
+}

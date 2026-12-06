@@ -1,0 +1,112 @@
+{
+  "id": "samsin",
+  "name": "Samsin Halmeoni",
+  "ko": "삼신할머니",
+  "hanja": "",
+  "class": "lore",
+  "subtype": "Goddess of childbirth",
+  "tagline": "The grandmother who grants children.",
+  "definition": "Samsin Halmeoni is the Korean household goddess believed to grant conception and to watch over childbirth and the early years of a child’s life.",
+  "summary": "Samsin, the ‘grandmother’ of birth, is said to bestow children and guard mothers and infants. Families kept her in the inner room in a rice-filled gourd, jar or pouch, and set rice and seaweed soup before her after every birth.",
+  "tradition": "Folk belief",
+  "origin_axis": "divine",
+  "disposition": "Protective",
+  "danger": 1,
+  "domain": "house",
+  "facts": {
+    "Also called": "Samsin, Sansin (産神, birth god), Samseung Halmang (Jeju)",
+    "Era": "Long-standing household belief; still referenced in everyday speech",
+    "Region": "Throughout Korea, with regional objects and a distinct Jeju myth",
+    "Haunts": "The anbang, the inner room where women gave birth",
+    "Appearance": "Rarely pictured; present in a rice gourd, jar or cloth pouch",
+    "Wards & remedies": "Samsin-sang offerings, a straw geumjul at the gate, prayers for a sick child"
+  },
+  "motifs": [
+    "Childbirth",
+    "Household gods",
+    "Rice",
+    "Women’s rites"
+  ],
+  "sections": [
+    {
+      "heading": "The grandmother of the inner room",
+      "paragraphs": [
+        "Samsin is one of the gasin, the gods of the household, and her place is the anbang, the innermost room traditionally used by women of the family. She is said to grant conception, to oversee labour, and to protect the child through infancy, when illness was common and many children did not survive.",
+        "Her name is often written with the character for three (三神), but the Academy of Korean Studies links sam to old words connected with the womb and the cutting of the umbilical cord, suggesting that Samsin was originally simply the god of gestation. Popular explanations that count her as three spirits merged into one also circulate, so the meaning of the name is not settled."
+      ]
+    },
+    {
+      "heading": "Rice, gourds and seaweed",
+      "paragraphs": [
+        "Samsin was seldom painted or carved. She lived instead in a sacred container of rice. In the central regions families hung a cloth pouch of rice, the jeseok jumeoni, in a corner of the inner room. In Yeongnam a large gourd filled with rice and covered with mulberry paper sat on a shelf as the samsin bagaji, later often replaced by a jar. In Honam rice jars called jiang danji served the same purpose.",
+        "Some households set the container out only around a birth, with dried seaweed draped over it. After the baby arrived the family laid a samsin-sang, a small table with rice and seaweed soup, usually in one or three bowls, to thank the goddess and pray for mother and child. The mother then ate the food from that table. Offerings were repeated on set days after the birth and on the child’s early birthdays."
+      ]
+    },
+    {
+      "heading": "Two goddesses and a flower garden",
+      "paragraphs": [
+        "On Jeju the shamanic narrative of Samseung Halmang tells how the office of birth was decided. The daughter of the Dragon King of the Eastern Sea was meant to take the task, but she knew how to make women conceive and not how to deliver a child, putting mothers and infants in danger. The Jade Emperor sent a second candidate, the daughter of the king of Myeongjinguk, and set a contest of growing flowers: whose flowers flourished would govern birth. The Myeongjinguk daughter’s flowers thrived, and she became the birth goddess of the human world. The Dragon King’s daughter became Gu-samseung Halmang, the grandmother of the underworld, who takes charge of children who die young.",
+        "On the mainland, the narrative song of Jeseok, often called the Danggeumaegi story, tells of a young woman who conceives by a wandering divine monk and bears triplets; in some versions she becomes Samsin. Both myths explain why birth is sacred and why the goddess who governs it must be honoured."
+      ]
+    },
+    {
+      "heading": "A slap and a blue mark",
+      "paragraphs": [
+        "Samsin survives strongly in everyday speech. Korean grandparents still say that Samsin Halmeoni decides when a child is given, and a popular saying explains the bluish birthmark on many East Asian newborns as the mark of the goddess slapping the baby out into the world. These are folk sayings rather than ritual teachings, but they show how familiar she remains.",
+        "Belief in Samsin worked alongside other birth customs. A straw rope, the geumjul, hung across the gate commonly hung with red chillies and charcoal for a boy or with charcoal and pine sprigs for a girl, kept visitors away for about three weeks. Pregnant women followed taboos about food and conduct so as not to offend the goddess or harm the child."
+      ]
+    },
+    {
+      "heading": "Today",
+      "paragraphs": [
+        "Hospital births have largely replaced the samsin-sang, yet some families still prepare seaweed soup and rice for the goddess, and the expression that a child was granted by Samsin is common. She appears in children’s books, television dramas and webtoons, usually as a kindly old woman who sorts the souls of babies before birth. That figure is a modern personification; tradition gave her an altar of rice rather than a face."
+      ]
+    }
+  ],
+  "signs": [
+    "A rice gourd, jar or pouch kept in the inner room",
+    "A small table of rice and seaweed soup laid after a birth",
+    "A straw rope across the gate announcing a newborn"
+  ],
+  "responses": [
+    "Setting a samsin-sang after birth and on early birthdays",
+    "Praying to Samsin when an infant falls ill",
+    "Observing pregnancy taboos and the three-week seclusion after birth"
+  ],
+  "archive_note": "",
+  "related": [
+    "geumjul",
+    "seongju",
+    "bari",
+    "sonnim",
+    "sansin"
+  ],
+  "sources": [
+    {
+      "title": "삼신 (Samsin)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026698"
+    },
+    {
+      "title": "Geumjul (straw rope) entry",
+      "publisher": "National Folk Museum of Korea, Encyclopedia of Korean Folklore and Traditional Culture",
+      "url": "https://folkency.nfm.go.kr/api/file/download/dictionary/123#page=10"
+    },
+    {
+      "title": "삼승할망본풀이 (Samseung Halmang bon-puri)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026696"
+    },
+    {
+      "title": "금줄 (Geumjul)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0008002"
+    },
+    {
+      "title": "[요괴신령열전] 출산과 양육의 여신 삼신할머니",
+      "publisher": "Aju News, 2019",
+      "url": "https://www.ajunews.com/view/20190918101213898"
+    }
+  ],
+  "caption": "An imagined plate: a young woman prays before a low table of rice, seaweed soup and a lamp, a gourd draped in paper and seaweed on the shelf, while a vast faint old woman bends over her from the shadows."
+}

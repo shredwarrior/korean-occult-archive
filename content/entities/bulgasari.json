@@ -1,0 +1,92 @@
+{
+  "id": "bulgasari",
+  "name": "Bulgasari",
+  "ko": "불가사리",
+  "hanja": "不可殺伊",
+  "class": "yogoe",
+  "subtype": "Iron-eating beast",
+  "tagline": "It eats every blade raised against it.",
+  "definition": "Bulgasari is an iron-eating monster of Korean folklore that grows with every piece of metal it swallows, until the weapons sent to kill it only feed it.",
+  "summary": "Shaped from rice grains by a hiding monk, it eats a needle, then the tools, then every weapon sent against it, until it frightens the whole country. Set alight, it runs burning through the settlements, and the tellings cannot agree whether anything kills it.",
+  "tradition": "Oral tradition",
+  "origin_axis": "object",
+  "disposition": "Ambivalent",
+  "danger": 3,
+  "domain": "village",
+  "facts": {
+    "Also called": "Bulgasal-i; Hwagasari (화가사리) in fire-ending versions",
+    "Era": "Tellings set in late Goryeo or in Joseon",
+    "Region": "Widespread; associated in some versions with Songdo (Gaeseong)",
+    "Haunts": "Households, smithies and towns with metal to eat",
+    "Appearance": "Varies: pig, mouse, horse, ant or insect; often bear-like with iron hide",
+    "Wards & remedies": "Blades and arrows fail; fire, a monk’s staff or a talisman in some variants"
+  },
+  "motifs": ["Transformation", "Iron", "Fire", "Dynastic collapse"],
+  "sections": [
+    {
+      "heading": "Rice grains in a murder house",
+      "paragraphs": [
+        "The best-known telling begins in late Goryeo, at a time when Buddhist monks were being hunted. A woman hides her brother, a fugitive monk, in a cupboard and secretly brings him food. Shut in the dark with nothing to do, he rolls grains of cooked rice between his fingers and presses them into the shape of a little animal.",
+        "Then the woman suggests to her husband that they could claim the reward for turning the monk in. The husband is so appalled that he kills her and lets the monk go. The monk leaves. The rice animal does not. It stays behind in a house where a wife has just been killed by her husband: a thing made in hiding and fear, no bigger than a mouthful of food, and it is hungry for something other than rice."
+      ]
+    },
+    {
+      "heading": "First a needle",
+      "paragraphs": [
+        "First it eats a needle. Then the household’s other small implements go, and soon farmers find their hoes and sickles missing. The animal moves from village to village and grows with every meal of metal. A village learns that it has arrived by what is gone: the needle case empty, the tool pegs bare, the iron simply absent, as if it had never been forged.",
+        "By the time it is large enough to frighten the whole country, soldiers are sent against it. That is its best meal yet. Arrows and blades do not wound it; they are more iron, and it swallows them. Every attack makes it bigger. This is the heart of the horror: a monster that cannot be fought, because fighting is how it feeds."
+      ]
+    },
+    {
+      "heading": "The fire that ran through the towns",
+      "paragraphs": [
+        "In many tellings officials finally set the beast alight. It does not die quietly. It runs burning through the settlements and carries the fire on its body, so that the remedy spreads the very disaster it was meant to end. Where the tale follows it, it leaves behind country stripped of iron and then set ablaze.",
+        "Even its name cannot settle whether it can be stopped. One reading writes it with characters meaning roughly ‘cannot be killed’ (不可殺), which fits a beast that weapons only feed. Another name, Hwagasari (火可殺, 화가사리), belongs to versions in which ‘fire can kill it’. The Academy of Korean Studies records both forms, and the disagreement belongs to the stories themselves.",
+        "A dynastic version makes the horror political. Tellings set it amid the upheavals of late Goryeo or Joseon, some link it to Songdo, and in one the monster simply vanishes when Goryeo falls, as if it had been the appetite of a collapsing state given a body, eating until there was nothing left to rule."
+      ]
+    },
+    {
+      "heading": "Pig, mouse, horse, ant",
+      "paragraphs": [
+        "Depending on the teller, the creature takes the shape of a pig, a mouse, a horse, an ant or another insect. A Joseon encyclopedia, the Daedong unbu gunok, describes it instead as a bear-like beast that drives off nightmares and baleful influences, and later art builds on that heavy, bear-like body. Whatever its shape, the iron-eating is the one constant that lets a reader recognise it.",
+        "The endings vary as much as the bodies. In one the monk returns and waves his staff, and the beast disgorges the metal it has eaten. In another the monk fixes a talisman to it; in another its tail is set alight until it burns black. Each ending puts the power to stop it in different hands: the monk who made it, ritual specialists, or history itself. In none of them do weapons win.",
+        "In Korean, bulgasari is also the ordinary word for the starfish, an animal known for regrowing lost arms. The overlap is suggestive, but it should be treated as an association, not a documented origin."
+      ]
+    },
+    {
+      "heading": "A monster on the chimney",
+      "paragraphs": [
+        "Bulgasari was also put to work. In folk belief its image served as a protective emblem against fire and misfortune; it was painted on folding screens and carved on chimneys. A surviving example, cited by the Academy of Korean Studies, is the relief on the wall chimney of Jagyeongjeon, a residence hall at Gyeongbokgung Palace in Seoul, where the beast appears among other auspicious motifs. It is the old bargain such images strike: the thing that ran burning through the towns is set beside the hearth and charged with keeping fire and misfortune out."
+      ]
+    },
+    {
+      "heading": "Bulgasari on screen",
+      "paragraphs": [
+        "The story was adapted for film in South Korea in 1962 by director Kim Myeong-je; no print of that film is known to survive, and it is generally described as lost. Far better known is Pulgasari (1985), the North Korean monster film directed by Shin Sang-ok, who had been abducted to the North and later remade the story abroad as The Legend of Galgameth (1996). It recasts the beast as an ally of oppressed peasants that turns into a ruinous burden once their rebellion succeeds. These films are modern readings; the folk tale offers no such tidy moral, only an appetite that grew until the country could not feed it."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The needle is gone from your mother’s sewing case. By the end of the week the sickle is gone from its peg, then the hoe, then the hinges from the gate. Your neighbour swears he saw something in the yard at dusk, no bigger than a cat, chewing.",
+    "Now soldiers have come up the valley road, and you watch from the ridge. The first arrows strike it and vanish. The spears go in and do not come out. With every volley it stands taller. Then someone brings torches, and the fire takes hold along its back, and the beast does not fall. It turns, burning, and runs down the lane toward your roof."
+  ],
+  "signs": [
+    "Needles and small iron tools vanish from a house",
+    "Hoes and sickles disappear across a whole village",
+    "Arrows and blades are swallowed instead of wounding",
+    "A burning animal running through the settlements"
+  ],
+  "responses": [
+    "Do not fight it: in most tellings weapons only feed it",
+    "Fire, which kills it in some versions and spreads the disaster in others",
+    "A monk’s staff to make it disgorge the metal, or a talisman fixed to it",
+    "Carve its image on chimneys and screens, as at Jagyeongjeon"
+  ],
+  "archive_note": "Adaptation idea, not tradition: imagine an appetite that converts every weapon used against it into more of itself. The entropy reading and the idea of the beast melting from within are premises for this archive’s fiction.",
+  "related": ["dongti", "jangsanbeom", "haetae", "dokkaebi", "bujeok"],
+  "sources": [
+    { "title": "Bulgasari", "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies", "url": "https://encykorea.aks.ac.kr/Article/E0024904" },
+    { "title": "Bulgasari seolhwa (불가사리 설화, The Bulgasari Tale)", "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies", "url": "https://encykorea.aks.ac.kr/Article/E0030766" }
+  ],
+  "caption": "An imagined plate: a colossal boar plated in riveted iron scales stalks a burning village, a sickle blade jutting from its jaws, as archers behind an earthen wall loose arrows that glance off its hide."
+}

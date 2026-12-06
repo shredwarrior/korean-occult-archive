@@ -1,0 +1,120 @@
+{
+  "id": "jeoseung-saja",
+  "name": "Jeoseung Saja",
+  "ko": "저승사자",
+  "hanja": "저승使者",
+  "class": "reapers",
+  "subtype": "Underworld messenger",
+  "tagline": "They come for you by name, and never leave alone.",
+  "definition": "Jeoseung saja are the messengers of the Korean underworld, believed to arrive at the moment of death to take the soul and escort it to judgement in the other world.",
+  "summary": "In folk belief no one simply dies; they are fetched. Messengers from the underworld, often counted as three, come to the gate for the soul, and families fed them outside so they would not linger. The pale face and black gat came later, from television.",
+  "tradition": "Folk belief",
+  "origin_axis": "divine",
+  "disposition": "Ambivalent",
+  "danger": 4,
+  "domain": "underworld",
+  "facts": {
+    "Also called": "Saja, chasa (差使); in Seoul rites the Saje Samseong",
+    "Era": "Traditional belief and ritual; modern image from 20th-century television",
+    "Region": "Nationwide; distinct Jeju myth of the messenger Gangnim",
+    "Haunts": "The gate and yard of a house where someone is dying",
+    "Appearance": "In rites, soldier-like attendants; on screen, black robes, gat and a pale face",
+    "Wards & remedies": "Saja-bap set outside the gate, courteous treatment, mortuary rites for the dead"
+  },
+  "motifs": [
+    "Death",
+    "Messengers",
+    "The underworld",
+    "Modern media"
+  ],
+  "sections": [
+    {
+      "heading": "No one dies; they are fetched",
+      "paragraphs": [
+        "In Korean folk belief a person does not simply stop living. They are fetched. Messengers from jeoseung, the other world, come to the house to take the soul away for judgement. The Academy of Korean Studies describes them as go-betweens: feared, because their arrival means death, and necessary, because without an escort the soul could not make its crossing. Their coming is not a warning of death. It is death arriving.",
+        "They do not come singly. The figure most often given is three, and in the Seoul shamanic rite they are addressed together as the Saje Samseong, the messengers of heaven, earth and humankind (cheonhwang, jihwang and inhwang saja). One Hwanghae shaman, quoted in the encyclopedia, spoke of three messengers from this world and seven from the underworld, numbers the entry reads as symbols of a large, uncounted host rather than a fixed roster. Three at the gate, in other words, and more behind them."
+      ]
+    },
+    {
+      "heading": "The runner who arrested the king of the dead",
+      "paragraphs": [
+        "Jeju preserves a shamanic narrative, the Chasa bon-puri, about how the first messenger came to serve. Three brothers died at the same moment. Gangnim, a runner in the service of the magistrate Gimchi, was sent down into the underworld to bring back Yeomra, the king of the dead himself, to explain it.",
+        "He succeeded. And Yeomra, coveting a man who could do that, took his soul and made him a messenger of the underworld. In this telling the reaper was once a living man who did a hard job too well, and was taken for it."
+      ]
+    },
+    {
+      "heading": "The meal at the gate",
+      "paragraphs": [
+        "Right after a death, families set out saja-bap, the messengers’ meal, outside the gate or in the yard rather than inside the house. In southern Gyeonggi a winnowing basket set on a wooden mortar might hold rice, straw sandals and coins. In the Hwanghae rite for the dead, three plates of food, three pairs of straw sandals and three pairs of chopsticks were laid out, matching the three messengers said to come for each soul.",
+        "It is hospitality with a line drawn through it. The messengers have a long road; food, footwear and travel money help them along it, and courtesy may persuade them to handle the soul gently. But the table stays outside so that they do not settle in. Messengers who linger, the belief went, could bring further misfortune to the household. The meal is a plea to take the one they came for, and go."
+      ]
+    },
+    {
+      "heading": "A name called from the roof",
+      "paragraphs": [
+        "The household answered the messengers’ visit with a rite of its own. In the traditional funeral custom of chohon or gobok, someone climbed onto the roof with the dead person’s upper garment and called the name three times: a last call to the soul, and an announcement to everyone within earshot that the messengers had come and gone with what they came for.",
+        "Then the saja-bap was laid out, and the rites began. Jinogwi-gut and ssitgim-gut guided the dead onward with helpers such as Princess Bari, so that they would not remain behind as wandering spirits. A soul the messengers had taken was at least going somewhere. A soul left behind was the thing everyone feared more."
+      ]
+    },
+    {
+      "heading": "Soldiers who haggle",
+      "paragraphs": [
+        "Buddhist ideas of the Ten Kings, who judge the dead over forty-nine days, shaped the court the messengers serve. In shamanic rites, however, the saja are not solemn. They appear as soldier-like attendants who can be mischievous and a little foolish, haggling over bribes and food. The encyclopedia sets this image beside the messengers in Hwanghae shaman paintings and Ten Kings paintings.",
+        "The comedy is no comfort. A messenger who can be bargained with is still a messenger. What the food and the coins buy, at best, is a gentler road; nobody in the rites is bargaining the soul back."
+      ]
+    },
+    {
+      "heading": "The pale man in the gat",
+      "paragraphs": [
+        "The reaper most Koreans now picture, a tall man with a chalk-white face in a black durumagi coat and a black horsehair gat, is largely a modern creation. The encyclopedia traces it to the long-running television series Jeonseol-ui gohyang (Hometown of Legends), whose messenger in black durumagi, gat and white face make-up became fixed in popular memory.",
+        "Later screens built on it. The 2016 drama Guardian: The Lonely and Great God (Goblin) swapped the durumagi and gat for a black suit, coat and fedora; Joo Ho-min’s webtoon Along With the Gods and its film adaptations drew directly on the Jeju messenger Gangnim. These are inventive retellings, not records of ritual, and they have largely replaced the haggling soldier of the gut in public imagination with the pale figure in black."
+      ]
+    }
+  ],
+  "nightmare": [
+    "The fever breaks a little after midnight, and the house goes very still. Then you hear the gate. Nobody has opened it, but you hear it: the latch, then footsteps in the yard, more than one pair, unhurried. Someone outside says a name. It is yours, read out the way a clerk reads an entry from a register.",
+    "Your mother is already at the gate with a winnowing basket — rice, straw sandals, a few coins — talking low and fast, the way people bargain with officials. They let her finish. Then three shapes come up onto the step, and the one in front bends over you and studies your face, as if checking it against a description."
+  ],
+  "signs": [
+    "A death in the house, then rice, sandals and coins set out beyond the gate",
+    "Dreams of strangers coming to fetch someone, read as a death omen",
+    "Fresh misfortune in a house where the messengers were not seen off and lingered",
+    "In rites, attendants in military dress haggling for food and money"
+  ],
+  "responses": [
+    "Setting out saja-bap with rice, sandals and coins outside the house, not within",
+    "Calling the name three times from the roof with the dead person’s garment",
+    "Holding mortuary rites so the soul is escorted onward and does not stay to wander"
+  ],
+  "archive_note": "",
+  "related": [
+    "bari",
+    "ssitgimgut",
+    "changgwi",
+    "arang",
+    "sal"
+  ],
+  "sources": [
+    {
+      "title": "저승사자 (Underworld messenger)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0072772"
+    },
+    {
+      "title": "Along With the Gods (webtoon)",
+      "publisher": "Joo Ho-min, Naver Webtoon",
+      "url": ""
+    },
+    {
+      "title": "차사본풀이 (Chasa bon-puri)",
+      "publisher": "AKS Digital Humanities wiki, based on the Encyclopedia of Korean Folk Literature",
+      "url": "https://dh.aks.ac.kr/Edu/wiki/index.php/%EC%B0%A8%EC%82%AC%EB%B3%B8%ED%92%80%EC%9D%B4"
+    },
+    {
+      "title": "'도깨비' 이동욱, 검은 아우라와 현대적 콘셉트로 무장한 '저승사자'",
+      "publisher": "Busan Ilbo, 3 December 2016",
+      "url": "https://www.busan.com/view/busan/view.php?code=20161203000022"
+    }
+  ],
+  "caption": "An imagined plate: three bowls of rice, three pairs of straw sandals and coins on a winnowing basket by a lantern before a shut gate at night, three shadows in gat stretching across the yard with no one to cast them."
+}

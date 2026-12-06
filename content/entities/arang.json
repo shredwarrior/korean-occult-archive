@@ -1,0 +1,113 @@
+{
+  "id": "arang",
+  "name": "Arang",
+  "ko": "아랑",
+  "hanja": "阿娘",
+  "class": "gwisin",
+  "subtype": "Wronged spirit",
+  "tagline": "She came to each new magistrate. They died.",
+  "definition": "Arang is the ghost of a murdered young woman in a Miryang legend who appeared to each new magistrate of the town on his first night, and the men died, until one stayed long enough to hear her name her killer.",
+  "summary": "Murdered by a clerk and thrown into the riverside bamboo, the magistrate’s daughter Arang came to every new magistrate of Miryang, and the men died. The post stood empty until a volunteer sat still and let her speak.",
+  "tradition": "Oral tradition",
+  "origin_axis": "human-dead",
+  "disposition": "Ambivalent",
+  "danger": 3,
+  "domain": "village",
+  "facts": {
+    "Also called": "Yun Dong-ok (her given name in the Miryang telling)",
+    "Era": "Set in Joseon; recorded in 19th-century anthologies",
+    "Region": "Miryang, South Gyeongsang Province",
+    "Haunts": "Yeongnamnu pavilion, the riverside bamboo and the magistrate’s guesthouse",
+    "Appearance": "A young woman with loosened hair and a blade in her neck",
+    "Wards & remedies": "Listening; finding the culprit; honouring her at the Arang shrine"
+  },
+  "motifs": [
+    "Unsolved death",
+    "Testimony",
+    "Han",
+    "Justice"
+  ],
+  "sections": [
+    {
+      "heading": "Murder at Yeongnamnu",
+      "paragraphs": [
+        "Miryang’s local telling begins with a moonlit night and a betrayal. Arang, whose surname is Yun and given name Dong-ok, has come to Miryang with her father, the new magistrate. She goes out to look at the view from Yeongnamnu, the great pavilion above the river. Her nurse slips away. A clerk named Baek, who has been hiding behind a pillar, steps out and declares his desire for her.",
+        "She refuses him. He kills her and throws her body into the bamboo by the river. In the version told by the city of Miryang the nurse is part of the plot, so the betrayal begins inside her own household."
+      ]
+    },
+    {
+      "heading": "The first night in office",
+      "paragraphs": [
+        "Her father searches and finds nothing. Concluding that she has run away, he resigns and returns to Hanyang, the capital. Her death is not even recognised as a death. Her body stays in the bamboo, and no one is looking for a killer.",
+        "Then the magistrates start dying. Each new appointee is visited on his first night by a maiden ghost, and each dies, in some tellings of sheer fright. The Encyclopedia of Korean Culture puts the pattern plainly: the ghost comes to plead, and the men she pleads with cannot bear to look at her. One after another the officials sent to govern Miryang die, until no one will take the post and the town has to ask for a volunteer."
+      ]
+    },
+    {
+      "heading": "Loose hair and a blade in the neck",
+      "paragraphs": [
+        "The volunteer, called only by a scholar’s title, sangsa, in the Miryang telling, sits up reading. A woman appears with her hair loose and a blade in her neck. He does not run, and he does not look away. He lets her speak. She names her killer and demands justice.",
+        "At daybreak he summons Baek, obtains a confession and has him punished. Only then does the dying stop; afterwards, the story says, magistrates sleep in the guesthouse undisturbed. She is never exorcised. The deaths end when her killer is dealt with, and not before. Korean scholars call this shape a sinwon tale, a story in which the living must resolve the grievance of the wronged dead, and Son Jin-tae grouped such stories as the Arang type."
+      ]
+    },
+    {
+      "heading": "The case in other hands",
+      "paragraphs": [
+        "The tale has a written history as well as an oral one. The Encyclopedia of Korean Culture lists an 1810 record by Hong Jik-pil about Yeongnamnu, an examination-style poem, and the nineteenth-century anthologies Cheonggu yadam, Dongya hwijip and Geumgye pildam. In the Cheonggu yadam version the person who solves the case is the magistrate’s wife, a change the encyclopedia reads as sharpening outrage at a woman’s death.",
+        "The same entry traces the ghost-centred form of the story into the classic novel Janghwa Hongryeon jeon, where murdered sisters also appear to a succession of magistrates. Details such as a butterfly guiding the magistrate, or a riddle hidden in the culprit’s name, belong to some later retellings and are not in the core sources cited here."
+      ]
+    },
+    {
+      "heading": "A shrine below the murder site",
+      "paragraphs": [
+        "Miryang keeps her close to where she was killed. The Arang shrine, Arang-gak, stands below Yeongnamnu, and the encyclopedia notes that she is still honoured there. The town’s spring festival, formerly Miryang Arangje and now the Miryang Arirang festival, has celebrated her as a model of virtue. The girl who refused her attacker is remembered a few steps from the pavilion where he cut her down."
+      ]
+    },
+    {
+      "heading": "Arang on screen",
+      "paragraphs": [
+        "Modern film and television, including the 2012 MBC drama Arang and the Magistrate, have turned the case into romance and detective fiction. The older story is harsher. Men died because they could not bear the sight of her. The only answer that worked was to sit still before a murdered woman with a blade in her neck, hear her out, and give her the killer."
+      ]
+    }
+  ],
+  "nightmare": [
+    "Your first night as magistrate of Miryang. The clerks would not meet your eye when they showed you to the guesthouse, and you know why: the men who held this post before you did not live past their first night. You light a candle, open a book and do not read a word.",
+    "The flame leans. She is standing by the screen, a young woman with her hair loose to the waist and a blade sunk in the side of her neck. She steps closer. Your heart hammers hard enough to hurt. Every instinct says look away, and the men before you could not bear to look at her, and they are dead. She opens her mouth to speak a name."
+  ],
+  "signs": [
+    "New magistrates found dead after their first night in office",
+    "A woman with loosened hair and a blade in her neck appearing by candlelight",
+    "A guesthouse no official will sleep in, and a post no one will take",
+    "A disappearance the family has explained away as running off"
+  ],
+  "responses": [
+    "Stay and hear her out; the men who could not bear the sight of her died",
+    "Find the killer, obtain a confession and punish him; the deaths stop only then",
+    "Honour her at a shrine below the place she was murdered",
+    "Retell the case as local legend and festival"
+  ],
+  "archive_note": "",
+  "related": [
+    "cheonyeo-gwisin",
+    "changgwi",
+    "bari",
+    "mul-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "Miryang local legend: Arang (Naeil-dong)",
+      "publisher": "Miryang City",
+      "url": "https://www.miryang.go.kr/twn/index.do?mnNo=1020000&owd=naeil"
+    },
+    {
+      "title": "Arang seolhwa (아랑 설화)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0034259"
+    },
+    {
+      "title": "Miryang Arirang daechukje (밀양아리랑대축제)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0020422"
+    }
+  ],
+  "caption": "An imagined plate: a magistrate in a black gat sits at his desk, back to us, gripping a candle over an open book, while a pale woman in white, a knife hilt at her neck, stands before a painted screen."
+}

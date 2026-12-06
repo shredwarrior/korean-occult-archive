@@ -1,0 +1,101 @@
+{
+  "id": "yeoksin",
+  "name": "Yeoksin",
+  "ko": "역신",
+  "hanja": "疫神",
+  "class": "reapers",
+  "subtype": "Plague spirit",
+  "tagline": "It came at night, in a man’s shape.",
+  "definition": "Yeoksin is the Korean term for a spirit of epidemic disease, best known from the Silla tale of Cheoyong in the Samguk yusa, in which a plague spirit in human form enters a house at night and is turned back only by its master’s uncanny calm.",
+  "summary": "In the oldest Korean plague story, the disease does not arrive as a fever. It arrives as a man who slips into the house at night and into the bed. Ever since, Koreans hung a face on their doors to keep it out.",
+  "tradition": "Historical legend and folk belief",
+  "origin_axis": "divine",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "house",
+  "facts": {
+    "Also called": "Yeokgwi; plague spirits more broadly include the hogu (smallpox) and yeo (厲) spirits",
+    "Era": "Set in the reign of King Heongang of Silla (875–886)",
+    "Key source": "Samguk yusa, ‘Cheoyongnang Manghaesa’",
+    "Appearance": "A man, until it reveals its true form",
+    "Haunts": "Houses, entering by the door at night",
+    "Wards & remedies": "Images of Cheoyong on the gate; the Cheoyong dance and song"
+  },
+  "motifs": [
+    "Plague",
+    "Doors",
+    "Night visitors",
+    "Masks"
+  ],
+  "sections": [
+    {
+      "heading": "The visitor in the bedroom",
+      "paragraphs": [
+        "The tale is set in the reign of King Heongang of Silla and recorded in the thirteenth-century Samguk yusa. Cheoyong, a man who had come into the king’s service, had a wife of great beauty. The yeoksin — the plague spirit — desired her. It took the shape of a man, came to the house at night and lay with her.",
+        "Cheoyong came home and found two figures in the bed. In the Encyclopedia of Korean Culture’s retelling he did not rage. He sang, and danced, and withdrew. The spirit then showed its true form, knelt before him and begged forgiveness: it had coveted his wife and wronged him, and his lack of anger had overwhelmed it. It swore that from then on it would never enter a gate where Cheoyong’s likeness was displayed."
+      ]
+    },
+    {
+      "heading": "What the story leaves out",
+      "paragraphs": [
+        "The tale is famous for its ending, but it is worth sitting with its middle. Disease in this story is not a miasma or a curse. It is a person-shaped thing that chooses a house, crosses the threshold in the dark, and takes the body of someone inside — and the husband arrives after the fact. It is hard not to read the visit as the sickness taking hold of the wife; the tale does not say whether she lived.",
+        "The spirit is not defeated, either. It is not killed or bound. It leaves one house by its own oath, and only on condition that a picture is on the door. Every other house remains open to it."
+      ]
+    },
+    {
+      "heading": "A face on the gate",
+      "paragraphs": [
+        "From the oath came a custom. People hung images of Cheoyong on their gates to keep out evil spirits and invite good fortune, and the Encyclopedia of Korean Culture presents this as its origin. The figure of Cheoyong grew into a masked dance, Cheoyongmu, performed at court in later centuries and designated a National Intangible Cultural Heritage of Korea in 1971.",
+        "Who Cheoyong was remains disputed. Scholars have proposed a son of a local Ulsan magnate held at court, an Arab merchant trading with Silla, a member of the hwarang, a shaman, or a personified exorcist’s mask. What matters for the plague spirit is simpler: the protection was a face, and the face had to be there before the night came."
+      ]
+    },
+    {
+      "heading": "The wider host of plague",
+      "paragraphs": [
+        "Yeoksin is also a general word. The Encyclopedia of Korean Culture’s entry on japgwi lists yeoksin, plague spirits, as a whole class of the lowest and most harmful spirits: the smallpox spirit hogu (known also as sonnim, mama and dusin), the yeo spirits that spread contagion and are said to deal in punishment and killing, the jeokwi (저퀴) and jeonggwi that possess people with grave illness, and in later times even a spirit of cowpox vaccination.",
+        "Where these spirits were held responsible, the response was ritual: illness rites, smallpox rites, scripture-reading and the sending-off of spirits. The Cheoyong story is the oldest Korean telling of the idea behind all of them — that an epidemic has intentions, and can be bargained with at the door.",
+        "The Joseon state attacked the same enemy from the other side. Its yeoje rites fed the yeogwi — the unfed and wrongly killed dead held to spread epidemics — at altars in every county. Between the court’s altars and the household’s painted gate, the assumption was the same: plague was someone, and someone could be bargained with."
+      ]
+    }
+  ],
+  "signs": [
+    "Sickness entering a household at night",
+    "A stranger seen at the gate after dark",
+    "Epidemic moving from house to house",
+    "A household without a protective image on its gate"
+  ],
+  "responses": [
+    "Hanging Cheoyong’s image on the gate",
+    "Cheoyong masks, dance and song",
+    "Illness and smallpox rites to send plague spirits away"
+  ],
+  "nightmare": [
+    "Your husband is late again. The lamp is out and the house is cold when you hear the gate, then footsteps that are almost his, then the weight of someone settling beside you in the dark. He smells of river fog. His hands are warm, too warm, warm the way a fever is warm.",
+    "In the morning you cannot lift your head. Through the door you hear your husband, home at last, not shouting — singing, softly, the way you would sing to calm an animal. Somewhere in the room, something is listening to him."
+  ],
+  "archive_note": "Adaptation idea, not tradition: a plague spirit that must be ‘out-calmed’ rather than fought is a strong horror premise. The tale itself says only what is summarised above.",
+  "related": [
+    "sonnim",
+    "yeogwi",
+    "bujeok",
+    "gildal"
+  ],
+  "sources": [
+    {
+      "title": "Cheoyong (처용)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0055713"
+    },
+    {
+      "title": "Japgwi (잡귀, 雜鬼)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0048201"
+    },
+    {
+      "title": "Samguk yusa (三國遺事), Iryeon; trans. Ha Tae-hung and Grafton K. Mintz",
+      "publisher": "Yonsei University Press, 1972",
+      "url": ""
+    }
+  ],
+  "caption": "An imagined plate: a red-faced mask hangs beneath a lantern on a tiled village gate at night, while a dark hooded figure with a shimmering outline stands motionless on the misty path just beyond it."
+}

@@ -1,0 +1,86 @@
+{
+  "id": "what-the-earth-remembers",
+  "number": 2,
+  "title": "What the Earth Remembers",
+  "ko": "땅이 기억하는 것",
+  "question": "Why, in Korean folk belief, can moving a stone or choosing a grave bring misfortune on people who never meant any harm?",
+  "summary": "Over one season you follow a family as they site a grave, clear ground, build and inherit a house. At each stop you meet a different idea of how land and hidden things carry consequences, from geomancy to curses sealed in a jar, and you learn where belief ends and later storytelling begins.",
+  "duration": "10 min",
+  "setting": "A hillside village and the land around it, from an autumn burial to the following summer.",
+  "how_it_works": "Five stops, each beginning with a short scene in your shoes. A clearly separated section then sets out what the tradition and the records actually say, and a closing line connects it to the next stop.",
+  "stops": [
+    {
+      "entity": "pungsu",
+      "place": "A south-facing slope above the village, an autumn morning",
+      "title": "Where the land holds its breath",
+      "scene": [
+        "The geomancer walks ahead of the family with a compass in his palm, its rings of characters turning around a small needle. He stops, looks back at the ridge behind you and the stream below, and spreads his arms as though measuring an embrace.",
+        "Here, he says. The hills curl around this hollow like a sleeve. Your grandfather will lie with the ridge at his back and water in front of him, and what gathers in this ground will reach his grandchildren. You notice the family is listening more closely to him than they did to the priest."
+      ],
+      "lore": [
+        "Pungsu (풍수, 風水), the Korean form of what is known in Chinese as fengshui, reads how a vital energy, gi, gathers and disperses through terrain and water. It was used to site capitals, houses and, with particular seriousness, graves. A well-placed site is a myeongdang. A widely held idea within the tradition is that the remains of ancestors in good ground pass fortune on to their descendants, so the choice of a grave could become a family’s most consequential decision, and a source of disputes over land."
+      ],
+      "takeaway": "Pungsu makes land an active partner in a family’s fortune, so what happens to the ground can happen to the family."
+    },
+    {
+      "entity": "dongti",
+      "place": "A field corner beside an old zelkova tree, early spring",
+      "title": "The stone that should not have moved",
+      "scene": [
+        "In spring the eldest son decides to widen the field. There is a heap of stones at its corner beneath the old tree, and he levers them away one by one with an iron bar, laughing at his mother for asking him to wait for a proper day.",
+        "That night he cannot lift his arm. By the end of the week a fever has settled in him, and the doctor finds nothing he can name. His mother does not ask what illness this is. She asks what he moved, and where, and whether anyone made an offering first."
+      ],
+      "lore": [
+        "Dongti, also dongto (동티 · 동토, 動土, literally “moving earth”), is misfortune attributed to disturbing something that belongs to a spirit: digging, cutting an old tree, moving stones or repairing a house without proper care. The Academy of Korean Studies notes the disturbance can be inadvertent. Sudden illness or accident was read as its sign. Responses in folk practice included choosing auspicious days for construction work, offerings before breaking ground, and rites or recited texts to settle the disturbed spirit afterwards."
+      ],
+      "takeaway": "Dongti is consequence without intent: the breach matters, not whether you knew you were making it."
+    },
+    {
+      "entity": "sal",
+      "place": "The family courtyard, the day of an unlucky direction",
+      "title": "A force that strikes",
+      "scene": [
+        "The son recovers, but now the household moves carefully. An almanac lies open on the porch. Your aunt will not travel east this month; your cousin’s wedding date has been changed twice.",
+        "When a neighbour dies, the old woman of the house will not let the children go to the funeral, and when you come back from paying respects she makes you stop at the gate before you step in. Nobody explains it as a ghost. They speak of it the way one speaks of weather, or a draught from a door left open: something sharp in the air that can hit you if you stand in its way."
+      ],
+      "lore": [
+        "Sal (살, 煞) names a malign, impersonal force that can strike people, often described as something that “hits” them. Folk belief and divination recognize many kinds, tied to directions, dates, birth charts or events, such as the sal associated with a house of mourning. Avoidance shaped choices about travel, marriage and building. Rites to dissolve sal are called salpuri, a name later borrowed by a celebrated solo dance. Sal is not a being with a will; it behaves more like a hazard in the landscape of time and space."
+      ],
+      "takeaway": "Some of what the land and the calendar hold is not a spirit at all, just a danger with a shape you can learn to step around."
+    },
+    {
+      "entity": "human-pillar",
+      "place": "A riverbank where a stone embankment keeps collapsing, summer",
+      "title": "What it took for the wall to stand",
+      "scene": [
+        "Downstream, the village is building an embankment against the summer floods. Twice the wall has gone up, and twice the river has taken it down overnight.",
+        "In the evening the men sit by the half-built stones and talk quietly. An old man tells a story he heard as a boy, about another wall in another district that would not stand until something was put inside it. He does not say what. Nobody asks. A child is sent home early, and you watch the men look, very briefly, at the place where the foundation is still open."
+      ],
+      "lore": [
+        "Human pillar tales, injuseolhwa (인주설화, 人柱說話), are a tale type in which a bridge, wall, dike or similar work keeps failing until a person is sacrificed into it. The Academy of Korean Studies describes them as predominantly oral narratives. Related legends attach to other made things, such as the story of a child cast into the Divine Bell of King Seongdeok. These are stories about the price of building, not evidence of practice: a legend about a foundation tells us what people feared, not what lies inside it."
+      ],
+      "takeaway": "The human pillar tale is the bleakest version of the bargain with land: a structure that stands because something was given to it."
+    },
+    {
+      "entity": "godok",
+      "place": "The storehouse of the inherited house, late summer",
+      "title": "Harm kept in a vessel",
+      "scene": [
+        "Years later you inherit the house. Clearing the storehouse, you find a small lidded earthenware jar pushed far back under the lowest shelf, its mouth sealed with paper and old cord. Dust lies thick on the lid, and no one in the family remembers buying it.",
+        "It is very light. Something dry shifts inside when you tilt it. Your aunt, who has said nothing all day, takes it out of your hands and asks who put it there, and when no one knows, she carries it out past the gate before she will let anyone open it."
+      ],
+      "lore": [
+        "Godok (고독, 蠱毒) belongs to an old East Asian belief, gu poison: venomous creatures sealed together in a vessel until one survives, whose poison or spirit is then used to harm a victim. It was treated as real sorcery; the Ming legal code, which Joseon applied, named its making as a grave crime. The National Folk Museum of Korea documents a Korean account in a late-Joseon compilation. This archive treats the sealed jar chiefly as a motif of concealed harm, not as a widespread village practice."
+      ],
+      "takeaway": "Godok moves the hidden danger from the land into a container someone chose to fill, which makes it the one stop on this journey with a culprit."
+    }
+  ],
+  "conclusion": {
+    "heading": "What the ground was holding",
+    "paragraphs": [
+      "You followed one family across a year of ordinary decisions, and each brought something up out of the ground. Pungsu taught you that land is not neutral: a grave site can channel fortune down a family line. Dongti showed that disturbing what belongs to a spirit carries consequences whether or not you meant it. Sal added a force with no will at all, a hazard in place and time. The human pillar tale gave the grimmest form of the bargain, and godok showed harm deliberately sealed away and left to be found.",
+      "The answer to the question is that in these beliefs the earth keeps accounts. Responsibility is not only about intention but about position: where you dig, where you bury, when you build. That is why careful people asked permission, chose days and made offerings first, and why the frightening figure in these tales is so often someone who did not."
+    ]
+  },
+  "next": ["making-a-way-for-the-dead", "guarding-the-threshold"]
+}

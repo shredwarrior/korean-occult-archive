@@ -1,0 +1,95 @@
+{
+  "id": "yeongno",
+  "name": "Yeongno",
+  "ko": "영노 · 비비",
+  "hanja": "",
+  "class": "yogoe",
+  "subtype": "Aristocrat-eating beast of the mask plays",
+  "tagline": "Ninety-nine nobles eaten. One more, and it ascends.",
+  "definition": "Yeongno is a monstrous beast of the southern Korean mask dramas (ogwangdae and yaryu), a scaled, dragon-bodied devourer that claims to have eaten ninety-nine yangban aristocrats and needs only one more to rise to heaven.",
+  "summary": "A dragon’s body, a tiger’s or a great bird’s head, and a reed whistle shrieking ‘bi-bi’. Yeongno has eaten ninety-nine nobles and is hunting the hundredth. It eats iron, dung and shadows too — nothing you claim to be will save you.",
+  "tradition": "Mask drama",
+  "origin_axis": "animal",
+  "disposition": "Malevolent",
+  "danger": 3,
+  "domain": "village",
+  "facts": {
+    "Also called": "Bibi, the ‘bibi bird’; its victim is the ‘bibi yangban’",
+    "Region": "South Gyeongsang coast: Goseong, Tongyeong, Gasan, Masan, Gimhae, Dongnae, Suyeong",
+    "Appearance": "Dragon-like scaled body; head of a tiger or a great beaked bird",
+    "Sound": "A shrill ‘bi-bi’ from a reed pipe in its mouth",
+    "Eats": "Yangban above all — and, it says, anything else",
+    "Wards & remedies": "Lies, pleading, claiming kinship; in Gasan, a hunter’s gun"
+  },
+  "motifs": [
+    "Devourers",
+    "Masks",
+    "Satire",
+    "Ascension"
+  ],
+  "sections": [
+    {
+      "heading": "The hundredth meal",
+      "paragraphs": [
+        "In the masked plays of the southern coast, a monster comes on whistling. Yeongno, in the description of the Encyclopedia of Korean Culture, has a dragon-like body of large scales and a head shaped like a tiger’s or like a wondrous bird with a great protruding beak. It holds a reed pipe in its mouth and announces itself with a shrill ‘bi-bi’, which is why it is also called the bibi bird.",
+        "It has come for one reason. It has already eaten ninety-nine yangban — the hereditary aristocrats of Joseon — and if it eats one more it will ascend to heaven. In Goseong, Tongyeong, Dongnae and Suyeong it says this outright; elsewhere the purpose is left unstated, though the encyclopedia argues an ascension is implied in every version."
+      ]
+    },
+    {
+      "heading": "Nothing it will not eat",
+      "paragraphs": [
+        "The scene is a hunt. Yeongno pounces on the yangban the way a tiger springs on prey; the nobleman falls, gasps, drops his fan or his staff and scrabbles to pick them up. Then he starts lying. He is not a yangban, he says; he is a lump of iron, a shadow, a pile of excrement, an animal, a lowborn man, a marten. To each, Yeongno has the same answer: it eats those too.",
+        "The Goseong play, as the encyclopedia’s entry on Goseong ogwangdae records it, runs the other way: when the nobleman protests that he is a yangban, the bibi answers that yangban are the tastiest of all. His last resort is to claim he is the monster’s grandfather. Only then does it stop short — it can do nothing but curse him, and the two dance the deotboegi dance and leave together."
+      ]
+    },
+    {
+      "heading": "Who survives",
+      "paragraphs": [
+        "The ending changes with the town. In the versions from Gasan, Tongyeong, Masan and Suyeong, the encyclopedia records, the yangban dies; elsewhere he escapes. In Gasan the monster mistakes the masked generals of the five directions for yangban and tries to eat them, and a hunter enters and shoots it dead.",
+        "Where it came from differs too: from heaven, in Goseong, Dongnae and Suyeong; from a place called Guryeong in Tongyeong; from ‘the great country’ in Gimhae and Masan. In Gasan it gives no origin at all — only that it came because it was hungry. In the puppet play Kkokdu-gaksi noreum a creature of the same name appears with a different character, and is itself eaten by an imugi."
+      ]
+    },
+    {
+      "heading": "Teeth for the ruling class",
+      "paragraphs": [
+        "Mask drama was a commoners’ art, and its favourite target was the aristocracy. Scholars read Yeongno’s hunger as satire: where the famous yangban scenes mock the nobles through the cheeky servant Malttugi, the Yeongno scene does it through a monster that finds yangban the most delicious prey of all. The encyclopedia notes how the scene’s speed and urgency break the slow pace around it, carrying the play through a full arc of threat, struggle between life and death, and release.",
+        "Its scene usually falls between the yangban scene and the scene of the old man and old woman; in Gasan it comes instead between the dance of the generals of the five directions and the scene of the leper. In every case it arrives just after the nobles have been mocked, and finishes the job with teeth.",
+        "The joke has a monster’s teeth in it. Audiences of farmers and fishermen watched a creature hunt the men who ruled them, and in several towns watched it win."
+      ]
+    }
+  ],
+  "signs": [
+    "A shrill ‘bi-bi’ whistle in the dark",
+    "A nobleman who suddenly insists he is not a nobleman",
+    "A dropped fan or staff in the road"
+  ],
+  "responses": [
+    "Denying one’s rank, claiming to be something inedible",
+    "Claiming to be the monster’s grandfather (Goseong)",
+    "Shooting it, in the Gasan play"
+  ],
+  "nightmare": [
+    "You hear it before you see it: a thin reed shriek, bi — bi —, coming up the lane between the torches. Then the scales catch the light, and the great beak swings toward you, and the crowd around you steps back all at once and leaves you standing alone in your horsehair hat.",
+    "You tell it you are not a nobleman. It says it eats commoners. You tell it you are a shadow. It says it eats shadows. You tell it you are nothing at all, and the beak comes down close to your face, and it says, almost gently, that nothing is the thing it is hungriest for."
+  ],
+  "archive_note": "",
+  "related": [
+    "imugi",
+    "jangsanbeom",
+    "bulgasari",
+    "dokkaebi"
+  ],
+  "sources": [
+    {
+      "title": "Yeongno (영노)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0037281"
+    },
+    {
+      "title": "Goseong ogwangdae (고성오광대)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0003729"
+    }
+  ],
+  "caption": "An imagined plate: between two torches a scaled, dragon-bodied creature with a beaked bird face and peaked headdress, a flute in its beak, lunges at a fallen man in a gat, his fan dropped, as onlookers scatter."
+}

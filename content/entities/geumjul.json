@@ -1,0 +1,100 @@
+{
+  "id": "geumjul",
+  "name": "Geumjul",
+  "ko": "금줄",
+  "hanja": "",
+  "class": "lore",
+  "subtype": "Taboo rope",
+  "tagline": "A straw rope draws the line.",
+  "definition": "Geumjul is a left-twisted straw rope hung across a gate, shrine or sacred object to mark a taboo boundary, best known as the sign of a newborn in the house.",
+  "summary": "A rope of straw twisted the “wrong” way, hung with chili peppers, charcoal or pine sprigs, tells visitors and spirits alike to keep out. Geumjul guarded newborns, sauce jars and village shrines.",
+  "tradition": "Ritual tradition",
+  "origin_axis": "practice",
+  "disposition": "Protective",
+  "danger": 0,
+  "domain": "house",
+  "facts": {
+    "Also called": "Injul; made of oensaekki (left-twisted straw); regional names vary",
+    "Made from": "Rice straw twisted to the left",
+    "Hung on": "House gates after a birth, sauce jars, shrine trees, ritual sites",
+    "Birth markers": "Red chilies and charcoal for a boy; charcoal and pine for a girl",
+    "Duration": "Commonly three weeks (samchiril) after a birth",
+    "Purpose": "Announce a taboo; keep out impurity, illness and spirits"
+  },
+  "motifs": [
+    "Boundaries",
+    "Birth",
+    "Purity",
+    "Thresholds"
+  ],
+  "sections": [
+    {
+      "heading": "A rope twisted the wrong way",
+      "paragraphs": [
+        "Geumjul means, roughly, a “forbidding rope.” It is made of rice straw, and what sets it apart from an ordinary rope is the direction of the twist: it is spun to the left, the reverse of everyday work. That inversion marks it as belonging to the sacred and the dangerous rather than to the ordinary world. Hung across a gate or wound around a tree, it says plainly that whatever lies inside is set apart.",
+        "The National Folk Museum of Korea documents it as a protective boundary marker whose best-known use is at a household gate after childbirth, where it both announces the birth and restricts who may enter."
+      ]
+    },
+    {
+      "heading": "Peppers for a son, pine for a daughter",
+      "paragraphs": [
+        "Objects tucked into the strands carried messages. In the most commonly described pattern, red chili peppers and lumps of charcoal signalled that a boy had been born, while charcoal with small sprigs of green pine signalled a girl. Practice varied by family and region: some coastal areas added dried seaweed, some households added pebbles for a boy or a small knife, and strips of white paper were common on ropes for other purposes.",
+        "The charcoal and the red of the peppers were both understood as purifying and protective; the pine’s evergreen needles suggested vitality. Anyone reading the rope from the lane knew at once what had happened inside and that they should keep their distance."
+      ]
+    },
+    {
+      "heading": "Twenty-one days of quiet",
+      "paragraphs": [
+        "A birth rope usually stayed up for three weeks, the samchiril (or se-ire) period — some families kept it for seven weeks — during which mother and infant were thought especially vulnerable. During that time outsiders, and especially anyone who had been near a funeral or another source of impurity, were expected to stay away. The rope protected the newborn from illness and malign influences such as sal, and an outsider’s intrusion was believed to anger Samsin, the birth goddess, and harm the child.",
+        "The rope was also a practical courtesy: in a village without telephones it told neighbours that the household could not receive guests, sparing awkward visits at the door. When the period ended the rope was taken down, often burned or placed somewhere clean, and visitors could come to see the child."
+      ]
+    },
+    {
+      "heading": "Ropes around jars, trees and shrines",
+      "paragraphs": [
+        "The same rope served wherever a boundary had to be marked. Families wound geumjul around the jars that held soy sauce and soybean paste to guard their fermentation from impurity. Villages tied it around guardian trees, shrine buildings and the sites of communal rites, and stretched it across the entrances to a village before a ritual, so that the whole community was enclosed for the duration. A ritual officiant’s house might also be roped off while he kept himself pure.",
+        "Before a household rite such as a gosa, clean yellow earth was often spread on the path or set in small heaps along its edges alongside the rope, doubling the warning. Whatever the setting, the meaning was the same: inside the line, purity had to be kept; outside it, the ordinary world, with its funerals, quarrels and illnesses, had to wait.",
+        "The rope did not work by itself as an amulet so much as a public sign. Its power lay in everyone — neighbours, travellers, peddlers and, it was believed, wandering spirits — recognising what it meant and turning back."
+      ]
+    },
+    {
+      "heading": "Geumjul today",
+      "paragraphs": [
+        "Birth ropes are now rare in cities, though they can still be seen in rural areas and at folk villages. Ropes on shrine trees and at village rites remain common, and the geumjul has become a familiar image of tradition in museums, festivals and design. It also survives in speech: to cross the geumjul is to trespass where one should not."
+      ]
+    }
+  ],
+  "signs": [
+    "Elements: a left-twisted rope of rice straw",
+    "Elements: chilies, charcoal, pine sprigs or paper strips woven in",
+    "Placement across a gate, around a jar, tree or shrine",
+    "A set period, often three weeks after a birth"
+  ],
+  "responses": [
+    "Today: still hung at village rites and around shrine trees",
+    "Seen at folk villages, museums and festivals",
+    "Occasionally hung after births in rural households",
+    "Used as a metaphor for a line not to be crossed"
+  ],
+  "archive_note": "Adaptation idea, not tradition: a threshold that protects only while people remember who it was meant to keep out makes a strong fictional premise.",
+  "related": [
+    "samsin",
+    "sonnim",
+    "layered-spirit",
+    "dongti",
+    "sal"
+  ],
+  "sources": [
+    {
+      "title": "Encyclopedia of Korean Folk Beliefs (geumjul entry)",
+      "publisher": "National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/api/file/download/dictionary/123#page=10"
+    },
+    {
+      "title": "Geumjul (금줄, 禁줄)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0008002"
+    }
+  ],
+  "caption": "An imagined plate: a straw geumjul strung with red peppers and lumps of charcoal hangs across a thatched gateway at night, while long-haired, shadowy figures crowd the mist outside, stopped at the rope’s line."
+}

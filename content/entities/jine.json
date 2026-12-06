@@ -1,0 +1,99 @@
+{
+  "id": "jine",
+  "name": "The Great Centipede",
+  "ko": "지네 · 오공",
+  "hanja": "蜈蚣",
+  "class": "yogoe",
+  "subtype": "Maiden-devouring monster",
+  "tagline": "Every year the village gave it a girl.",
+  "definition": "The great centipede is the monster of the Korean folktale ‘The Toad Repays a Kindness’, a giant centipede in a shrine or cave to which a village offers a young woman every year until a toad fights it to the death.",
+  "summary": "A village kept itself safe the only way it knew: once a year it chose a girl and left her at the centipede’s shrine. The tale is remembered for the toad who ended it — but the custom it describes ran for years before.",
+  "tradition": "Oral tradition",
+  "origin_axis": "animal",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "village",
+  "facts": {
+    "Also called": "Ogong (蜈蚣); the tale is the Jine-jangteo or Ogong-jangteo legend",
+    "Region": "Told across Korea; tied to Jine Market in Cheongju and Jinesan near Gaeseong",
+    "Haunts": "A village shrine (dangjip) or a cave; in Cheongju, a granary",
+    "Demands": "A young woman, offered every year",
+    "Weapon": "Red fire, breathed downward",
+    "Wards & remedies": "Only the toad; no human remedy in the tale"
+  },
+  "motifs": [
+    "Human sacrifice",
+    "Centipedes",
+    "Toads",
+    "Fire"
+  ],
+  "sections": [
+    {
+      "heading": "The yearly choosing",
+      "paragraphs": [
+        "In the Korean tale known as ‘The Toad Repays a Kindness’, the village has an arrangement with a monster. A giant centipede lives in its shrine — or, in some tellings, a cave — and every year the village offers it a young woman so that everyone else can live in peace. The Encyclopedia of Korean Culture classes the tale as an animal-gratitude story built around a human-sacrifice motif.",
+        "The story begins in a poor girl’s kitchen. A toad keeps appearing there; she feeds it scraps from her own meals, and it grows large. Then the year comes when the village chooses her. She says goodbye to the toad and goes to the centipede’s place to wait."
+      ]
+    },
+    {
+      "heading": "Red fire and blue fire",
+      "paragraphs": [
+        "At night the toad comes to her. Then the centipede comes. The two monsters fight: in the encyclopedia’s summary, the toad shoots blue fire up from the ground and the centipede pours red fire down from above. The girl faints. No weapon of the village’s is ever raised against it.",
+        "In the morning the villagers come to collect what is left of her. They find her alive — and beside her the toad and the centipede, both dead. The sacrifices end. In the Cheongju version the battle takes place in a granary, and scholars have read the clashing fires as water against fire, or drought against harvest."
+      ]
+    },
+    {
+      "heading": "What the village did first",
+      "paragraphs": [
+        "The tale is usually told as a lesson about gratitude, and it is a children’s story in many collections. But its premise is darker than its moral. Before the toad, there were other years and other girls, chosen by their own neighbours and left in the dark. The story does not name them. The village’s safety was bought with them, and the tale makes it plain that the village paid without protest until something not human ended it. In the morning, in every telling, the villagers come back expecting to find nothing — and they come back anyway, to see.",
+        "The encyclopedia notes that the centipede has been read as a figure for any disaster that preys on ordinary people — natural calamity, corrupt officials, bandits. In the tale itself, it is simply a thing that eats a daughter a year."
+      ]
+    },
+    {
+      "heading": "Where it lived",
+      "paragraphs": [
+        "The best-known version is a place-name legend of Jine-jangteo, ‘Centipede Market’, in Cheongju, North Chungcheong; a version is also told of Jinesan (蜈蚣山), the Centipede Mountain northwest of Gaeseong. Many other versions belong to no particular place. The folklorist Son Jin-tae collected the tale in the 1920s, and it appears in the major twentieth-century collections, including Choi Sang-su’s collection of Korean folk legends and the Compendium of Korean Oral Literature.",
+        "The Encyclopedia of Korean Culture sorts Korean human-sacrifice tales into four types: serpent-slaying tales such as the Gimnyeong snake cave on Jeju, where a great snake took a virgin each year until a magistrate killed it and died himself; toad-gratitude tales like this one; maritime tales of people thrown to the waves; and construction tales of people buried in dams and embankments. The victims are almost always the weakest — young women and children — forced, not volunteering, for the good of the group. The beings who demand them are snakes, imugi, dragons and centipedes. The encyclopedia takes the tales as evidence that such customs existed in Korea. This archive’s entry on human pillar tales covers the construction branch."
+      ]
+    }
+  ],
+  "signs": [
+    "A village shrine no one enters except once a year",
+    "A family whose daughter is chosen",
+    "A toad that will not leave a girl’s kitchen"
+  ],
+  "responses": [
+    "Yearly offering of a young woman (the custom the tale ends)",
+    "The toad’s self-sacrifice",
+    "Retelling the tale to explain the place name"
+  ],
+  "nightmare": [
+    "They have left you a lamp, which you think is the cruellest thing they have done. By its light you can see the old offerings around the shrine walls — a hairpin, a sash, a single embroidered shoe — and you understand that the girls before you were left a lamp too.",
+    "Then the light starts to tremble. Something is coming down the wall above the altar, unhurried, segment after segment, more legs than you can count, and its breath is red. Behind you, from the dark by the door, comes a low wet croak."
+  ],
+  "archive_note": "",
+  "related": [
+    "human-pillar",
+    "imugi",
+    "godok",
+    "jangsanbeom"
+  ],
+  "sources": [
+    {
+      "title": "Dukkeobi-ui boeun (두꺼비의 보은, The Toad Repays a Kindness)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0016962"
+    },
+    {
+      "title": "Joseon minjok seolhwa-ui yeongu (조선민족설화의 연구) by Son Jin-tae",
+      "publisher": "Eulyu Munhwasa, 1947",
+      "url": ""
+    },
+    {
+      "title": "Insin-gonghui seolhwa (인신공희설화, human-sacrifice tales)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0046954"
+    }
+  ],
+  "caption": "An imagined plate: a girl in white kneels on a shrine floor beside a small lamp, face lifted toward a vast red-legged centipede crawling down the wall above the altar, while a toad crouches at the open doorway."
+}

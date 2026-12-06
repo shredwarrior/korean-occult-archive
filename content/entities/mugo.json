@@ -1,0 +1,116 @@
+{
+  "id": "mugo",
+  "name": "Mugo: The Palace Curses",
+  "ko": "무고 · 방자",
+  "hanja": "巫蠱",
+  "class": "sorcery",
+  "subtype": "Curse objects and court witchcraft",
+  "tagline": "Bones under the palace floor. Arrows aimed at a queen.",
+  "definition": "Mugo is the Korean term for black magic used to harm another person, through buried bones and effigies, curses and rites, and is best documented in the witchcraft trials of the Goryeo and Joseon royal courts.",
+  "summary": "Human bones ground to powder, copper figures buried in palace grounds, a shaman shooting arrows north and praying for a queen’s death. Mugo cases ended in poison cups and mass executions — whether or not anyone had actually cursed anyone.",
+  "tradition": "Historical curse belief",
+  "origin_axis": "practice",
+  "disposition": "Malevolent",
+  "danger": 4,
+  "domain": "house",
+  "facts": {
+    "Also called": "Jeoju (저주, curse); bangja (방자); bangjae (龐災) in court records",
+    "Era": "First recorded case 1161 (Goryeo); major Joseon trials 1527–1701",
+    "Methods": "Buried bones and corpses, effigies and name tablets, spells and talismans",
+    "Famous cases": "1645–47 Crown Princess Gang case; 1701 Jang Hui-bin case",
+    "Penalty": "Death; offenders excluded from amnesty as early as 1371",
+    "Countered by": "Shamans and ritual specialists who dug up and broke the curse"
+  },
+  "motifs": [
+    "Curses",
+    "Bones",
+    "Effigies",
+    "Court intrigue"
+  ],
+  "sections": [
+    {
+      "heading": "What they dug out of the palace",
+      "paragraphs": [
+        "In the fourth month of 1647 the court of King Injo was still investigating a curse it believed had been aimed at the king. The Injo Sillok records the confessions. A maid testified that she had been told to obtain human bones; a skull, arm bones and leg bones were brought in. Bone was ground into powder and sent into the palace wrapped in paper, about two doe of it. A servant said he had been told the bones were a young child’s. Another procured a child’s foot, toes and all. Investigators dug human bones and small copper human figures out of several places inside the palace grounds.",
+        "The accused mistress of the plot was Crown Princess Consort Gang, widow of Crown Prince Sohyeon, who had already been put to death. In this round fourteen people were sentenced to death, including her mother; others died under interrogation without confessing."
+      ]
+    },
+    {
+      "heading": "Four ways to kill at a distance",
+      "paragraphs": [
+        "The folklorist Suh Young-dae, writing in the Encyclopedia of Korean Folk Beliefs, defines mugo as black magic that harms people by supernatural means, also called jeoju or bangja. He sorts it into four methods. The first works through gu, a poison-spirit; Korea’s version was yeommae, the use of a starved child’s spirit. The second uses foul things — human or animal corpses and bones — hidden inside a pillow or scattered on a road the victim will walk. The third harms a stand-in: a doll or a name tablet of the target, so that what is done to the copy is done to the person. The fourth is the curse spoken, chanted or written as a talisman.",
+        "The Joseon court’s word for all of this was bangjae (龐災). The Academy of Korean Studies’ Sillok dictionary describes the methods surfaced in the 1701 investigation: dolls, birds, rats or carp shut in boxes and buried, and prayers to a killing-spirit for the target’s death while arrows were shot. It also notes the belief that a curse could rebound on whoever made it."
+      ]
+    },
+    {
+      "heading": "The shrine west of Chwiseondang",
+      "paragraphs": [
+        "The most famous mugo case is the 1701 trial of Royal Consort Hui-bin Jang. After Queen Inhyeon died that year, it emerged, in the Encyclopedia of Korean Culture’s summary, that Hui-bin had set up a shrine west of her residence, Chwiseondang, where the queen was cursed and Hui-bin’s own return as queen was prayed for.",
+        "The Sukjong Sillok entry for the 28th day of the ninth month records the interrogations, held under torture. A shaman named O-rye admitted shooting arrows toward the north and claiming she had already struck the queen; prayers that the queen would die were spoken aloud; another shaman predicted her death in the eighth or ninth month. Hui-bin was ordered to take her own life. Her brother Jang Hui-jae was executed, and palace women, shamans and their families went down with them."
+      ]
+    },
+    {
+      "heading": "A long line of accusations",
+      "paragraphs": [
+        "Suh dates the first recorded Korean case to 1161, when the wife of Jeong Seo and others were accused of cursing King Uijong. Goryeo’s court saw a string of cases under Mongol domination; Joseon’s list runs through 1527, 1613, 1639, 1645, 1651 and 1701. In 1652 Changdeokgung and Changgyeonggung palaces were repaired, according to the encyclopedia, partly to remove curse objects hidden throughout them, and many were found.",
+        "The same scholar is blunt about the evidence: most of these royal curse cases were fabricated. Curses were secret, so they came to light only through accusation, and an accusation was a weapon in its own right. The 1701 case shifted power between court factions. The terror was real either way — for the accused, more than for the supposed victims."
+      ]
+    },
+    {
+      "heading": "Digging it up",
+      "paragraphs": [
+        "Executing a sorcerer did not end a curse; the object kept working until it was found. Shamans and ritual specialists were therefore employed to locate buried curse objects and neutralise them. Suh adds that mugo has not vanished, though by its nature no survey of modern curse-making exists."
+      ]
+    }
+  ],
+  "signs": [
+    "A sudden wasting illness in a rival or superior",
+    "Bones, dolls or boxed animals found buried near a residence",
+    "Shamans seen coming and going from a private shrine",
+    "Letters burned or torn before investigators arrive"
+  ],
+  "responses": [
+    "Searching and digging up the grounds for curse objects",
+    "Hiring shamans or ritual specialists to break the curse",
+    "Interrogation under torture and execution of the accused"
+  ],
+  "nightmare": [
+    "They have lifted the floor of the east wing. You stand among the palace women while men with lamps work through the soil, and you watch them bring up a small lidded box. Inside is a rat, dried flat, wrapped in paper with a name written on it. Not the queen’s name. Yours.",
+    "Somebody behind you lets out a breath. The investigator looks along the line of women, slowly, the way a man counts coins. You think of the cough you have had since spring, of the dreams of someone pulling arrows from your back. Then you understand: it does not matter now who buried it. It only matters who is accused."
+  ],
+  "archive_note": "The dramatised scene is invented. The buried animals, bones, copper figures, arrows and executions come from the Sillok entries and the encyclopedia summaries cited.",
+  "related": [
+    "yeommae",
+    "godok",
+    "sal",
+    "bujeok"
+  ],
+  "sources": [
+    {
+      "title": "Mugo (무고, 巫蠱)",
+      "publisher": "Encyclopedia of Korean Folk Culture (Encyclopedia of Korean Folk Beliefs), National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/topic/detail/2099"
+    },
+    {
+      "title": "Mugo-ui ok (무고의 옥)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0018932"
+    },
+    {
+      "title": "Bangjae (방재, 龐災)",
+      "publisher": "Joseon Wangjo Sillok Sajeon (sillokwiki), Academy of Korean Studies",
+      "url": "http://dh.aks.ac.kr/sillokwiki/index.php/%EB%B0%A9%EC%9E%AC(%E9%BE%90%E7%81%BD)"
+    },
+    {
+      "title": "Injo Sillok, 25th year (1647), 4th month, 25th day",
+      "publisher": "Annals of the Joseon Dynasty, National Institute of Korean History",
+      "url": "https://sillok.history.go.kr/popup/print.do?id=kpa_12504025_001&gubun=kor"
+    },
+    {
+      "title": "Sukjong Sillok, 27th year (1701), 9th month, 28th day",
+      "publisher": "Annals of the Joseon Dynasty, National Institute of Korean History",
+      "url": "https://sillok.history.go.kr/popup/print.do?id=ksa_12709028_002&gubun=kor"
+    }
+  ],
+  "caption": "An imagined plate: by lantern light, men in gat lift a box from an opened floor where bones, a skull and a bound paper bundle lie in black soil, as women in hanbok watch and an arrow sticks in a tree outside."
+}

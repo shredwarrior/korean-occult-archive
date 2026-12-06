@@ -1,0 +1,106 @@
+{
+  "id": "gaekgwi",
+  "name": "Gaekgwi",
+  "ko": "객귀",
+  "hanja": "客鬼",
+  "class": "gwisin",
+  "subtype": "Ghost of a death away from home",
+  "tagline": "It died on the road, and it follows you home.",
+  "definition": "A gaekgwi is the ghost of a person who died away from home — by suicide, murder, drowning or accident — which in Korean folk belief wanders without a resting place and enters the living through food, cloth or weakness, causing sudden illness.",
+  "summary": "Die on the road and you have no house to return to. The gaekgwi drifts through streets and feasts, slips into a weakened body through strange cloth or food, and makes it shiver and starve until it is fed and threatened out.",
+  "tradition": "Folk belief",
+  "origin_axis": "human-dead",
+  "disposition": "Malevolent",
+  "danger": 3,
+  "domain": "road",
+  "facts": {
+    "Also called": "Gaeksagwi (객사귀), ghost of a gaeksa, a death away from home",
+    "Made by": "Suicide, murder, drowning, road accidents — any bad death outside the house",
+    "Haunts": "Streets, village lanes, feasts and funerals",
+    "Enters through": "Unfamiliar cloth or food; a body weakened by illness",
+    "Symptoms": "Sudden chills and loss of appetite; men said to suffer worse",
+    "Wards & remedies": "Gaekgwi-mulim: millet rice in a gourd, threats and a thrown knife"
+  },
+  "motifs": [
+    "Bad deaths",
+    "Wandering dead",
+    "Possession",
+    "Knives"
+  ],
+  "sections": [
+    {
+      "heading": "Dead with nowhere to go",
+      "paragraphs": [
+        "In Korean belief a death has a proper place, and that place is home. Someone who dies outside it — in a stranger’s house, on the road, in the water — dies a gaeksa (객사), a death as a guest. The folklorist Choi Gil-sung, writing in the Encyclopedia of Korean Culture, explains that the ghost of such a person cannot settle in any house and so wanders, like a traveller who never arrives. That wanderer is the gaekgwi, the guest-ghost.",
+        "The deaths that make one are the deaths people fear most: suicide, murder, drowning, and in modern accounts road accidents. Choi records how seriously the belief has been held. A dying person is brought home if at all possible, even out of hospital, because a death outside is thought to harm the family. A body that died outside is not carried in through the gate, for fear of what comes with it."
+      ]
+    },
+    {
+      "heading": "How it gets inside you",
+      "paragraphs": [
+        "The gaekgwi does not haunt a single house; it drifts through villages and streets, and it goes where people gather — feasts, festivals, gatherings of every kind. It looks for an opening. In Choi’s account it attaches itself to unfamiliar cloth or food and enters the body of someone who is weak.",
+        "Once inside, it shows itself as sudden chills and a loss of appetite. The illness is recognised as distinct from ordinary sickness: the person is said to have been entered by a gaekgwi. Men are said to suffer it more severely than women. The pattern people watched for was simple — a family member goes out, comes home, and falls ill."
+      ]
+    },
+    {
+      "heading": "One among the crowd",
+      "paragraphs": [
+        "The gaekgwi belongs to the japgwi (잡귀), the nameless, homeless spirits at the bottom of the Korean spirit world. The Encyclopedia of Korean Culture’s entry on japgwi places it first among the ghosts of the unfortunate dead, alongside the spirits of the violently killed, of young women and men who died unmarried, and of people who left no descendants to feed them. All of them hover at the edges of rites, waiting to be fed or to take.",
+        "Not every gaekgwi stays a wanderer. Choi notes that if descendants or villagers hold proper rites for it, a gaekgwi can rise to become an ancestral or even a guardian spirit. Left unfed, it remains what it was: hungry, cold, and looking for a body."
+      ]
+    },
+    {
+      "heading": "Feed it, then throw the knife",
+      "paragraphs": [
+        "The cure, gaekgwi-mulim (객귀물림), does not need a shaman. Choi notes that housewives and other ordinary people perform it. Millet rice and simple seasoned greens are set out in a gourd ladle with a knife. The practitioner shouts at the spirit to eat and get out, far away, now, brandishing the knife as a threat. Then the knife is thrown. If it lands with the blade pointing outward, the ghost has gone and the patient should recover.",
+        "The National Folk Museum’s encyclopedia records the meal itself, gaekgwi-bap (객귀밥), under a dozen local names. For driving a gaekgwi out of a sick person, hair is cut from the patient and dropped into the bowl, and the patient spits into it. The food is left outside — on the doorstep, at the gate, at a crossroads — and must never be brought back in or eaten, since eating it brings bad luck. On the east coast, Choi adds, the fishing villages appease gaekgwi collectively in the final georigut episode of their byeolsin-gut, when the stray dead of the sea and road are fed and sent off."
+      ]
+    }
+  ],
+  "signs": [
+    "Sudden chills after returning from a funeral, feast or journey",
+    "Loss of appetite with no clear cause",
+    "Illness that begins after accepting strange food or cloth",
+    "A death away from home in the family or village"
+  ],
+  "responses": [
+    "Gaekgwi-mulim: food in a gourd, shouted threats and a thrown knife",
+    "Bringing the dying home so they do not die outside",
+    "Never carrying a body that died outside in through the gate",
+    "Collective feeding of stray dead in the georigut of village rites"
+  ],
+  "nightmare": [
+    "You came back from the funeral meal with a borrowed jacket over your shoulders, because the night had turned cold. You cannot remember who lent it. By midnight you are shaking so hard your teeth click, and the rice your mother brings you smells like river water.",
+    "She does not argue. She fills the gourd with millet and greens, sets it on the step, and you hear her shouting into the dark — eat, eat and go, go far — and then the thud of the kitchen knife hitting the yard. A pause. She picks it up and throws it again."
+  ],
+  "archive_note": "",
+  "related": [
+    "mul-gwisin",
+    "sangmun",
+    "yeogwi",
+    "cheonyeo-gwisin"
+  ],
+  "sources": [
+    {
+      "title": "Gaekgwi (객귀, 客鬼)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0001763"
+    },
+    {
+      "title": "Japgwi (잡귀, 雜鬼)",
+      "publisher": "Encyclopedia of Korean Culture, Academy of Korean Studies",
+      "url": "https://encykorea.aks.ac.kr/Article/E0048201"
+    },
+    {
+      "title": "Gaekgwi-bap (객귀밥)",
+      "publisher": "Encyclopedia of Korean Folk Culture, National Folk Museum of Korea",
+      "url": "https://folkency.nfm.go.kr/topic/detail/1695"
+    },
+    {
+      "title": "Chōsen no kishin (朝鮮の鬼神) by Murayama Chijun",
+      "publisher": "Government-General of Korea, 1929",
+      "url": ""
+    }
+  ],
+  "caption": "An imagined plate: a gourd bowl of rice and greens on a stone doorstep, a kitchen knife lying in the yard, while a ragged, faceless figure in a straw hat hovers in the mist beyond the brushwood gate."
+}
