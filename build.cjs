@@ -2,6 +2,10 @@
 /* Korean Occult Archive — static site generator.
    Usage: node build.cjs
    Reads content/ (JSON), copies static/, writes plain HTML into dist/.
+   Every page is rendered twice: English at /, Korean at /ko/. Korean text comes
+   from overlay files in content/ko/ (same shape as the English files, only the
+   translated fields) merged over the English content; any field without a
+   translation falls back to English. UI strings are written inline as L(en, ko).
    Every page shares one shell (header / content / sidebar / footer) whose class
    names follow WordPress theme conventions, so the templates below map onto
    header.php, footer.php, front-page.php, archive.php, single.php, page.php. */
@@ -19,6 +23,7 @@ const SITE = {
   ko: '한국의 괴담과 민속',
   url: process.env.SITE_URL || 'https://example.com', // production origin for canonical/OG tags (SITE_URL env)
   description: 'An illustrated field guide to Korean ghosts, gods, monsters, curses and the rites that answer them.',
+  descriptionKo: '한국의 귀신, 신, 요괴, 저주, 그리고 그에 맞서는 의례를 담은 그림 도감.',
   ads: {
     enabled: false,               // flip to true once AdSense is approved
     client: 'ca-pub-XXXXXXXXXXXXXXXX',
@@ -26,20 +31,57 @@ const SITE = {
   }
 };
 
+/* -------------------------------------------------------------- languages */
+const LANGS = ['en', 'ko'];
+let LANG = 'en';
+const L = (en, ko) => (LANG === 'ko' && ko != null ? ko : en);
+const siteName = () => L(SITE.name, '한국 오컬트 아카이브');
+const siteDesc = () => L(SITE.description, SITE.descriptionKo);
+
 /* ----------------------------------------------------------------- content */
 const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-const taxonomy = readJSON(C('classes.json'));
-const CLASSES = taxonomy.classes;
-const CLASS_ORDER = taxonomy.order;
 const readDir = d => fs.existsSync(C(d)) ? fs.readdirSync(C(d)).filter(f => f.endsWith('.json')).map(f => readJSON(C(path.join(d, f)))) : [];
-const entities = readDir('entities').sort((a, b) =>
-  [...CLASS_ORDER, 'lore'].indexOf(a.class) - [...CLASS_ORDER, 'lore'].indexOf(b.class) || a.name.localeCompare(b.name));
-const journeys = readDir('journeys').sort((a, b) => a.number - b.number);
-const byId = new Map(entities.map(e => [e.id, e]));
-entities.forEach((e, i) => { e.plate = i + 1; e.related = (e.related || []).filter(id => byId.has(id)); });
-const beings = entities.filter(e => e.class !== 'lore');
-const rites = entities.filter(e => e.class === 'lore');
+/* Deep merge of a translation overlay onto English content. Objects merge key by
+   key; arrays of objects merge item by item (journey stops, sections); arrays of
+   strings and the `facts` table are replaced whole. */
+function merge(a, b, key) {
+  if (b === undefined || b === null) return a;
+  if (key === 'facts') return b;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const objs = b.some(x => x && typeof x === 'object' && !Array.isArray(x));
+    return objs ? a.map((x, i) => merge(x, b[i])) : b;
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) {
+    const o = { ...a };
+    for (const k of Object.keys(b)) o[k] = merge(a[k], b[k], k);
+    return o;
+  }
+  return b;
+}
+const overlay = (lang, rel) => { if (lang === 'en') return undefined; const f = C(path.join(lang, rel)); return fs.existsSync(f) ? readJSON(f) : undefined; };
+
+const EN_TAX = readJSON(C('classes.json'));
+const EN_ENTITIES = readDir('entities');
+const EN_JOURNEYS = readDir('journeys');
+const CLASS_ORDER = EN_TAX.order;
+
+let taxonomy, CLASSES, entities, journeys, byId, beings, rites;
+function setLang(lang) {
+  LANG = lang;
+  taxonomy = merge(EN_TAX, overlay(lang, 'classes.json'));
+  CLASSES = taxonomy.classes;
+  entities = EN_ENTITIES.map(e => ({ ...merge(e, overlay(lang, `entities/${e.id}.json`)), en: e.name }))
+    .sort((a, b) => [...CLASS_ORDER, 'lore'].indexOf(a.class) - [...CLASS_ORDER, 'lore'].indexOf(b.class) || a.en.localeCompare(b.en));
+  journeys = EN_JOURNEYS.map(j => merge(j, overlay(lang, `journeys/${j.id}.json`))).sort((a, b) => a.number - b.number);
+  byId = new Map(entities.map(e => [e.id, e]));
+  entities.forEach((e, i) => { e.plate = i + 1; e.related = (e.related || []).filter(id => byId.has(id)); });
+  beings = entities.filter(e => e.class !== 'lore');
+  rites = entities.filter(e => e.class === 'lore');
+}
 const journeysFor = id => journeys.filter(j => j.stops.some(s => s.entity === id));
+/* The secondary name under a title: hangul on English pages, romanisation on Korean pages. */
+const sub = e => L(e.ko, e.en);
+const dispL = d => (taxonomy.disposition_labels || {})[d] || d;
 
 /* Painted plates that exist in static/img (pixel size matters: many are 358px,
    so they are shown in the 320px sidebar frame instead of being stretched). */
@@ -52,6 +94,7 @@ const BUILD = Date.now().toString(36); // cache-busting stamp for css/js
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const roman = n => { let s = ''; for (const [v, r] of [[50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { s += r; n -= v; } return s; };
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const secId = (s, k) => L(slug(s.heading), `s${k + 1}`);
 const cls = id => CLASSES[id];
 const cvar = id => `--c:${cls(id).color}`;
 const url = {
@@ -61,9 +104,10 @@ const url = {
 };
 function hash(str) { let h = 2166136261; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rng(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const dangerPips = n => `<span class="danger" title="Danger ${n} of 5" aria-label="Danger ${n} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+const dangerLabel = n => L(`Danger ${n} of 5`, `위험도 5 중 ${n}`);
+const dangerPips = n => `<span class="danger" title="${dangerLabel(n)}" aria-label="${dangerLabel(n)}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 
-const sealArt = e => `<div class="title-card" style="${cvar(e.class)}" aria-hidden="true"><span class="tc-glyph" lang="ko">${esc(cls(e.class).hanja)}</span><span class="tc-ko" lang="ko">${esc(e.ko.split(/[ ·(]/)[0])}</span><span class="tc-note">Plate in preparation</span></div>`;
+const sealArt = e => `<div class="title-card" style="${cvar(e.class)}" aria-hidden="true"><span class="tc-glyph" lang="ko">${esc(cls(e.class).hanja)}</span><span class="tc-ko" lang="ko">${esc(e.ko.split(/[ ·(]/)[0])}</span><span class="tc-note">${L('Plate in preparation', '도판 준비 중')}</span></div>`;
 const mark = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="2" fill="none" stroke="#e6b46e" stroke-width="1.5"/><rect x="7" y="7" width="26" height="26" fill="#c8402e"/><path d="M13 13h14M20 13v15M14 20h12M14 28h12" stroke="#ecd27c" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 
 /* -------------------------------------------------------------------- ads */
@@ -71,25 +115,32 @@ function ad(kind, cls2 = '') {
   const a = SITE.ads;
   const k = { leaderboard: 'ad-leaderboard', inContent: 'ad-in-content', sidebar: 'ad-sidebar', footer: 'ad-footer' }[kind];
   if (a.enabled) return `<div class="ad-slot is-live ${k} ${cls2}"><ins class="adsbygoogle" style="display:block" data-ad-client="${a.client}" data-ad-slot="${a.slots[kind]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>`;
-  return `<div class="ad-slot ${k} ${cls2}" data-ad-slot="${kind}" aria-hidden="true">Advertisement</div>`;
+  return `<div class="ad-slot ${k} ${cls2}" data-ad-slot="${kind}" aria-hidden="true">${L('Advertisement', '광고')}</div>`;
 }
 
 /* ------------------------------------------------------------------ shell */
-const NAV = [['/archive/', 'Bestiary'], ['/classification/', 'Classification'], ['/journeys/', 'Journeys'], ['/map/', '3D Valley'], ['/rites/', 'Rites & Wards'], ['/journal/', 'Journal']];
-function shell({ title, description = SITE.description, path: p = '/', body, bodyClass = '', head = '', scripts = '', image = '/img/hero.webp' }) {
-  const full = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.ko}`;
+/* Links to the other language are written with this marker so the /ko/ link
+   rewriting below leaves them alone; it is stripped when the page is written. */
+const EN_MARK = '@@EN@@';
+function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass = '', head = '', scripts = '', image = '/img/hero.webp' }) {
+  const NAV = [['/archive/', L('Bestiary', '도감')], ['/classification/', L('Classification', '분류')], ['/journeys/', L('Journeys', '여정')], ['/map/', L('3D Valley', '3D 계곡')], ['/rites/', L('Rites & Wards', '의례와 액막이')], ['/journal/', L('Journal', '저널')]];
+  const full = title ? `${title} · ${siteName()}` : `${siteName()} — ${L(SITE.ko, 'Korean Occult Archive')}`;
   const nav = NAV.map(([h, l]) => `<li><a href="${h}"${p.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a></li>`).join('');
   const clsLinks = CLASS_ORDER.map(id => `<li><a href="${url.cls(id)}">${esc(cls(id).plural)}</a></li>`).join('');
   const jLinks = journeys.map(j => `<li><a href="${url.journey(j.id)}">${esc(j.title)}</a></li>`).join('');
+  const enHref = `${EN_MARK}${p}`, koHref = `/ko${p}`;
+  const toggle = `<a class="lang-toggle" href="${LANG === 'ko' ? enHref : koHref}" hreflang="${LANG === 'ko' ? 'en' : 'ko'}" lang="${LANG === 'ko' ? 'en' : 'ko'}" aria-label="${LANG === 'ko' ? 'Read this page in English' : '이 페이지를 한국어로 보기'}"><span class="${LANG === 'en' ? 'is-on' : ''}">EN</span><span class="${LANG === 'ko' ? 'is-on' : ''}" lang="ko">한국어</span></a>`;
+  const self = LANG === 'ko' ? `/ko${p}` : p;
   return `<!doctype html>
-<html lang="en" class="no-js">
+<html lang="${LANG}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE.url}${p}">
-<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE.url}${image}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${SITE.url}${self}">
+<link rel="alternate" hreflang="en" href="${SITE.url}${p}"><link rel="alternate" hreflang="ko" href="${SITE.url}/ko${p}"><link rel="alternate" hreflang="x-default" href="${SITE.url}${p}">
+<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${L('en_US', 'ko_KR')}"><meta property="og:image" content="${SITE.url}${image}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1210">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,12 +151,13 @@ ${SITE.ads.enabled ? `<script async src="https://pagead2.googlesyndication.com/p
 ${head}
 </head>
 <body class="${bodyClass}">
-<a class="skip-link" href="#primary">Skip to content</a>
+<a class="skip-link" href="#primary">${L('Skip to content', '본문으로 건너뛰기')}</a>
 <header class="site-header" id="masthead">
   <div class="container">
-    <a class="site-branding" href="/" rel="home">${mark}<span class="site-title">Korean Occult Archive<small lang="ko">${SITE.ko}</small></span></a>
-    <button class="menu-toggle" aria-controls="site-navigation" aria-expanded="false">Menu</button>
-    <nav class="main-navigation" id="site-navigation" aria-label="Primary"><ul>${nav}</ul></nav>
+    <a class="site-branding" href="/" rel="home">${mark}<span class="site-title">${L('Korean Occult Archive', '한국 오컬트 아카이브')}<small lang="${L('ko', 'en')}">${L(SITE.ko, 'Korean Occult Archive')}</small></span></a>
+    ${toggle}
+    <button class="menu-toggle" aria-controls="site-navigation" aria-expanded="false">${L('Menu', '메뉴')}</button>
+    <nav class="main-navigation" id="site-navigation" aria-label="${L('Primary', '주 메뉴')}"><ul>${nav}</ul></nav>
   </div>
 </header>
 <div id="primary">
@@ -114,12 +166,12 @@ ${body}
 <footer class="site-footer" id="colophon">
   <div class="container">
     <div class="footer-widgets">
-      <section><h2>${SITE.name}</h2><p>${esc(SITE.description)} Entries separate what the traditions record from modern legend and from this archive’s own fiction.</p></section>
-      <section><h2>Classes</h2><ul>${clsLinks}</ul></section>
-      <section><h2>Journeys</h2><ul>${jLinks}</ul></section>
-      <section><h2>Site</h2><ul><li><a href="/archive/">Full archive</a></li><li><a href="/map/">3D Valley</a></li><li><a href="/sources/">Sources</a></li><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></section>
+      <section><h2>${siteName()}</h2><p>${esc(siteDesc())} ${L('Entries separate what the traditions record from modern legend and from this archive’s own fiction.', '각 항목은 전통이 기록한 내용과 현대의 전설, 그리고 이 아카이브의 창작을 구분해 적습니다.')}</p></section>
+      <section><h2>${L('Classes', '분류')}</h2><ul>${clsLinks}</ul></section>
+      <section><h2>${L('Journeys', '여정')}</h2><ul>${jLinks}</ul></section>
+      <section><h2>${L('Site', '사이트')}</h2><ul><li><a href="/archive/">${L('Full archive', '전체 아카이브')}</a></li><li><a href="/map/">${L('3D Valley', '3D 계곡')}</a></li><li><a href="/sources/">${L('Sources', '출처')}</a></li><li><a href="/about/">${L('About', '소개')}</a></li><li><a href="/privacy/">${L('Privacy policy', '개인정보 처리방침')}</a></li></ul></section>
     </div>
-    <div class="site-info"><span>© ${new Date().getFullYear()} ${SITE.name}. Illustrations are imagined plates, not historical artworks.</span><span lang="ko">${SITE.ko}</span></div>
+    <div class="site-info"><span>© ${new Date().getFullYear()} ${siteName()}. ${L('Illustrations are imagined plates, not historical artworks.', '삽화는 상상으로 그린 도판이며 역사적 미술품이 아닙니다.')}</span><span lang="${L('ko', 'en')}">${L(SITE.ko, SITE.name)}</span></div>
   </div>
 </footer>
 <script src="/js/site.js?v=${BUILD}" defer></script>
@@ -127,102 +179,103 @@ ${scripts}
 </body>
 </html>`;
 }
-const crumbs = items => `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>${items.map(([h, l]) => h ? `<li><a href="${h}">${esc(l)}</a></li>` : `<li aria-current="page">${esc(l)}</li>`).join('')}</ol></nav>`;
+const crumbs = items => `<nav class="breadcrumbs" aria-label="${L('Breadcrumb', '이동 경로')}"><ol><li><a href="/">${L('Home', '홈')}</a></li>${items.map(([h, l]) => h ? `<li><a href="${h}">${esc(l)}</a></li>` : `<li aria-current="page">${esc(l)}</li>`).join('')}</ol></nav>`;
 
 /* ------------------------------------------------------------- components */
 function card(e) {
   const c = cls(e.class);
   const media = hasImg(e.id) ? `<img src="/img/${e.id}.webp" alt="" loading="lazy">` : sealArt(e);
-  const search = [e.name, e.ko, e.hanja, e.subtype, e.tagline, e.summary, c.plural, ...(e.motifs || []), e.domain].join(' ').toLowerCase();
+  const en = EN_ENTITIES.find(x => x.id === e.id);
+  const search = [e.name, e.en, e.ko, e.hanja, e.subtype, e.tagline, e.summary, c.plural, ...(e.motifs || []), e.domain, ...(LANG === 'ko' ? [en.subtype, ...(en.motifs || [])] : [])].join(' ').toLowerCase();
   return `<article class="card" style="${cvar(e.class)}" data-class="${e.class}" data-domain="${e.domain}" data-disposition="${esc(e.disposition)}" data-search="${esc(search)}">
 <div class="card-media">${media}</div>
 <div class="card-body"><a class="class-tag" href="${url.cls(e.class)}" style="${cvar(e.class)};position:relative;z-index:1">${esc(c.plural)}</a>
-<h3><a href="${url.entity(e.id)}">${esc(e.name)}</a></h3><span class="ko" lang="ko">${esc(e.ko)}</span>
+<h3><a href="${url.entity(e.id)}">${esc(e.name)}</a></h3><span class="ko" lang="${L('ko', 'en')}">${esc(sub(e))}</span>
 <p>${esc(e.summary)}</p>
-<div class="meta"><span>${esc(e.subtype)}</span>${e.danger ? dangerPips(e.danger) : '<span>Ward / rite</span>'}</div></div></article>`;
+<div class="meta"><span>${esc(e.subtype)}</span>${e.danger ? dangerPips(e.danger) : `<span>${L('Ward / rite', '액막이 / 의례')}</span>`}</div></div></article>`;
 }
 function plate(e, { big = false } = {}) {
-  const caption = esc(e.caption || `An imagined plate of ${e.name}.`);
-  if (hasImg(e.id)) return `<figure class="plate"><div class="plate-inner"><img src="/img/${e.id}.webp" alt="${caption}" ${big ? '' : 'loading="lazy"'}></div><span class="seal-stamp" aria-hidden="true" lang="ko">${esc([...e.ko][0])}</span><figcaption><b>Plate ${roman(e.plate)}</b>${caption}</figcaption></figure>`;
-  return `<figure class="plate is-seal" style="${cvar(e.class)}"><div class="plate-inner">${sealArt(e)}</div><figcaption><b>Plate ${roman(e.plate)}</b>Illustration in preparation.</figcaption></figure>`;
+  const caption = esc(e.caption || L(`An imagined plate of ${e.name}.`, `${e.name}을(를) 상상해 그린 도판.`));
+  if (hasImg(e.id)) return `<figure class="plate"><div class="plate-inner"><img src="/img/${e.id}.webp" alt="${caption}" ${big ? '' : 'loading="lazy"'}></div><span class="seal-stamp" aria-hidden="true" lang="ko">${esc([...e.ko][0])}</span><figcaption><b>${L('Plate', '도판')} ${roman(e.plate)}</b>${caption}</figcaption></figure>`;
+  return `<figure class="plate is-seal" style="${cvar(e.class)}"><div class="plate-inner">${sealArt(e)}</div><figcaption><b>${L('Plate', '도판')} ${roman(e.plate)}</b>${L('Illustration in preparation.', '삽화 준비 중.')}</figcaption></figure>`;
+}
+function journeyCard(j) {
+  const imgId = j.stops.map(s => s.entity).find(hasImg);
+  return `<a class="journey-card" href="${url.journey(j.id)}"><div class="jc-media" style="background-image:url(/img/${imgId || 'hero'}.webp)"><span class="jc-num">${j.number}</span></div><div class="jc-body"><div class="journey-meta"><span>${L(`Journey ${j.number}`, `여정 ${j.number}`)}</span><span>${L(`${j.stops.length} stops`, `${j.stops.length}개 정거장`)}</span><span>${esc(j.duration)}</span></div><h3>${esc(j.title)}</h3><p class="q">${esc(j.question)}</p><p>${esc(j.summary)}</p><div class="stops-mini">${j.stops.map(s => `<span>${esc(byId.get(s.entity)?.name || s.entity)}</span>`).join('')}</div></div></a>`;
 }
 
 /* ================================================================ PAGES */
-const pages = [];
+let pages = [];
 const page = (p, html) => pages.push([p, html]);
 
+function renderPages() {
 /* ---------------------------------------------------------------- home */
 {
   const featured = ['changgwi', 'gumiho', 'bulgasari', 'arang', 'dokkaebi', 'sansin'].filter(id => byId.has(id)).map(id => byId.get(id));
   const counts = Object.fromEntries(CLASS_ORDER.map(k => [k, entities.filter(e => e.class === k).length]));
   const body = `
 <section class="hero">
-  <div class="hero-media" role="img" aria-label="A mountain shrine on a cliff under a crescent moon"></div><div class="hero-mist"></div>
+  <div class="hero-media" role="img" aria-label="${L('A mountain shrine on a cliff under a crescent moon', '초승달 아래 절벽 위의 산신당')}"></div><div class="hero-mist"></div>
   <div class="container hero-inner">
-    <p class="hero-kr" lang="ko">귀신 · 신 · 요괴 · 살</p>
-    <h1>Every voice in the mountain <em>belongs to someone.</em></h1>
-    <p class="lede">A field guide to the things Korean tradition feared: the vengeful dead, man-eating demons, shapeshifters, reapers with your name on a list, curses sealed in jars — and what the old records say they did to people.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="/archive/">Open the archive</a><a class="btn" href="/journeys/called-off-the-path/">Begin a guided journey</a></div>
-    <div class="hero-stats"><div><b>${beings.length}</b><span>Terrors catalogued</span></div><div><b>${CLASS_ORDER.length}</b><span>Classes</span></div><div><b>${journeys.length}</b><span>Guided journeys</span></div></div>
+    <p class="hero-kr" lang="ko">${L('귀신 · 신 · 요괴 · 살', 'GWISIN · SIN · YOGOE · SAL')}</p>
+    <h1>${L('Every voice in the mountain <em>belongs to someone.</em>', '산에서 들리는 모든 목소리에는 <em>주인이 있다.</em>')}</h1>
+    <p class="lede">${L('A field guide to the things Korean tradition feared: the vengeful dead, man-eating demons, shapeshifters, reapers with your name on a list, curses sealed in jars — and what the old records say they did to people.', '한국의 전통이 두려워한 것들의 도감. 원한을 품은 죽은 이, 사람을 잡아먹는 악귀, 둔갑하는 요괴, 당신의 이름이 적힌 명부를 든 저승사자, 항아리에 봉인된 저주 — 그리고 옛 기록이 전하는, 그들이 사람에게 한 일.')}</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="/archive/">${L('Open the archive', '아카이브 열기')}</a><a class="btn" href="/journeys/called-off-the-path/">${L('Begin a guided journey', '안내 여정 시작하기')}</a></div>
+    <div class="hero-stats"><div><b>${beings.length}</b><span>${L('Terrors catalogued', '수록된 공포')}</span></div><div><b>${CLASS_ORDER.length}</b><span>${L('Classes', '분류')}</span></div><div><b>${journeys.length}</b><span>${L('Guided journeys', '안내 여정')}</span></div></div>
   </div>
 </section>
 <div class="container ad-band">${ad('leaderboard')}</div>
 <section class="band"><div class="container">
-  <div class="section-head"><div><p class="eyebrow">Four ways in</p><h2>Choose how you want to explore</h2></div><p>Read entries like an encyclopedia, learn the system behind them, walk a narrated route, or wander the valley in 3D.</p></div>
+  <div class="section-head"><div><p class="eyebrow">${L('Four ways in', '네 개의 입구')}</p><h2>${L('Choose how you want to explore', '탐험할 방법을 고르세요')}</h2></div><p>${L('Read entries like an encyclopedia, learn the system behind them, walk a narrated route, or wander the valley in 3D.', '백과사전처럼 항목을 읽거나, 그 뒤의 체계를 배우거나, 해설이 있는 길을 걷거나, 3D 계곡을 거닐어 보세요.')}</p></div>
   <div class="doors">
-    <a class="door" href="/archive/"><span class="num">01 · Archive</span><h3>The Bestiary</h3><p>${beings.length} entries — vengeful dead, demons, monsters, reapers, curses and cosmic horrors — each with signs, wards, variants and sources.</p><span class="go">Browse entries →</span></a>
-    <a class="door" href="/classification/"><span class="num">02 · Classification</span><h3>How the unseen is sorted</h3><p>Seven classes, from the wronged dead to impersonal sal, charted by origin, temperament and domain.</p><span class="go">Learn the system →</span></a>
-    <a class="door" href="/journeys/"><span class="num">03 · Journeys</span><h3>Guided journeys</h3><p>Narrated routes that put you in a scene, then show you what the tradition really records.</p><span class="go">Choose a journey →</span></a>
-    <a class="door" href="/map/"><span class="num">04 · 3D Valley</span><h3>The Valley of the Unseen</h3><p>A night-time valley where every entry has a place — mountain shrine, river pavilion, village forge, the road out.</p><span class="go">Enter the valley →</span></a>
+    <a class="door" href="/archive/"><span class="num">01 · ${L('Archive', '아카이브')}</span><h3>${L('The Bestiary', '도감')}</h3><p>${L(`${beings.length} entries — vengeful dead, demons, monsters, reapers, curses and cosmic horrors — each with signs, wards, variants and sources.`, `${beings.length}개 항목 — 원귀, 악귀, 요괴, 저승사자, 저주, 하늘의 괴이 — 각각의 징조, 액막이, 이본과 출처.`)}</p><span class="go">${L('Browse entries →', '항목 둘러보기 →')}</span></a>
+    <a class="door" href="/classification/"><span class="num">02 · ${L('Classification', '분류')}</span><h3>${L('How the unseen is sorted', '보이지 않는 것을 나누는 법')}</h3><p>${L('Seven classes, from the wronged dead to impersonal sal, charted by origin, temperament and domain.', '억울하게 죽은 이부터 실체 없는 살까지, 기원·성향·영역으로 정리한 일곱 분류.')}</p><span class="go">${L('Learn the system →', '체계 알아보기 →')}</span></a>
+    <a class="door" href="/journeys/"><span class="num">03 · ${L('Journeys', '여정')}</span><h3>${L('Guided journeys', '안내 여정')}</h3><p>${L('Narrated routes that put you in a scene, then show you what the tradition really records.', '당신을 한 장면 속에 세운 뒤, 전통이 실제로 기록한 내용을 보여 주는 해설 여정.')}</p><span class="go">${L('Choose a journey →', '여정 고르기 →')}</span></a>
+    <a class="door" href="/map/"><span class="num">04 · ${L('3D Valley', '3D 계곡')}</span><h3>${L('The Valley of the Unseen', '보이지 않는 것들의 계곡')}</h3><p>${L('A night-time valley where every entry has a place — mountain shrine, river pavilion, village forge, the road out.', '모든 항목이 자리를 가진 밤의 계곡 — 산신당, 강가의 누각, 마을 대장간, 떠나는 길.')}</p><span class="go">${L('Enter the valley →', '계곡으로 들어가기 →')}</span></a>
   </div>
 </div></section>
 <section class="band alt"><div class="container">
-  <div class="section-head"><div><p class="eyebrow">From the archive</p><h2>Six to start with</h2></div><a class="btn" href="/archive/">All ${beings.length} entries →</a></div>
+  <div class="section-head"><div><p class="eyebrow">${L('From the archive', '아카이브에서')}</p><h2>${L('Six to start with', '처음 읽기 좋은 여섯')}</h2></div><a class="btn" href="/archive/">${L(`All ${beings.length} entries →`, `전체 ${beings.length}개 항목 →`)}</a></div>
   <div class="cards cols-3">${featured.map(card).join('')}</div>
 </div></section>
 <section class="band"><div class="container">
-  <div class="section-head"><div><p class="eyebrow">Classification</p><h2>Seven kinds of the unseen</h2></div><p>Korean tradition rarely deals in “demons”. Most danger comes from the human dead, offended gods, or forces released by a careless act.</p></div>
+  <div class="section-head"><div><p class="eyebrow">${L('Classification', '분류')}</p><h2>${L('Seven kinds of the unseen', '보이지 않는 것의 일곱 갈래')}</h2></div><p>${L('Korean tradition rarely deals in “demons”. Most danger comes from the human dead, offended gods, or forces released by a careless act.', '한국의 전통에는 ‘악마’가 드뭅니다. 위험은 대개 사람의 죽은 넋, 노한 신, 혹은 부주의한 행동으로 풀려난 힘에서 옵니다.')}</p></div>
   <div class="chips">${CLASS_ORDER.map(k => `<a class="chip" href="${url.cls(k)}" style="${cvar(k)}"><span class="dot"></span>${esc(cls(k).plural)} <span class="muted">${counts[k]}</span></a>`).join('')}</div>
-  <p style="margin-top:1.5rem"><a href="/classification/">Read the classification guide →</a></p>
+  <p style="margin-top:1.5rem"><a href="/classification/">${L('Read the classification guide →', '분류 안내 읽기 →')}</a></p>
 </div></section>
 <section class="band alt"><div class="container">
   <a class="map-teaser" href="/map/">
     <span class="mt-dots" aria-hidden="true">${[['18%', '30%', 'reapers'], ['42%', '22%', 'yogoe'], ['63%', '40%', 'gwisin'], ['78%', '28%', 'akgwi'], ['30%', '48%', 'cosmic']].map(([l, t, k]) => `<i style="left:${l};top:${t};${cvar(k)}"></i>`).join('')}</span>
-    <div class="mt-body"><p class="eyebrow">Interactive · 3D</p><h2>The Valley of the Unseen</h2><p class="lede">Turn a moonlit valley, switch on spirit sight, and trace a journey’s route from the mountain shrine down to the western sea.</p><span class="btn btn-primary">Enter the valley</span></div>
+    <div class="mt-body"><p class="eyebrow">${L('Interactive · 3D', '인터랙티브 · 3D')}</p><h2>${L('The Valley of the Unseen', '보이지 않는 것들의 계곡')}</h2><p class="lede">${L('Turn a moonlit valley, switch on spirit sight, and trace a journey’s route from the mountain shrine down to the western sea.', '달빛 비치는 계곡을 돌려 보고, 영안(靈眼)을 켜고, 산신당에서 서해까지 이어지는 여정의 길을 따라가 보세요.')}</p><span class="btn btn-primary">${L('Enter the valley', '계곡으로 들어가기')}</span></div>
   </a>
 </div></section>
 <section class="band"><div class="container">
-  <div class="section-head"><div><p class="eyebrow">Guided journeys</p><h2>Walk a route through the tradition</h2></div><p>Each journey poses one question, stages a short scene at every stop, then separates the story from the documented record.</p></div>
+  <div class="section-head"><div><p class="eyebrow">${L('Guided journeys', '안내 여정')}</p><h2>${L('Walk a route through the tradition', '전통 속의 길을 걷다')}</h2></div><p>${L('Each journey poses one question, stages a short scene at every stop, then separates the story from the documented record.', '각 여정은 하나의 질문을 던지고, 정거장마다 짧은 장면을 펼친 뒤, 이야기와 기록된 사실을 나누어 보여 줍니다.')}</p></div>
   <div class="journey-list">${journeys.map(journeyCard).join('')}</div>
 </div></section>`;
   page('/', shell({ path: '/', body, bodyClass: 'home' }));
-}
-function journeyCard(j) {
-  const first = byId.get(j.stops[0].entity);
-  const imgId = j.stops.map(s => s.entity).find(hasImg);
-  return `<a class="journey-card" href="${url.journey(j.id)}"><div class="jc-media" style="background-image:url(/img/${imgId || 'hero'}.webp)"><span class="jc-num">${j.number}</span></div><div class="jc-body"><div class="journey-meta"><span>Journey ${j.number}</span><span>${j.stops.length} stops</span><span>${esc(j.duration)}</span></div><h3>${esc(j.title)}</h3><p class="q">${esc(j.question)}</p><p>${esc(j.summary)}</p><div class="stops-mini">${j.stops.map(s => `<span>${esc(byId.get(s.entity)?.name || s.entity)}</span>`).join('')}</div></div></a>`;
 }
 
 /* ------------------------------------------------------------- archive */
 {
   const dom = taxonomy.axes.domain;
   const body = `
-<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">錄</span>${crumbs([[null, 'Archive']])}<p class="eyebrow">The Bestiary</p><h1>The Archive</h1><p class="lede">Every entry, filterable by class, domain and temperament. Search names in English or Korean, or by motif — try “tiger”, “water”, “han”, “불”.</p></div></header>
+<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">錄</span>${crumbs([[null, L('Archive', '아카이브')]])}<p class="eyebrow">${L('The Bestiary', '도감')}</p><h1>${L('The Archive', '아카이브')}</h1><p class="lede">${L('Every entry, filterable by class, domain and temperament. Search names in English or Korean, or by motif — try “tiger”, “water”, “han”, “불”.', '모든 항목을 분류·영역·성향으로 걸러 볼 수 있습니다. 한글이나 영어 이름, 혹은 모티프로 검색해 보세요 — “호랑이”, “물”, “한”, “불”.')}</p></div></header>
 <div class="container site-content">
 <main class="site-main">
   <form class="filter-bar" role="search" onsubmit="return false">
-    <div class="search-field"><label class="screen-reader-text" for="q">Search the archive</label><input id="q" type="search" placeholder="Search names, motifs, Korean…" autocomplete="off"></div>
-    <div class="filter-row" data-filter="class"><span class="label">Class</span><button type="button" class="chip" aria-pressed="true" data-value="">All</button>${CLASS_ORDER.map(k => `<button type="button" class="chip" aria-pressed="false" data-value="${k}" style="${cvar(k)}"><span class="dot"></span>${esc(cls(k).name)}</button>`).join('')}</div>
-    <div class="filter-row" data-filter="domain"><span class="label">Domain</span><button type="button" class="chip" aria-pressed="true" data-value="">Anywhere</button>${Object.entries(dom).map(([k, v]) => `<button type="button" class="chip" aria-pressed="false" data-value="${k}">${esc(v)}</button>`).join('')}</div>
-    <div class="filter-row" data-filter="disposition"><span class="label">Temperament</span><button type="button" class="chip" aria-pressed="true" data-value="">Any</button>${taxonomy.axes.disposition.map(v => `<button type="button" class="chip" aria-pressed="false" data-value="${v}">${v}</button>`).join('')}</div>
+    <div class="search-field"><label class="screen-reader-text" for="q">${L('Search the archive', '아카이브 검색')}</label><input id="q" type="search" placeholder="${L('Search names, motifs, Korean…', '이름, 모티프, 영어 이름 검색…')}" autocomplete="off"></div>
+    <div class="filter-row" data-filter="class"><span class="label">${L('Class', '분류')}</span><button type="button" class="chip" aria-pressed="true" data-value="">${L('All', '전체')}</button>${CLASS_ORDER.map(k => `<button type="button" class="chip" aria-pressed="false" data-value="${k}" style="${cvar(k)}"><span class="dot"></span>${esc(cls(k).name)}</button>`).join('')}</div>
+    <div class="filter-row" data-filter="domain"><span class="label">${L('Domain', '영역')}</span><button type="button" class="chip" aria-pressed="true" data-value="">${L('Anywhere', '어디든')}</button>${Object.entries(dom).map(([k, v]) => `<button type="button" class="chip" aria-pressed="false" data-value="${k}">${esc(v)}</button>`).join('')}</div>
+    <div class="filter-row" data-filter="disposition"><span class="label">${L('Temperament', '성향')}</span><button type="button" class="chip" aria-pressed="true" data-value="">${L('Any', '모두')}</button>${taxonomy.axes.disposition.map(v => `<button type="button" class="chip" aria-pressed="false" data-value="${v}">${esc(dispL(v))}</button>`).join('')}</div>
   </form>
-  <p class="result-count" id="result-count" aria-live="polite">${beings.length} entries</p>
+  <p class="result-count" id="result-count" aria-live="polite">${L(`${beings.length} entries`, `${beings.length}개 항목`)}</p>
   <div class="cards" id="archive-cards">${beings.map(card).join('')}</div>
-  <p id="no-results" hidden>No entries match. Clear a filter or try a different word.</p>
+  <p id="no-results" hidden>${L('No entries match. Clear a filter or try a different word.', '일치하는 항목이 없습니다. 필터를 해제하거나 다른 단어로 검색해 보세요.')}</p>
   ${ad('inContent')}
 </main>
 </div>`;
-  page('/archive/', shell({ title: 'Archive', path: '/archive/', description: `Browse ${beings.length} Korean terrors: vengeful dead, demons, monsters, reapers, curses and cosmic horrors.`, body, bodyClass: 'archive' }));
+  page('/archive/', shell({ title: L('Archive', '아카이브'), path: '/archive/', description: L(`Browse ${beings.length} Korean terrors: vengeful dead, demons, monsters, reapers, curses and cosmic horrors.`, `한국의 공포 ${beings.length}가지를 둘러보세요: 원귀, 악귀, 요괴, 저승사자, 저주, 하늘의 괴이.`), body, bodyClass: 'archive' }));
 }
 
 /* -------------------------------------------------------------- entity */
@@ -233,155 +286,134 @@ for (const e of entities) {
   const prev = sib[i - 1], next = sib[i + 1];
   const facts = Object.entries(e.facts || {});
   const axisLabel = Object.fromEntries(taxonomy.axes.origin);
-  const toc = (e.sections || []).map((s, k) => `<li><a href="#${slug(s.heading)}">${esc(s.heading)}</a></li>`).join('');
-  const sections = (e.sections || []).map((s, k) => `<section id="${slug(s.heading)}"><h2><span class="n">${String(k + 1).padStart(2, '0')}</span>${esc(s.heading)}</h2>${s.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</section>${k === 1 ? ad('inContent') : ''}`).join('');
+  const toc = (e.sections || []).map((s, k) => `<li><a href="#${secId(s, k)}">${esc(s.heading)}</a></li>`).join('');
+  const sections = (e.sections || []).map((s, k) => `<section id="${secId(s, k)}"><h2><span class="n">${String(k + 1).padStart(2, '0')}</span>${esc(s.heading)}</h2>${s.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</section>${k === 1 ? ad('inContent') : ''}`).join('');
   const js = journeysFor(e.id);
-  const signsTitle = ['lore', 'sorcery'].includes(e.class) ? 'Elements & signs' : 'Signs in the tellings';
-  const respTitle = ['lore', 'sorcery'].includes(e.class) ? 'How it is worked & countered' : 'What people do';
+  const practice = ['lore', 'sorcery'].includes(e.class);
+  const signsTitle = practice ? L('Elements & signs', '요소와 징조') : L('Signs in the tellings', '이야기 속의 징조');
+  const respTitle = practice ? L('How it is worked & countered', '행하는 법과 막는 법') : L('What people do', '사람들이 하는 일');
   const body = `
 <div class="container site-content has-sidebar">
 <main class="site-main">
 <article class="entry type-entity class-${e.class}" style="${cvar(e.class)}">
   <header class="entry-header">
-    ${crumbs([[e.class === 'lore' ? '/rites/' : '/archive/', e.class === 'lore' ? 'Rites & Wards' : 'Bestiary'], [url.cls(e.class), c.plural], [null, e.name]])}
+    ${crumbs([[e.class === 'lore' ? '/rites/' : '/archive/', e.class === 'lore' ? L('Rites & Wards', '의례와 액막이') : L('Bestiary', '도감')], [url.cls(e.class), c.plural], [null, e.name]])}
     <a class="class-tag" href="${url.cls(e.class)}" style="${cvar(e.class)}">${esc(c.plural)} · ${esc(e.subtype)}</a>
-    <h1 class="entry-title">${esc(e.name)}<span class="ko" lang="ko">${esc(e.ko)}${e.hanja ? `<span class="hanja">${esc(e.hanja)}</span>` : ''}</span></h1>
+    <h1 class="entry-title">${esc(e.name)}<span class="ko" lang="${L('ko', 'en')}">${esc(sub(e))}${LANG === 'ko' && e.ko !== e.name ? ` <span lang="ko">· ${esc(e.ko)}</span>` : ''}${e.hanja ? `<span class="hanja">${esc(e.hanja)}</span>` : ''}</span></h1>
     <p class="entry-tagline">${esc(e.tagline)}</p>
     <p class="lede">${esc(e.definition)}</p>
   </header>
-  ${e.nightmare?.length ? `<aside class="nightmare" style="${cvar(e.class)}"><span class="tag">Encounter · dramatised</span>${e.nightmare.map(p => `<p>${esc(p)}</p>`).join('')}</aside>` : ''}
+  ${e.nightmare?.length ? `<aside class="nightmare" style="${cvar(e.class)}"><span class="tag">${L('Encounter · dramatised', '조우 · 각색')}</span>${e.nightmare.map(p => `<p>${esc(p)}</p>`).join('')}</aside>` : ''}
   <div class="entry-content">
-    ${toc ? `<nav class="toc" aria-label="Contents"><b>Contents</b><ol>${toc}</ol></nav>` : ''}
+    ${toc ? `<nav class="toc" aria-label="${L('Contents', '목차')}"><b>${L('Contents', '목차')}</b><ol>${toc}</ol></nav>` : ''}
     ${sections}
     <div class="two-up">
       ${e.signs?.length ? `<div class="callout" style="${cvar(e.class)}"><h3>${signsTitle}</h3><ul>${e.signs.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
       ${e.responses?.length ? `<div class="callout" style="--c:var(--c-rites)"><h3>${respTitle}</h3><ul>${e.responses.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
     </div>
-    ${e.archive_note ? `<aside class="note-fiction"><strong>Adaptation notes — not tradition</strong>${esc(e.archive_note)}</aside>` : ''}
+    ${e.archive_note ? `<aside class="note-fiction"><strong>${L('Adaptation notes — not tradition', '각색 노트 — 전통이 아님')}</strong>${esc(e.archive_note)}</aside>` : ''}
   </div>
   <footer class="entry-footer">
-    ${e.related.length ? `<h2>Related entries</h2><div class="cards">${e.related.map(id => card(byId.get(id))).join('')}</div>` : ''}
-    ${e.sources?.length ? `<h2 style="margin-top:2.5rem">Sources & further reading</h2><ol class="sources-list">${e.sources.map(s => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? ` — ${esc(s.publisher)}` : ''}</li>`).join('')}</ol>` : ''}
-    <nav class="post-navigation" aria-label="More in ${esc(c.plural)}">${prev ? `<a class="prev" href="${url.entity(prev.id)}"><span>← Previous in class</span><b>${esc(prev.name)}</b></a>` : ''}${next ? `<a class="next" href="${url.entity(next.id)}"><span>Next in class →</span><b>${esc(next.name)}</b></a>` : ''}</nav>
+    ${e.related.length ? `<h2>${L('Related entries', '관련 항목')}</h2><div class="cards">${e.related.map(id => card(byId.get(id))).join('')}</div>` : ''}
+    ${e.sources?.length ? `<h2 style="margin-top:2.5rem">${L('Sources & further reading', '출처와 더 읽을거리')}</h2><ol class="sources-list">${e.sources.map(s => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? ` — ${esc(s.publisher)}` : ''}</li>`).join('')}</ol>` : ''}
+    <nav class="post-navigation" aria-label="${L(`More in ${esc(c.plural)}`, `${esc(c.plural)} 더 보기`)}">${prev ? `<a class="prev" href="${url.entity(prev.id)}"><span>${L('← Previous in class', '← 같은 분류의 이전 항목')}</span><b>${esc(prev.name)}</b></a>` : ''}${next ? `<a class="next" href="${url.entity(next.id)}"><span>${L('Next in class →', '같은 분류의 다음 항목 →')}</span><b>${esc(next.name)}</b></a>` : ''}</nav>
   </footer>
 </article>
 </main>
-<aside class="widget-area" aria-label="Entry details">
+<aside class="widget-area" aria-label="${L('Entry details', '항목 정보')}">
   ${plate(e, { big: true })}
   <section class="infobox" style="${cvar(e.class)}">
-    <div class="infobox-head"><div class="name">${esc(e.name)}</div><div class="ko" lang="ko">${esc(e.ko)} ${esc(e.hanja || '')}</div></div>
+    <div class="infobox-head"><div class="name">${esc(e.name)}</div><div class="ko" lang="ko">${esc(LANG === 'ko' ? e.en : e.ko)} ${esc(e.hanja || '')}</div></div>
     <dl>
-      <dt>Class</dt><dd><a href="${url.cls(e.class)}">${esc(c.name)}</a></dd>
-      <dt>Type</dt><dd>${esc(e.subtype)}</dd>
-      <dt>Source</dt><dd>${esc(e.tradition)}</dd>
-      <dt>Origin</dt><dd>${esc(axisLabel[e.origin_axis] || e.origin_axis)}</dd>
-      <dt>Temper</dt><dd>${esc(e.disposition)}</dd>
-      <dt>Domain</dt><dd>${esc(taxonomy.axes.domain[e.domain] || e.domain)}</dd>
+      <dt>${L('Class', '분류')}</dt><dd><a href="${url.cls(e.class)}">${esc(c.name)}</a></dd>
+      <dt>${L('Type', '유형')}</dt><dd>${esc(e.subtype)}</dd>
+      <dt>${L('Source', '전승')}</dt><dd>${esc(e.tradition)}</dd>
+      <dt>${L('Origin', '기원')}</dt><dd>${esc(axisLabel[e.origin_axis] || e.origin_axis)}</dd>
+      <dt>${L('Temper', '성향')}</dt><dd>${esc(dispL(e.disposition))}</dd>
+      <dt>${L('Domain', '영역')}</dt><dd>${esc(taxonomy.axes.domain[e.domain] || e.domain)}</dd>
       ${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
-      <dt>Danger</dt><dd><div class="meter" aria-label="Danger ${e.danger} of 5">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= e.danger ? 'on' : ''}"></i>`).join('')}</div></dd>
+      <dt>${L('Danger', '위험도')}</dt><dd><div class="meter" aria-label="${dangerLabel(e.danger)}">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= e.danger ? 'on' : ''}"></i>`).join('')}</div></dd>
     </dl>
     ${e.motifs?.length ? `<div class="chips">${e.motifs.map(m => `<a class="chip" href="/archive/?q=${encodeURIComponent(m)}">${esc(m)}</a>`).join('')}</div>` : ''}
   </section>
-  ${js.length ? `<section class="widget"><h2 class="widget-title">Appears in journeys</h2><ul>${js.map(j => `<li><a href="${url.journey(j.id)}">${j.number}. ${esc(j.title)}</a></li>`).join('')}</ul></section>` : ''}
-  <section class="widget"><h2 class="widget-title">Find it in the valley</h2><p style="margin:0 0 .8rem;font-size:.92rem;color:var(--ink-2)">See where ${esc(e.name)} sits in the 3D Valley of the Unseen.</p><a class="btn" href="/map/#${e.id}">Show on the map →</a></section>
+  ${js.length ? `<section class="widget"><h2 class="widget-title">${L('Appears in journeys', '등장하는 여정')}</h2><ul>${js.map(j => `<li><a href="${url.journey(j.id)}">${j.number}. ${esc(j.title)}</a></li>`).join('')}</ul></section>` : ''}
+  <section class="widget"><h2 class="widget-title">${L('Find it in the valley', '계곡에서 찾기')}</h2><p style="margin:0 0 .8rem;font-size:.92rem;color:var(--ink-2)">${L(`See where ${esc(e.name)} sits in the 3D Valley of the Unseen.`, `3D ‘보이지 않는 것들의 계곡’에서 ${esc(e.name)}의 자리를 확인하세요.`)}</p><a class="btn" href="/map/#${e.id}">${L('Show on the map →', '지도에서 보기 →')}</a></section>
   ${ad('sidebar')}
 </aside>
 </div>`;
-  page(url.entity(e.id), shell({ title: `${e.name} (${e.ko})`, path: url.entity(e.id), description: e.definition, body, bodyClass: 'single single-entity', image: hasImg(e.id) ? `/img/${e.id}.webp` : '/img/hero.webp' }));
+  page(url.entity(e.id), shell({ title: `${e.name} (${sub(e)})`, path: url.entity(e.id), description: e.definition, body, bodyClass: 'single single-entity', image: hasImg(e.id) ? `/img/${e.id}.webp` : '/img/hero.webp' }));
 }
 
 /* ------------------------------------------------------- classification */
-function scatter() {
-  const origins = taxonomy.axes.origin, disp = taxonomy.axes.disposition;
-  const W = 980, L = 190, T = 40, R = 30, B = 60, LINE = 22;
-  const cw = (W - L - R) / disp.length;
-  const groups = {};
-  for (const e of beings) { const k = e.origin_axis + '|' + e.disposition; (groups[k] ||= []).push(e); }
-  const rowH = origins.map(([o]) => Math.max(40, Math.max(0, ...disp.map(d => (groups[o + '|' + d] || []).length)) * LINE + 18));
-  const rowY = rowH.map((_, i) => T + rowH.slice(0, i).reduce((a, b) => a + b, 0));
-  const H = T + rowH.reduce((a, b) => a + b, 0) + B;
-  let g = '';
-  origins.forEach(([k, label], r) => { const y = rowY[r]; g += `<rect x="${L}" y="${y}" width="${W - L - R}" height="${rowH[r]}" fill="${r % 2 ? '#ffffff05' : 'transparent'}"/><text class="axis" x="${L - 14}" y="${y + rowH[r] / 2 + 4}" text-anchor="end">${esc(label)}</text>`; });
-  disp.forEach((d, c) => { const x = L + c * cw; g += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="#2c3a33"/><text class="axis" x="${x + cw / 2}" y="${H - B + 22}" text-anchor="middle">${d}</text>`; });
-  g += `<text class="axis-title" x="${L + (W - L - R) / 2}" y="${H - 10}" text-anchor="middle">Temperament →</text><text class="axis-title" x="16" y="${T - 16}">Origin ↓</text>`;
-  for (const [k, list] of Object.entries(groups)) {
-    const [o, d] = k.split('|');
-    const r = origins.findIndex(x => x[0] === o), c = disp.indexOf(d);
-    if (r < 0 || c < 0) continue;
-    list.forEach((e, n) => {
-      const x = L + c * cw + 22;
-      const y = rowY[r] + rowH[r] / 2 + (n - (list.length - 1) / 2) * LINE;
-      const color = cls(e.class).color;
-      g += `<a class="pt" href="${url.entity(e.id)}" aria-label="${esc(e.name)}"><circle cx="${x}" cy="${y}" r="12" fill="${color}" opacity=".12"/><circle class="core" cx="${x}" cy="${y}" r="6" fill="${color}"/><text x="${x + 12}" y="${y + 4}">${esc(e.name)}</text></a>`;
-    });
-  }
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart placing each entry by origin and temperament">${g}</svg>`;
-}
 {
   const dom = taxonomy.axes.domain;
-  const matrix = `<div class="table-wrap"><table class="data-table matrix"><thead><tr><th>Domain</th>${CLASS_ORDER.map(k => `<th><span class="dot" style="${cvar(k)}"></span> ${esc(cls(k).name)}</th>`).join('')}</tr></thead><tbody>${Object.entries(dom).map(([dk, dl]) => `<tr><th scope="row" style="position:static">${esc(dl)}</th>${CLASS_ORDER.map(k => `<td>${beings.filter(e => e.domain === dk && e.class === k).map(e => `<a href="${url.entity(e.id)}">${esc(e.name)}</a>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const matrix = `<div class="table-wrap"><table class="data-table matrix"><thead><tr><th>${L('Domain', '영역')}</th>${CLASS_ORDER.map(k => `<th><span class="dot" style="${cvar(k)}"></span> ${esc(cls(k).name)}</th>`).join('')}</tr></thead><tbody>${Object.entries(dom).map(([dk, dl]) => `<tr><th scope="row" style="position:static">${esc(dl)}</th>${CLASS_ORDER.map(k => `<td>${beings.filter(e => e.domain === dk && e.class === k).map(e => `<a href="${url.entity(e.id)}">${esc(e.name)}</a>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const axisLabel = Object.fromEntries(taxonomy.axes.origin);
-  const table = `<div class="table-wrap"><table class="data-table" data-sortable><thead><tr>${['Name', 'Korean', 'Class', 'Origin', 'Temperament', 'Danger', 'Domain', 'Source'].map((h, i) => `<th scope="col"${i === 0 ? ' aria-sort="ascending"' : ''}><button type="button">${h}</button></th>`).join('')}</tr></thead><tbody>${beings.slice().sort((a, b) => a.name.localeCompare(b.name)).map(e => `<tr><td><a href="${url.entity(e.id)}">${esc(e.name)}</a></td><td lang="ko">${esc(e.ko)}</td><td data-v="${CLASS_ORDER.indexOf(e.class)}"><span class="dot" style="${cvar(e.class)}"></span> ${esc(cls(e.class).name)}</td><td>${esc(axisLabel[e.origin_axis] || '')}</td><td data-v="${taxonomy.axes.disposition.indexOf(e.disposition)}">${esc(e.disposition)}</td><td data-v="${e.danger}">${e.danger ? dangerPips(e.danger) : '—'}</td><td>${esc(dom[e.domain] || '')}</td><td>${esc(e.tradition)}</td></tr>`).join('')}</tbody></table></div>`;
+  const heads = L(['Name', 'Korean', 'Class', 'Origin', 'Temperament', 'Danger', 'Domain', 'Source'], ['이름', '로마자', '분류', '기원', '성향', '위험도', '영역', '전승']);
+  const table = `<div class="table-wrap"><table class="data-table" data-sortable><thead><tr>${heads.map((h, i) => `<th scope="col"${i === 0 ? ' aria-sort="ascending"' : ''}><button type="button">${h}</button></th>`).join('')}</tr></thead><tbody>${beings.slice().sort((a, b) => a.name.localeCompare(b.name, LANG)).map(e => `<tr><td><a href="${url.entity(e.id)}">${esc(e.name)}</a></td><td lang="${L('ko', 'en')}">${esc(sub(e))}</td><td data-v="${CLASS_ORDER.indexOf(e.class)}"><span class="dot" style="${cvar(e.class)}"></span> ${esc(cls(e.class).name)}</td><td>${esc(axisLabel[e.origin_axis] || '')}</td><td data-v="${taxonomy.axes.disposition.indexOf(e.disposition)}">${esc(dispL(e.disposition))}</td><td data-v="${e.danger}">${e.danger ? dangerPips(e.danger) : '—'}</td><td>${esc(dom[e.domain] || '')}</td><td>${esc(e.tradition)}</td></tr>`).join('')}</tbody></table></div>`;
   const body = `
-<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">類</span>${crumbs([[null, 'Classification']])}<p class="eyebrow">Field guide</p><h1>How Korean tradition sorts the unseen</h1><p class="lede">Western bestiaries divide the supernatural into angels and demons. Korean folk belief asks different questions: was it once human? Who or what does it guard? What was disturbed, and what does it want? These seven classes are this archive’s answer.</p></div></header>
+<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">類</span>${crumbs([[null, L('Classification', '분류')]])}<p class="eyebrow">${L('Field guide', '현장 안내서')}</p><h1>${L('How Korean tradition sorts the unseen', '한국의 전통은 보이지 않는 것을 어떻게 나누는가')}</h1><p class="lede">${L('Western bestiaries divide the supernatural into angels and demons. Korean folk belief asks different questions: was it once human? Who or what does it guard? What was disturbed, and what does it want? These seven classes are this archive’s answer.', '서양의 괴물 도감은 초자연을 천사와 악마로 나눕니다. 한국의 민간신앙은 다른 질문을 던집니다. 한때 사람이었는가? 누구를, 무엇을 지키는가? 무엇이 건드려졌고, 그것은 무엇을 원하는가? 이 일곱 분류가 이 아카이브의 대답입니다.')}</p></div></header>
 <div class="container site-content has-sidebar">
 <main class="site-main">
   <section>
-    <h2>Three questions that decide a class</h2>
+    <h2>${L('Three questions that decide a class', '분류를 정하는 세 가지 질문')}</h2>
     <div class="tree">
-      <div><h4>1 · Where did it come from?</h4><p>The human dead become <b>gwisin</b>. Gods and the deified become <b>sin</b>. Animals, made things and beasts are <b>yogoe</b>. Beings imported through Buddhism form the <b>demons</b> lens.</p></div>
+      ${L(`<div><h4>1 · Where did it come from?</h4><p>The human dead become <b>gwisin</b>. Gods and the deified become <b>sin</b>. Animals, made things and beasts are <b>yogoe</b>. Beings imported through Buddhism form the <b>demons</b> lens.</p></div>
       <div><h4>2 · Is it a being at all?</h4><p>Some dangers have no face: a sal attached to a date, the misfortune of disturbed ground, a curse sealed in a jar. These are <b>forces</b>.</p></div>
-      <div><h4>3 · Is it something people do?</h4><p>Ropes, talismans and gut ceremonies are the human side of every encounter. They are <b>rites</b>. Inventions for this site are kept apart as <b>fiction</b>.</p></div>
+      <div><h4>3 · Is it something people do?</h4><p>Ropes, talismans and gut ceremonies are the human side of every encounter. They are <b>rites</b>. Inventions for this site are kept apart as <b>fiction</b>.</p></div>`,
+      `<div><h4>1 · 어디에서 왔는가?</h4><p>사람의 죽은 넋은 <b>귀신</b>이 됩니다. 신과 신격화된 존재는 <b>신</b>입니다. 동물, 만들어진 물건, 짐승은 <b>요괴</b>입니다. 불교를 통해 들어온 존재들은 <b>악귀</b>의 관점으로 봅니다.</p></div>
+      <div><h4>2 · 애초에 존재인가?</h4><p>어떤 위험에는 얼굴이 없습니다. 날짜에 붙은 살, 건드린 땅의 동티, 항아리에 봉인된 저주. 이것들은 <b>힘</b>입니다.</p></div>
+      <div><h4>3 · 사람이 하는 일인가?</h4><p>금줄, 부적, 굿은 모든 조우의 인간 쪽 얼굴입니다. 이것들은 <b>의례</b>입니다. 이 사이트를 위해 지어낸 것은 <b>창작</b>으로 따로 둡니다.</p></div>`)}
     </div>
   </section>
   ${ad('inContent')}
   <section style="margin-top:3rem">
-    <h2>The seven classes</h2>
+    <h2>${L('The seven classes', '일곱 분류')}</h2>
     <div class="class-grid">${CLASS_ORDER.map(k => { const c = cls(k); const m = entities.filter(e => e.class === k); return `<article class="class-card" style="${cvar(k)}"><span class="glyph" lang="ko" aria-hidden="true">${c.hanja}</span><span class="ko" lang="ko">${esc(c.ko)}</span><h3><a href="${url.cls(k)}">${esc(c.name)}</a></h3><div class="muted" style="font-size:.9rem">${esc(c.plural)}</div><p>${esc(c.lede)}</p><ul class="traits">${c.traits.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="members">${m.map(e => `<a href="${url.entity(e.id)}">${esc(e.name)}</a>`).join('')}</div></article>`; }).join('')}</div>
   </section>
   <section style="margin-top:3.5rem">
-    <h2>Origin × temperament</h2>
-    <p class="muted">Each dot is an entry. Read across to see how the same origin can produce guardians and predators alike; read down to see where the truly malevolent beings come from. Select a dot to open the entry.</p>
+    <h2>${L('Origin × temperament', '기원 × 성향')}</h2>
+    <p class="muted">${L('Each dot is an entry. Read across to see how the same origin can produce guardians and predators alike; read down to see where the truly malevolent beings come from. Select a dot to open the entry.', '점 하나가 항목 하나입니다. 가로로 읽으면 같은 기원에서 수호자와 포식자가 함께 나오는 것을, 세로로 읽으면 진정 악한 존재들이 어디에서 오는지를 볼 수 있습니다. 점을 누르면 항목이 열립니다.')}</p>
     <div class="chart-wrap">${scatter()}<div class="legend">${CLASS_ORDER.map(k => `<span><i class="dot" style="${cvar(k)}"></i>${esc(cls(k).name)}</span>`).join('')}</div></div>
   </section>
   <section style="margin-top:3.5rem">
-    <h2>Where they are found</h2>
-    <p class="muted">Korean belief maps the supernatural onto ordinary places: the ridge above the village, the river crossing, the beam of the house, the gate after a birth.</p>
+    <h2>${L('Where they are found', '어디에서 만나는가')}</h2>
+    <p class="muted">${L('Korean belief maps the supernatural onto ordinary places: the ridge above the village, the river crossing, the beam of the house, the gate after a birth.', '한국의 믿음은 초자연을 일상의 장소에 겹쳐 놓습니다. 마을 위의 능선, 강나루, 집의 대들보, 아이가 태어난 집의 대문.')}</p>
     ${matrix}
   </section>
   <section style="margin-top:3.5rem">
-    <h2>All entries compared</h2>
-    <p class="muted">Select a column heading to sort.</p>
+    <h2>${L('All entries compared', '전체 항목 비교')}</h2>
+    <p class="muted">${L('Select a column heading to sort.', '열 제목을 누르면 정렬됩니다.')}</p>
     ${table}
   </section>
   <section style="margin-top:3.5rem">
-    <h2>Glossary</h2>
-    <dl class="glossary">${taxonomy.glossary.map(([t, k, d]) => `<div><dt>${esc(t)}<span lang="ko">${esc(k)}</span></dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
+    <h2>${L('Glossary', '용어 풀이')}</h2>
+    <dl class="glossary">${taxonomy.glossary.map(([t, k, d]) => `<div><dt>${esc(t)}<span lang="${L('ko', 'en')}">${esc(k)}</span></dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
   </section>
 </main>
 <aside class="widget-area is-sticky">
-  <section class="widget"><h2 class="widget-title">Jump to a class</h2><ul>${CLASS_ORDER.map(k => `<li><a href="${url.cls(k)}"><span class="dot" style="${cvar(k)}"></span> ${esc(cls(k).plural)}</a></li>`).join('')}</ul></section>
-  <section class="widget"><h2 class="widget-title">A note on “demons”</h2><p style="margin:0;font-size:.92rem;color:var(--ink-2)">Very little in Korean folk belief is evil by nature. The most dangerous figures are usually the wronged dead, neglected gods, or forces released by a careless act — which is why so many stories end in a hearing, a marriage or a rite instead of a banishment.</p></section>
+  <section class="widget"><h2 class="widget-title">${L('Jump to a class', '분류로 이동')}</h2><ul>${CLASS_ORDER.map(k => `<li><a href="${url.cls(k)}"><span class="dot" style="${cvar(k)}"></span> ${esc(cls(k).plural)}</a></li>`).join('')}</ul></section>
+  <section class="widget"><h2 class="widget-title">${L('A note on “demons”', '‘악마’에 관한 메모')}</h2><p style="margin:0;font-size:.92rem;color:var(--ink-2)">${L('Very little in Korean folk belief is evil by nature. The most dangerous figures are usually the wronged dead, neglected gods, or forces released by a careless act — which is why so many stories end in a hearing, a marriage or a rite instead of a banishment.', '한국의 민간신앙에서 본래부터 악한 것은 아주 적습니다. 가장 위험한 존재는 대개 억울하게 죽은 이, 소홀히 대접받은 신, 부주의한 행동으로 풀려난 힘입니다. 그래서 많은 이야기가 퇴치가 아니라 하소연을 들어 주거나, 혼인을 시키거나, 의례를 올리는 것으로 끝납니다.')}</p></section>
   ${ad('sidebar')}
 </aside>
 </div>`;
-  page('/classification/', shell({ title: 'Classification', path: '/classification/', description: 'How Korean folklore classifies ghosts, gods, monsters, demons, curses and rites — with charts and a glossary.', body, bodyClass: 'page page-classification' }));
+  page('/classification/', shell({ title: L('Classification', '분류'), path: '/classification/', description: L('How Korean folklore classifies ghosts, gods, monsters, demons, curses and rites — with charts and a glossary.', '한국 민속이 귀신, 신, 요괴, 악귀, 저주, 의례를 어떻게 분류하는지 — 도표와 용어 풀이와 함께.'), body, bodyClass: 'page page-classification' }));
 }
 for (const k of CLASS_ORDER) {
   const c = cls(k);
   const m = entities.filter(e => e.class === k);
   const body = `
-<header class="page-header" style="${cvar(k)}"><div class="container"><span class="big-glyph" aria-hidden="true">${c.hanja}</span>${crumbs([['/classification/', 'Classification'], [null, c.plural]])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · Class</p><h1>${esc(c.plural)}</h1><p class="lede">${esc(c.lede)}</p></div></header>
+<header class="page-header" style="${cvar(k)}"><div class="container"><span class="big-glyph" aria-hidden="true">${c.hanja}</span>${crumbs([['/classification/', L('Classification', '분류')], [null, c.plural]])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · ${L('Class', '분류')}</p><h1>${esc(c.plural)}</h1><p class="lede">${esc(c.lede)}</p></div></header>
 <div class="container site-content has-sidebar">
 <main class="site-main">
   <div class="page-content">${c.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-  <h2 style="margin-top:2.5rem">${m.length} ${m.length === 1 ? 'entry' : 'entries'} in this class</h2>
+  <h2 style="margin-top:2.5rem">${L(`${m.length} ${m.length === 1 ? 'entry' : 'entries'} in this class`, `이 분류의 항목 ${m.length}개`)}</h2>
   <div class="cards">${m.map(card).join('')}</div>
   ${ad('inContent')}
 </main>
 <aside class="widget-area">
-  <section class="widget" style="${cvar(k)}"><h2 class="widget-title">Defining traits</h2><ul>${c.traits.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
-  <section class="widget"><h2 class="widget-title">Other classes</h2><ul>${CLASS_ORDER.filter(x => x !== k).map(x => `<li><a href="${url.cls(x)}"><span class="dot" style="${cvar(x)}"></span> ${esc(cls(x).plural)}</a></li>`).join('')}</ul></section>
+  <section class="widget" style="${cvar(k)}"><h2 class="widget-title">${L('Defining traits', '특징')}</h2><ul>${c.traits.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+  <section class="widget"><h2 class="widget-title">${L('Other classes', '다른 분류')}</h2><ul>${CLASS_ORDER.filter(x => x !== k).map(x => `<li><a href="${url.cls(x)}"><span class="dot" style="${cvar(x)}"></span> ${esc(cls(x).plural)}</a></li>`).join('')}</ul></section>
   ${ad('sidebar')}
 </aside>
 </div>`;
@@ -392,81 +424,83 @@ for (const k of CLASS_ORDER) {
 {
   const c = cls('lore');
   const body = `
-<header class="page-header" style="${cvar('lore')}"><div class="container"><span class="big-glyph" aria-hidden="true">${c.hanja}</span>${crumbs([[null, 'Rites & Wards']])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · Not part of the bestiary</p><h1>Rites, wards and guardians</h1><p class="lede">${esc(c.lede)}</p></div></header>
+<header class="page-header" style="${cvar('lore')}"><div class="container"><span class="big-glyph" aria-hidden="true">${c.hanja}</span>${crumbs([[null, L('Rites & Wards', '의례와 액막이')]])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · ${L('Not part of the bestiary', '도감에 속하지 않음')}</p><h1>${L('Rites, wards and guardians', '의례, 액막이, 수호신')}</h1><p class="lede">${esc(c.lede)}</p></div></header>
 <div class="container site-content has-sidebar">
 <main class="site-main">
   <div class="page-content">${c.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
   <div class="cards" style="margin-top:2rem">${rites.map(card).join('')}</div>
   ${ad('inContent')}
 </main>
-<aside class="widget-area"><section class="widget"><h2 class="widget-title">The bestiary</h2><ul>${CLASS_ORDER.map(x => `<li><a href="${url.cls(x)}"><span class="dot" style="${cvar(x)}"></span> ${esc(cls(x).plural)}</a></li>`).join('')}</ul></section>${ad('sidebar')}</aside>
+<aside class="widget-area"><section class="widget"><h2 class="widget-title">${L('The bestiary', '도감')}</h2><ul>${CLASS_ORDER.map(x => `<li><a href="${url.cls(x)}"><span class="dot" style="${cvar(x)}"></span> ${esc(cls(x).plural)}</a></li>`).join('')}</ul></section>${ad('sidebar')}</aside>
 </div>`;
-  page('/rites/', shell({ title: 'Rites & Wards', path: '/rites/', description: c.lede, body, bodyClass: 'archive tax-lore' }));
+  page('/rites/', shell({ title: L('Rites & Wards', '의례와 액막이'), path: '/rites/', description: c.lede, body, bodyClass: 'archive tax-lore' }));
 }
 
 /* ------------------------------------------------------------ journeys */
 {
+  const lo = Math.min(...journeys.map(j => j.stops.length)), hi = Math.max(...journeys.map(j => j.stops.length));
   const body = `
-<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">路</span>${crumbs([[null, 'Journeys']])}<p class="eyebrow">Guided journeys</p><h1>Walk a route through the tradition</h1><p class="lede">Each journey answers one question in ${Math.min(...journeys.map(j => j.stops.length))}–${Math.max(...journeys.map(j => j.stops.length))} stops. At every stop you first stand inside a short scene, then step out of it to read what the folklore actually records. At the end you get a summary of what you learned.</p></div></header>
+<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">路</span>${crumbs([[null, L('Journeys', '여정')]])}<p class="eyebrow">${L('Guided journeys', '안내 여정')}</p><h1>${L('Walk a route through the tradition', '전통 속의 길을 걷다')}</h1><p class="lede">${L(`Each journey answers one question in ${lo}–${hi} stops. At every stop you first stand inside a short scene, then step out of it to read what the folklore actually records. At the end you get a summary of what you learned.`, `각 여정은 ${lo}–${hi}개의 정거장을 지나며 하나의 질문에 답합니다. 정거장마다 먼저 짧은 장면 안에 서 보고, 그 밖으로 나와 민속이 실제로 기록한 내용을 읽습니다. 끝에서는 배운 것을 정리해 드립니다.`)}</p></div></header>
 <div class="container site-content">
 <main class="site-main">
   <div class="two-up" style="margin-top:0">
-    <div class="callout"><h3>The scene</h3><p style="margin:0">Written in the second person and marked with a white rule. It is atmosphere — a dramatisation built from the tradition, not a record of it.</p></div>
-    <div class="callout" style="--c:var(--c-rites)"><h3>What the tradition records</h3><p style="margin:0">Marked in jade. Plain, hedged summary of the documented belief, with a link to the full entry and its sources.</p></div>
+    <div class="callout"><h3>${L('The scene', '장면')}</h3><p style="margin:0">${L('Written in the second person and marked with a white rule. It is atmosphere — a dramatisation built from the tradition, not a record of it.', '2인칭으로 쓰였고 흰 선으로 표시됩니다. 분위기를 위한 것 — 전통을 바탕으로 각색한 것이지, 전통의 기록이 아닙니다.')}</p></div>
+    <div class="callout" style="--c:var(--c-rites)"><h3>${L('What the tradition records', '전통이 기록한 것')}</h3><p style="margin:0">${L('Marked in jade. Plain, hedged summary of the documented belief, with a link to the full entry and its sources.', '비취색으로 표시됩니다. 기록된 믿음을 담담하고 신중하게 요약하며, 전체 항목과 출처로 연결됩니다.')}</p></div>
   </div>
   <div class="journey-list">${journeys.map(journeyCard).join('')}</div>
   ${ad('inContent')}
 </main>
 </div>`;
-  page('/journeys/', shell({ title: 'Guided journeys', path: '/journeys/', description: 'Narrated routes through Korean folklore that separate story from documented tradition.', body, bodyClass: 'page page-journeys' }));
+  page('/journeys/', shell({ title: L('Guided journeys', '안내 여정'), path: '/journeys/', description: L('Narrated routes through Korean folklore that separate story from documented tradition.', '이야기와 기록된 전통을 구분해 보여 주는, 한국 민속 속의 해설 여정.'), body, bodyClass: 'page page-journeys' }));
 }
 for (const j of journeys) {
   const n = j.stops.length;
-  const steps = ['Introduction', ...j.stops.map(s => byId.get(s.entity)?.name || s.entity), 'What you learned'];
+  const steps = [L('Introduction', '들어가며'), ...j.stops.map(s => byId.get(s.entity)?.name || s.entity), L('What you learned', '배운 것')];
   const bgOf = s => hasImg(s.entity) ? `/img/${s.entity}.webp` : null;
   const firstImg = j.stops.map(bgOf).find(Boolean) || '/img/hero.webp';
   const intro = `<section class="jx-chapter jx-intro" data-step="0" id="intro"><div class="bg" style="background-image:url(${firstImg})"></div><div class="container">
-    ${crumbs([['/journeys/', 'Journeys'], [null, j.title]])}
-    <p class="eyebrow">Journey ${j.number} of ${journeys.length} · ${esc(j.duration)} · ${n} stops</p>
-    <h1>${esc(j.title)}</h1><p class="ko muted" lang="ko">${esc(j.ko || '')}</p>
+    ${crumbs([['/journeys/', L('Journeys', '여정')], [null, j.title]])}
+    <p class="eyebrow">${L(`Journey ${j.number} of ${journeys.length} · ${esc(j.duration)} · ${n} stops`, `여정 ${j.number} / ${journeys.length} · ${esc(j.duration)} · 정거장 ${n}개`)}</p>
+    <h1>${esc(j.title)}</h1><p class="ko muted" lang="${L('ko', 'en')}">${esc(LANG === 'ko' ? EN_JOURNEYS.find(x => x.id === j.id).title : (j.ko || ''))}</p>
     <p class="q">${esc(j.question)}</p>
     <div class="jx-brief">
-      <div class="jx-box"><h2>What you are about to experience</h2><p>${esc(j.summary)}</p><p>${esc(j.how_it_works)}</p><dl><dt>Setting</dt><dd>${esc(j.setting)}</dd><dt>Length</dt><dd>${n} stops · about ${esc(j.duration)}</dd><dt>Controls</dt><dd>Next / Back buttons, or ← → keys</dd></dl><div class="jx-legend"><span class="l-scene">Scene — dramatised</span><span class="l-lore">Record — what tradition says</span></div></div>
-      <div class="jx-box"><h2>Your route</h2><ol class="jx-route">${j.stops.map(s => `<li><b>${esc(byId.get(s.entity)?.name || s.entity)}</b><span>${esc(s.place)}</span></li>`).join('')}</ol></div>
+      <div class="jx-box"><h2>${L('What you are about to experience', '앞으로 겪게 될 것')}</h2><p>${esc(j.summary)}</p><p>${esc(j.how_it_works)}</p><dl><dt>${L('Setting', '배경')}</dt><dd>${esc(j.setting)}</dd><dt>${L('Length', '분량')}</dt><dd>${L(`${n} stops · about ${esc(j.duration)}`, `정거장 ${n}개 · 약 ${esc(j.duration)}`)}</dd><dt>${L('Controls', '조작')}</dt><dd>${L('Next / Back buttons, or ← → keys', '다음 / 이전 버튼, 또는 ← → 키')}</dd></dl><div class="jx-legend"><span class="l-scene">${L('Scene — dramatised', '장면 — 각색')}</span><span class="l-lore">${L('Record — what tradition says', '기록 — 전통이 말하는 것')}</span></div></div>
+      <div class="jx-box"><h2>${L('Your route', '여정 경로')}</h2><ol class="jx-route">${j.stops.map(s => `<li><b>${esc(byId.get(s.entity)?.name || s.entity)}</b><span>${esc(s.place)}</span></li>`).join('')}</ol></div>
     </div>
-    <div class="jx-nav"><span></span><button class="btn btn-primary" data-go="1">Begin the journey →</button></div>
+    <div class="jx-nav"><span></span><button class="btn btn-primary" data-go="1">${L('Begin the journey →', '여정 시작 →')}</button></div>
   </div></section>`;
   const stops = j.stops.map((s, i) => {
     const e = byId.get(s.entity);
     const c = e ? cls(e.class) : null;
     const thumb = e ? (hasImg(e.id) ? `<img src="/img/${e.id}.webp" alt="" loading="lazy">` : `<span class="mini-seal">${sealArt(e)}</span>`) : '';
+    const nextName = i + 1 < n ? esc(byId.get(j.stops[i + 1].entity)?.name || '') : '';
     return `<section class="jx-chapter jx-stop" data-step="${i + 1}" id="stop-${i + 1}" style="${e ? cvar(e.class) : ''}">${bgOf(s) ? `<div class="bg" style="background-image:url(${bgOf(s)})"></div>` : ''}<div class="container">
-      <div class="jx-where"><span>Stop ${i + 1} of ${n}</span><span class="pin">◆</span><span>${esc(s.place)}</span></div>
+      <div class="jx-where"><span>${L(`Stop ${i + 1} of ${n}`, `정거장 ${i + 1} / ${n}`)}</span><span class="pin">◆</span><span>${esc(s.place)}</span></div>
       <h2>${esc(s.title)}</h2>
       <div class="jx-stop-grid">
-        <div class="jx-scene"><span class="tag">The scene · dramatised</span>${s.scene.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="jx-scene"><span class="tag">${L('The scene · dramatised', '장면 · 각색')}</span>${s.scene.map(p => `<p>${esc(p)}</p>`).join('')}</div>
         <div>
-          <div class="jx-lore"><span class="tag">What the tradition records</span>${s.lore.map(p => `<p>${esc(p)}</p>`).join('')}
-          ${e ? `<a class="entity-link" href="${url.entity(e.id)}">${thumb}<span><small>${esc(c.plural)}</small>Read the full entry: ${esc(e.name)} <span lang="ko" class="muted">${esc(e.ko)}</span></span></a>` : ''}</div>
-          <div class="jx-take"><b>Carry this forward</b>${esc(s.takeaway)}</div>
+          <div class="jx-lore"><span class="tag">${L('What the tradition records', '전통이 기록한 것')}</span>${s.lore.map(p => `<p>${esc(p)}</p>`).join('')}
+          ${e ? `<a class="entity-link" href="${url.entity(e.id)}">${thumb}<span><small>${esc(c.plural)}</small>${L('Read the full entry:', '전체 항목 읽기:')} ${esc(e.name)} <span lang="${L('ko', 'en')}" class="muted">${esc(sub(e))}</span></span></a>` : ''}</div>
+          <div class="jx-take"><b>${L('Carry this forward', '기억해 둘 것')}</b>${esc(s.takeaway)}</div>
         </div>
       </div>
-      <div class="jx-nav"><button class="btn" data-go="${i}">← Back</button><span class="jx-kbd">← → keys also work</span><button class="btn btn-primary" data-go="${i + 2}">${i + 1 === n ? 'Finish: what you learned →' : `Next: ${esc(byId.get(j.stops[i + 1].entity)?.name || '')} →`}</button></div>
+      <div class="jx-nav"><button class="btn" data-go="${i}">${L('← Back', '← 이전')}</button><span class="jx-kbd">${L('← → keys also work', '← → 키도 쓸 수 있습니다')}</span><button class="btn btn-primary" data-go="${i + 2}">${i + 1 === n ? L('Finish: what you learned →', '마치며: 배운 것 →') : L(`Next: ${nextName} →`, `다음: ${nextName} →`)}</button></div>
     </div></section>`;
   }).join('');
   const nexts = (j.next || []).map(id => journeys.find(x => x.id === id)).filter(Boolean);
   const outro = `<section class="jx-chapter" data-step="${n + 1}" id="learned"><div class="container">
-    <p class="eyebrow">Journey ${j.number} complete</p><h2>${esc(j.conclusion.heading)}</h2>
+    <p class="eyebrow">${L(`Journey ${j.number} complete`, `여정 ${j.number} 완료`)}</p><h2>${esc(j.conclusion.heading)}</h2>
     <div class="jx-stop-grid">
       <div class="page-content">${j.conclusion.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-      <div><h3>What you learned</h3><ol class="jx-learned">${j.stops.map(s => `<li><span>${esc(s.takeaway)}<a href="${url.entity(s.entity)}">${esc(byId.get(s.entity)?.name || s.entity)} →</a></span></li>`).join('')}</ol></div>
+      <div><h3>${L('What you learned', '배운 것')}</h3><ol class="jx-learned">${j.stops.map(s => `<li><span>${esc(s.takeaway)}<a href="${url.entity(s.entity)}">${esc(byId.get(s.entity)?.name || s.entity)} →</a></span></li>`).join('')}</ol></div>
     </div>
     ${ad('inContent')}
-    ${nexts.length ? `<h3 style="margin-top:2.5rem">Continue with</h3><div class="journey-list">${nexts.map(journeyCard).join('')}</div>` : ''}
-    <div class="jx-nav"><button class="btn" data-go="${n}">← Back</button><button class="btn" data-go="0">Start again</button></div>
+    ${nexts.length ? `<h3 style="margin-top:2.5rem">${L('Continue with', '이어서')}</h3><div class="journey-list">${nexts.map(journeyCard).join('')}</div>` : ''}
+    <div class="jx-nav"><button class="btn" data-go="${n}">${L('← Back', '← 이전')}</button><button class="btn" data-go="0">${L('Start again', '처음부터 다시')}</button></div>
   </div></section>`;
   const body = `<div class="jx" data-journey="${j.id}">
-  <div class="jx-progress" aria-label="Journey progress"><div class="container"><span class="jx-title">${j.number}. ${esc(j.title)}</span><ol class="jx-steps">${steps.map((t, i) => `<li><button type="button" data-go="${i}" title="${esc(t)}"><span class="lbl">${esc(t)}</span></button></li>`).join('')}</ol></div></div>
+  <div class="jx-progress" aria-label="${L('Journey progress', '여정 진행')}"><div class="container"><span class="jx-title">${j.number}. ${esc(j.title)}</span><ol class="jx-steps">${steps.map((t, i) => `<li><button type="button" data-go="${i}" title="${esc(t)}"><span class="lbl">${esc(t)}</span></button></li>`).join('')}</ol></div></div>
   ${intro}${stops}${outro}
 </div>`;
   page(url.journey(j.id), shell({ title: j.title, path: url.journey(j.id), description: j.question, body, bodyClass: 'journey-mode single-journey' }));
@@ -477,72 +511,150 @@ for (const j of journeys) {
   const body = `<div class="map-shell" id="valley">
   <div class="map-canvas" id="map-canvas"></div>
   <div class="map-labels" id="map-labels"></div>
-  <div class="map-loading" id="map-loading"><div><div class="spin" lang="ko">山</div><p>Raising the valley…</p></div></div>
+  <div class="map-loading" id="map-loading"><div><div class="spin" lang="ko">山</div><p>${L('Raising the valley…', '계곡을 일으키는 중…')}</p></div></div>
   <div class="map-ui">
-    <div class="map-title"><p class="eyebrow">Interactive · 3D</p><h1>The Valley of the Unseen</h1><p>Every entry has a place. Drag to turn, scroll to zoom, right-drag to pan. Select a light to meet what lives there.</p></div>
-    <section class="map-panel map-routes" aria-label="Journey routes"><h2>Trace a journey</h2><select id="route-select"><option value="">Choose a journey…</option>${journeys.map(j => `<option value="${j.id}">${j.number}. ${esc(j.title)}</option>`).join('')}</select><div class="row"><button class="btn" id="route-walk" disabled>Walk it</button><button class="btn" id="route-reset">Overview</button></div><p class="route-note" id="route-note">The route lights up across the valley; “Walk it” flies you stop to stop.</p></section>
-    <section class="map-panel map-layers" aria-label="Layers"><h2>Classes</h2>${[...CLASS_ORDER, "lore"].map(k => `<label><input type="checkbox" data-layer="${k}" checked><span class="dot" style="${cvar(k)}"></span>${esc(cls(k).name)}<span class="count">${entities.filter(e => e.class === k).length}</span></label>`).join('')}
-      <div class="map-toggles"><label><input type="checkbox" id="t-spirit" checked>Spirit sight (wisps & dokkaebi fire)</label><label><input type="checkbox" id="t-xray">X-ray: underground &amp; underwater</label><label><input type="checkbox" id="t-labels" checked>Region names</label><label><input type="checkbox" id="t-rotate">Slow orbit</label></div></section>
+    <div class="map-title"><p class="eyebrow">${L('Interactive · 3D', '인터랙티브 · 3D')}</p><h1>${L('The Valley of the Unseen', '보이지 않는 것들의 계곡')}</h1><p>${L('Every entry has a place. Drag to turn, scroll to zoom, right-drag to pan. Select a light to meet what lives there.', '모든 항목에는 자리가 있습니다. 끌어서 돌리고, 스크롤로 확대하고, 오른쪽 버튼으로 끌어 이동하세요. 불빛을 누르면 그곳에 사는 것을 만납니다.')}</p></div>
+    <section class="map-panel map-routes" aria-label="${L('Journey routes', '여정 경로')}"><h2>${L('Trace a journey', '여정 따라가기')}</h2><select id="route-select"><option value="">${L('Choose a journey…', '여정을 고르세요…')}</option>${journeys.map(j => `<option value="${j.id}">${j.number}. ${esc(j.title)}</option>`).join('')}</select><div class="row"><button class="btn" id="route-walk" disabled>${L('Walk it', '걸어 보기')}</button><button class="btn" id="route-reset">${L('Overview', '전체 보기')}</button></div><p class="route-note" id="route-note">${L('The route lights up across the valley; “Walk it” flies you stop to stop.', '경로가 계곡 위에 불을 밝힙니다. ‘걸어 보기’를 누르면 정거장마다 날아갑니다.')}</p></section>
+    <section class="map-panel map-layers" aria-label="${L('Layers', '레이어')}"><h2>${L('Classes', '분류')}</h2>${[...CLASS_ORDER, 'lore'].map(k => `<label><input type="checkbox" data-layer="${k}" checked><span class="dot" style="${cvar(k)}"></span>${esc(cls(k).name)}<span class="count">${entities.filter(e => e.class === k).length}</span></label>`).join('')}
+      <div class="map-toggles"><label><input type="checkbox" id="t-spirit" checked>${L('Spirit sight (wisps & dokkaebi fire)', '영안 (도깨비불과 혼불)')}</label><label><input type="checkbox" id="t-xray">${L('X-ray: underground &amp; underwater', '투시: 땅속과 물속')}</label><label><input type="checkbox" id="t-labels" checked>${L('Region names', '지역 이름')}</label><label><input type="checkbox" id="t-rotate">${L('Slow orbit', '천천히 회전')}</label></div></section>
     <article class="map-panel map-card" id="map-card" aria-live="polite"></article>
-    <div class="map-hint">Drag to turn · scroll or +/− to zoom · double-click to centre · right-drag to pan</div>
+    <div class="map-hint">${L('Drag to turn · scroll or +/− to zoom · double-click to centre · right-drag to pan', '끌어서 회전 · 스크롤 또는 +/−로 확대 · 더블클릭으로 중앙 · 오른쪽 끌기로 이동')}</div>
   </div>
-  <noscript><div class="map-fallback container"><p>The 3D valley needs JavaScript and WebGL. Browse the <a href="/archive/">archive</a> instead.</p></div></noscript>
+  <noscript><div class="map-fallback container"><p>${L('The 3D valley needs JavaScript and WebGL. Browse the <a href="/archive/">archive</a> instead.', '3D 계곡에는 JavaScript와 WebGL이 필요합니다. 대신 <a href="/archive/">아카이브</a>를 둘러보세요.')}</p></div></noscript>
 </div>`;
-  page('/map/', shell({ title: 'The Valley of the Unseen (3D map)', path: '/map/', description: 'An interactive 3D valley placing every Korean folklore entry in its landscape.', body, bodyClass: 'map-mode', scripts: `<script type="module" src="/js/valley.js?v=${BUILD}"></script>` }));
+  page('/map/', shell({ title: L('The Valley of the Unseen (3D map)', '보이지 않는 것들의 계곡 (3D 지도)'), path: '/map/', description: L('An interactive 3D valley placing every Korean folklore entry in its landscape.', '한국 민속의 모든 항목을 제자리에 놓은 인터랙티브 3D 계곡.'), body, bodyClass: 'map-mode', scripts: `<script>window.KOA_LANG=${JSON.stringify(LANG)}</script><script type="module" src="/js/valley.js?v=${BUILD}"></script>` }));
 }
 
 /* ------------------------------------------------------- simple pages */
 function simplePage(p, title, eyebrow, lede, html, glyph = '文') {
   const body = `<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">${glyph}</span>${crumbs([[null, title]])}<p class="eyebrow">${eyebrow}</p><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div></header>
 <div class="container site-content has-sidebar"><main class="site-main"><div class="page-content">${html}</div></main>
-<aside class="widget-area"><section class="widget"><h2 class="widget-title">Explore</h2><ul><li><a href="/archive/">The archive</a></li><li><a href="/classification/">Classification</a></li><li><a href="/journeys/">Guided journeys</a></li><li><a href="/map/">3D Valley</a></li></ul></section>${ad('sidebar')}</aside></div>`;
-  page(p, shell({ title, path: p, description: lede || SITE.description, body, bodyClass: 'page' }));
+<aside class="widget-area"><section class="widget"><h2 class="widget-title">${L('Explore', '둘러보기')}</h2><ul><li><a href="/archive/">${L('The archive', '아카이브')}</a></li><li><a href="/classification/">${L('Classification', '분류')}</a></li><li><a href="/journeys/">${L('Guided journeys', '안내 여정')}</a></li><li><a href="/map/">${L('3D Valley', '3D 계곡')}</a></li></ul></section>${ad('sidebar')}</aside></div>`;
+  page(p, shell({ title, path: p, description: lede || siteDesc(), body, bodyClass: 'page' }));
 }
-simplePage('/about/', 'About the archive', 'About', 'What this site is, how entries are written, and how to read the illustrations.', `
+simplePage('/about/', L('About the archive', '아카이브 소개'), L('About', '소개'), L('What this site is, how entries are written, and how to read the illustrations.', '이 사이트가 무엇인지, 항목을 어떻게 쓰는지, 삽화를 어떻게 읽어야 하는지.'), L(`
 <h2>What this is</h2><p>The Korean Occult Archive is an illustrated field guide to the supernatural in Korean folk belief, shamanic ritual, Buddhist tradition and modern legend. It is written for curious readers, writers and horror fans who want the real material behind the stories.</p>
 <h2>Three kinds of material, kept apart</h2><p><b>Tradition</b> — what oral tellings, ritual practice and published folklore records describe, written in a hedged, encyclopedic voice with sources. <b>Modern legend and media</b> — internet legends, films and dramas, labelled as such. <b>Adaptation notes and original fiction</b> — ideas for storytellers, always boxed and labelled, and one class of wholly invented beings.</p>
 <h2>About the illustrations</h2><p>Painted plates are imagined illustrations made for this archive, not historical artworks. Entries without a plate carry a procedurally drawn bujeok-style talisman unique to that entry. Neither should be taken as a traditional depiction.</p>
-<h2>Corrections</h2><p>Folklore varies by region, teller and era. If you know a variant or a better source, corrections are welcome.</p>`, '我');
-simplePage('/privacy/', 'Privacy policy', 'Legal', '', `
+<h2>Corrections</h2><p>Folklore varies by region, teller and era. If you know a variant or a better source, corrections are welcome.</p>`, `
+<h2>이곳은 무엇인가</h2><p>한국 오컬트 아카이브는 한국의 민간신앙, 무속 의례, 불교 전통, 현대 전설 속 초자연을 담은 그림 도감입니다. 이야기 뒤에 있는 실제 자료를 알고 싶은 호기심 많은 독자, 작가, 공포물 애호가를 위해 썼습니다.</p>
+<h2>세 종류의 자료를 나누어 둡니다</h2><p><b>전통</b> — 구전, 의례 관행, 출판된 민속 기록이 전하는 내용. 출처와 함께 신중한 백과사전식 문체로 씁니다. <b>현대 전설과 미디어</b> — 인터넷 괴담, 영화, 드라마. 그렇다고 밝혀 둡니다. <b>각색 노트와 창작</b> — 이야기꾼을 위한 아이디어. 언제나 상자에 넣어 표시하며, 완전히 지어낸 존재들은 별도의 분류 하나에 모았습니다.</p>
+<h2>삽화에 대하여</h2><p>채색 도판은 이 아카이브를 위해 상상해 그린 삽화이며 역사적 미술품이 아닙니다. 도판이 없는 항목에는 그 항목만의 부적풍 문양을 절차적으로 그려 넣었습니다. 어느 쪽도 전통적인 묘사로 받아들여서는 안 됩니다.</p>
+<h2>바로잡기</h2><p>민속은 지역과 화자와 시대에 따라 다릅니다. 다른 이본이나 더 나은 출처를 알고 계시다면 언제든 알려 주세요.</p>`), '我');
+simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Legal', '법적 고지'), '', L(`
 <p><em>Template — review with your own legal requirements before launch.</em></p>
 <h2>Information we collect</h2><p>This site does not require accounts and does not ask for personal information. Standard server logs may record IP addresses, browser type and pages visited for security and performance.</p>
 <h2>Cookies and advertising</h2><p>Third-party vendors, including Google, may use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the Internet. Users may opt out of personalised advertising by visiting Google’s Ads Settings.</p>
 <h2>Analytics</h2><p>If analytics are enabled, they are used in aggregate to understand which entries readers find useful.</p>
-<h2>Contact</h2><p>Questions about this policy can be sent to the site owner.</p>`, '私');
+<h2>Contact</h2><p>Questions about this policy can be sent to the site owner.</p>`, `
+<p><em>템플릿 — 공개 전에 해당 법적 요건에 맞게 검토하세요.</em></p>
+<h2>수집하는 정보</h2><p>이 사이트는 계정이 필요 없으며 개인정보를 요구하지 않습니다. 일반적인 서버 로그에는 보안과 성능을 위해 IP 주소, 브라우저 종류, 방문한 페이지가 기록될 수 있습니다.</p>
+<h2>쿠키와 광고</h2><p>Google을 포함한 제3자 공급업체는 사용자가 이 웹사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재하기 위해 쿠키를 사용할 수 있습니다. Google은 광고 쿠키를 사용해 이 사이트 및 인터넷의 다른 사이트 방문 기록을 바탕으로 Google과 파트너가 광고를 게재할 수 있게 합니다. 사용자는 Google 광고 설정에서 맞춤 광고를 거부할 수 있습니다.</p>
+<h2>분석</h2><p>분석 도구를 사용하는 경우, 독자들이 어떤 항목을 유용하게 여기는지 파악하기 위해 집계된 형태로만 사용합니다.</p>
+<h2>문의</h2><p>이 방침에 관한 질문은 사이트 운영자에게 보내 주세요.</p>`), '私');
 {
   const all = entities.flatMap(e => (e.sources || []).map(s => ({ ...s, e })));
-  simplePage('/sources/', 'Sources & reading', 'Bibliography', 'The published accounts, encyclopedias and studies behind the entries.', CLASS_ORDER.map(k => {
+  simplePage('/sources/', L('Sources & reading', '출처와 읽을거리'), L('Bibliography', '참고 문헌'), L('The published accounts, encyclopedias and studies behind the entries.', '항목의 바탕이 된 출판 기록, 백과사전, 연구.'), CLASS_ORDER.map(k => {
     const list = all.filter(s => s.e.class === k);
     return list.length ? `<h2>${esc(cls(k).plural)}</h2><ul class="sources-list">${list.map(s => `<li><a href="${url.entity(s.e.id)}">${esc(s.e.name)}</a>: ${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? ` — ${esc(s.publisher)}` : ''}</li>`).join('')}</ul>` : '';
   }).join(''), '書');
 }
 /* Journal */
 {
-  const art = `<p class="dropcap">Two Korean tales make the same ordinary assumption dangerous. If you know the voice, you think you know who is calling.</p>
+  const art = L(`<p class="dropcap">Two Korean tales make the same ordinary assumption dangerous. If you know the voice, you think you know who is calling.</p>
 <h2>Someone you know</h2><p>In the <a href="/entries/changgwi/">Changgwi</a> account, the call comes from a person the next victim may actually know. The tiger has already killed them and put them to work. Knowing the caller gives the listener a reason to follow.</p>
 <figure class="plate" style="margin:2rem 0"><div class="plate-inner"><img src="/img/changgwi.webp" alt="Human ghost beside a striped tiger" loading="lazy"></div><figcaption><b>Changgwi</b>The ghost and the predator are two beings in the Changgwi tale.</figcaption></figure>
 <h2>A voice without its owner</h2><p>In the modern <a href="/entries/jangsanbeom/">Jangsanbeom</a> legend, the animal can carry a voice without the person it belongs to. The terror comes from how ordinary the call can sound. In both tales the mountain makes it difficult to see who is speaking, and a familiar voice does the work that sight usually would.</p>
 <p>Want the full experience? <a href="/journeys/called-off-the-path/">Journey 1 — Called Off the Path</a> walks this route stop by stop.</p>
-<h2>Sources</h2><ul class="sources-list"><li><a href="https://folkency.nfm.go.kr/en/topic/detail/10291">Changgwi · National Folk Museum of Korea</a></li><li><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002335450">Lee So-yun · Study of Urban Horror Stories</a></li></ul>`;
-  simplePage('/journal/mountain-voices/', 'Voices in the mountain', 'Journal · Essay', 'Why the most frightening sound in a Korean mountain tale is a familiar one.', art, '聲');
-  simplePage('/journal/', 'Journal', 'Essays', 'Longer essays on themes that cut across the archive.', `<div class="journey-list" style="max-width:none"><a class="journey-card" href="/journal/mountain-voices/"><div class="jc-media" style="background-image:url(/img/jangsanbeom.webp)"></div><div class="jc-body"><div class="journey-meta"><span>Essay</span><span>4 min</span></div><h3>Voices in the mountain</h3><p class="q">Why the most frightening sound in a Korean mountain tale is a familiar one.</p><p>Changgwi and Jangsanbeom, two tales a century apart, share the same trap.</p></div></a></div>`, '誌');
+<h2>Sources</h2>`, `<p class="dropcap">두 편의 한국 이야기는 같은 평범한 믿음을 위험한 것으로 만듭니다. 목소리를 알아들으면, 누가 부르는지도 안다고 생각하게 된다는 믿음입니다.</p>
+<h2>아는 사람</h2><p><a href="/entries/changgwi/">창귀</a> 이야기에서 부르는 소리는 다음 희생자가 실제로 알고 지냈을지도 모르는 사람에게서 옵니다. 호랑이는 이미 그를 죽여 부리고 있습니다. 부르는 이를 안다는 사실이 듣는 이에게 따라갈 이유가 됩니다.</p>
+<figure class="plate" style="margin:2rem 0"><div class="plate-inner"><img src="/img/changgwi.webp" alt="줄무늬 호랑이 곁에 선 사람의 혼령" loading="lazy"></div><figcaption><b>창귀</b>창귀 이야기에서 혼령과 포식자는 서로 다른 두 존재입니다.</figcaption></figure>
+<h2>주인 없는 목소리</h2><p>현대의 <a href="/entries/jangsanbeom/">장산범</a> 전설에서 짐승은 주인 없이 목소리만 가져올 수 있습니다. 공포는 그 부름이 얼마나 평범하게 들릴 수 있는지에서 옵니다. 두 이야기 모두에서 산은 누가 말하는지 보기 어렵게 만들고, 평소라면 눈이 할 일을 익숙한 목소리가 대신합니다.</p>
+<p>온전히 겪어 보고 싶다면 <a href="/journeys/called-off-the-path/">여정 1 — 길 밖에서 부르는 소리</a>가 이 길을 정거장마다 따라 걷습니다.</p>
+<h2>출처</h2>`) + `<ul class="sources-list"><li><a href="https://folkency.nfm.go.kr/en/topic/detail/10291">Changgwi · National Folk Museum of Korea</a></li><li><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002335450">Lee So-yun · Study of Urban Horror Stories</a></li></ul>`;
+  const t = L('Voices in the mountain', '산속의 목소리'), q = L('Why the most frightening sound in a Korean mountain tale is a familiar one.', '한국의 산 이야기에서 가장 무서운 소리가 왜 익숙한 소리인가.');
+  simplePage('/journal/mountain-voices/', t, L('Journal · Essay', '저널 · 에세이'), q, art, '聲');
+  simplePage('/journal/', L('Journal', '저널'), L('Essays', '에세이'), L('Longer essays on themes that cut across the archive.', '아카이브 전체를 가로지르는 주제에 관한 긴 글.'), `<div class="journey-list" style="max-width:none"><a class="journey-card" href="/journal/mountain-voices/"><div class="jc-media" style="background-image:url(/img/jangsanbeom.webp)"></div><div class="jc-body"><div class="journey-meta"><span>${L('Essay', '에세이')}</span><span>${L('4 min', '4분')}</span></div><h3>${t}</h3><p class="q">${q}</p><p>${L('Changgwi and Jangsanbeom, two tales a century apart, share the same trap.', '한 세기를 사이에 둔 두 이야기, 창귀와 장산범은 같은 덫을 공유합니다.')}</p></div></a></div>`, '誌');
 }
-page('/404.html', shell({ title: 'Not found', path: '/404.html', body: `<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">無</span><p class="eyebrow">404</p><h1>Nothing answers here.</h1><p class="lede">The page you followed has gone quiet. Try the <a href="/archive/">archive</a>.</p></div></header>` }));
+if (LANG === 'en') page('/404.html', shell({ title: 'Not found', path: '/404.html', body: `<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">無</span><p class="eyebrow">404</p><h1>Nothing answers here. <span lang="ko" class="muted">아무것도 대답하지 않습니다.</span></h1><p class="lede">The page you followed has gone quiet. Try the <a href="/archive/">archive</a> · <a href="/ko/archive/" lang="ko">아카이브</a>.</p></div></header>` }));
+}
+
+/* ------------------------------------------------------- classification chart */
+function scatter() {
+  const origins = taxonomy.axes.origin, disp = taxonomy.axes.disposition;
+  const W = 980, Lm = 190, T = 40, R = 30, B = 60, LINE = 22;
+  const cw = (W - Lm - R) / disp.length;
+  const groups = {};
+  for (const e of beings) { const k = e.origin_axis + '|' + e.disposition; (groups[k] ||= []).push(e); }
+  const rowH = origins.map(([o]) => Math.max(40, Math.max(0, ...disp.map(d => (groups[o + '|' + d] || []).length)) * LINE + 18));
+  const rowY = rowH.map((_, i) => T + rowH.slice(0, i).reduce((a, b) => a + b, 0));
+  const H = T + rowH.reduce((a, b) => a + b, 0) + B;
+  let g = '';
+  origins.forEach(([k, label], r) => { const y = rowY[r]; g += `<rect x="${Lm}" y="${y}" width="${W - Lm - R}" height="${rowH[r]}" fill="${r % 2 ? '#ffffff05' : 'transparent'}"/><text class="axis" x="${Lm - 14}" y="${y + rowH[r] / 2 + 4}" text-anchor="end">${esc(label)}</text>`; });
+  disp.forEach((d, c) => { const x = Lm + c * cw; g += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="#2c3a33"/><text class="axis" x="${x + cw / 2}" y="${H - B + 22}" text-anchor="middle">${esc(dispL(d))}</text>`; });
+  g += `<text class="axis-title" x="${Lm + (W - Lm - R) / 2}" y="${H - 10}" text-anchor="middle">${L('Temperament →', '성향 →')}</text><text class="axis-title" x="16" y="${T - 16}">${L('Origin ↓', '기원 ↓')}</text>`;
+  for (const [k, list] of Object.entries(groups)) {
+    const [o, d] = k.split('|');
+    const r = origins.findIndex(x => x[0] === o), c = disp.indexOf(d);
+    if (r < 0 || c < 0) continue;
+    list.forEach((e, n) => {
+      const x = Lm + c * cw + 22;
+      const y = rowY[r] + rowH[r] / 2 + (n - (list.length - 1) / 2) * LINE;
+      const color = cls(e.class).color;
+      g += `<a class="pt" href="${url.entity(e.id)}" aria-label="${esc(e.name)}"><circle cx="${x}" cy="${y}" r="12" fill="${color}" opacity=".12"/><circle class="core" cx="${x}" cy="${y}" r="6" fill="${color}"/><text x="${x + 12}" y="${y + 4}">${esc(e.name)}</text></a>`;
+    });
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('Chart placing each entry by origin and temperament', '각 항목을 기원과 성향에 따라 배치한 도표')}">${g}</svg>`;
+}
 
 /* ---------------------------------------------------- data for the map */
-const mapData = entities.map(e => ({ id: e.id, name: e.name, ko: e.ko, class: e.class, color: cls(e.class).color, className: cls(e.class).name, subtype: e.subtype, tagline: e.tagline, summary: e.summary, domain: e.domain, danger: e.danger, img: hasImg(e.id) ? `/img/${e.id}.webp` : null, sprite: SPRITES.has(e.id) ? `/img/sprite-${e.id}.webp?v=${Math.round(fs.statSync(path.join(ROOT, 'static/img', `sprite-${e.id}.webp`)).mtimeMs)}` : null, seal: hasImg(e.id) ? null : sealArt(e) }));
-const journeyData = journeys.map(j => ({ id: j.id, number: j.number, title: j.title, stops: j.stops.map(s => s.entity) }));
+function mapModule() {
+  const mapData = entities.map(e => ({ id: e.id, name: e.name, ko: sub(e), class: e.class, color: cls(e.class).color, className: cls(e.class).name, subtype: e.subtype, tagline: e.tagline, summary: e.summary, domain: e.domain, danger: e.danger, img: hasImg(e.id) ? `/img/${e.id}.webp` : null, sprite: SPRITES.has(e.id) ? `/img/sprite-${e.id}.webp?v=${Math.round(fs.statSync(path.join(ROOT, 'static/img', `sprite-${e.id}.webp`)).mtimeMs)}` : null, seal: hasImg(e.id) ? null : sealArt(e) }));
+  const journeyData = journeys.map(j => ({ id: j.id, number: j.number, title: j.title, stops: j.stops.map(s => s.entity) }));
+  const mapKo = overlay(LANG, 'map.json') || {};
+  const UI = {
+    noWebgl: L('Your browser could not start WebGL, so the 3D valley is unavailable.', '브라우저에서 WebGL을 시작할 수 없어 3D 계곡을 볼 수 없습니다.'),
+    browseArchive: L('Browse the archive instead', '대신 아카이브 둘러보기'),
+    underwater: L('underwater', '물속'), underground: L('underground', '땅속'), sky: L('sky', '하늘'),
+    viewControls: L('View controls', '보기 조작'), turnLeft: L('Turn left', '왼쪽으로 회전'), turnRight: L('Turn right', '오른쪽으로 회전'), faceNorth: L('Face north', '북쪽 보기'),
+    zoomIn: L('Zoom in', '확대'), zoomOut: L('Zoom out', '축소'), wholeValley: L('Show the whole valley', '계곡 전체 보기'),
+    journeyStop: L('Journey {n} · Stop {i} of {total}', '여정 {n} · 정거장 {i} / {total}'), prev: L('Prev', '이전'), finish: L('Finish', '마치기'), nextStop: L('Next stop', '다음 정거장'),
+    close: L('Close', '닫기'), readEntry: L('Read the entry', '항목 읽기'),
+    routeNote: L('The route lights up across the valley; “Walk it” flies you stop to stop.', '경로가 계곡 위에 불을 밝힙니다. ‘걸어 보기’를 누르면 정거장마다 날아갑니다.'),
+    nStops: L('{n} stops', '정거장 {n}개'), readJourney: L('Read the journey', '여정 읽기'),
+    routeComplete: L('Route complete', '경로 완주'),
+    routeDone: L('You have walked every stop of Journey {n} across the valley. The guided version tells each stop as a scene and then shows what the tradition records.', '계곡을 가로질러 여정 {n}의 모든 정거장을 걸었습니다. 안내 여정에서는 정거장마다 장면을 펼친 뒤 전통이 기록한 내용을 보여 줍니다.'),
+    takeJourney: L('Take the guided journey', '안내 여정 떠나기')
+  };
+  return `export const ENTITIES = ${JSON.stringify(mapData)};\nexport const JOURNEYS = ${JSON.stringify(journeyData)};\nexport const UI = ${JSON.stringify(UI)};\nexport const P = ${JSON.stringify((process.env.BASE || '').replace(/\/$/, '') + (LANG === 'ko' ? '/ko' : ''))};\nexport const PLACE_NAMES = ${JSON.stringify(mapKo.places || {})};\nexport const REGION_NAMES = ${LANG === 'ko' ? 'true' : 'false'};\n`;
+}
 
 /* ------------------------------------------------------------- write */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'img/favicon.svg'), mark.replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" '));
-{ const vp = path.join(OUT, 'js/valley.js'); fs.writeFileSync(vp, fs.readFileSync(vp, 'utf8').replace("from './valley-data.js'", `from './valley-data.js?v=${BUILD}'`)); }
-fs.writeFileSync(path.join(OUT, 'js/valley-data.js'), `export const ENTITIES = ${JSON.stringify(mapData)};\nexport const JOURNEYS = ${JSON.stringify(journeyData)};\n`);
-for (const [p, html] of pages) {
-  const file = p.endsWith('.html') ? path.join(OUT, p) : path.join(OUT, p, 'index.html');
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+let total = 0;
+for (const lang of LANGS) {
+  setLang(lang);
+  pages = [];
+  renderPages();
+  const pre = lang === 'en' ? '' : `/${lang}`;
+  fs.mkdirSync(path.join(OUT, 'js', pre), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'js', lang === 'en' ? 'valley-data.js' : `valley-data-${lang}.js`), mapModule());
+  for (let [p, html] of pages) {
+    if (pre) html = html.replace(/(href=")\/(?!\/|img\/|css\/|js\/|vendor\/|@@)/g, `$1${pre}/`);
+    html = html.split(EN_MARK).join('');
+    const file = p.endsWith('.html') ? path.join(OUT, pre, p) : path.join(OUT, pre, p, 'index.html');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, html);
+  }
+  total += pages.length;
+}
+fs.rmSync(path.join(OUT, 'js', 'ko'), { recursive: true, force: true });
+{ /* valley.js picks its data module by page language */
+  const vp = path.join(OUT, 'js/valley.js');
+  fs.writeFileSync(vp, fs.readFileSync(vp, 'utf8').replace("import { ENTITIES, JOURNEYS, UI, P, PLACE_NAMES, REGION_NAMES } from './valley-data.js';",
+    `const { ENTITIES, JOURNEYS, UI, P, PLACE_NAMES, REGION_NAMES } = await import(window.KOA_LANG === 'ko' ? './valley-data-ko.js?v=${BUILD}' : './valley-data.js?v=${BUILD}');`));
 }
 /* Optional sub-path (e.g. GitHub Pages project site): BASE=/repo-name node build.cjs */
 const BASE = (process.env.BASE || '').replace(/\/$/, '');
@@ -555,4 +667,4 @@ if (BASE) {
     fs.writeFileSync(f, s);
   }
 }
-console.log(`Built ${pages.length} pages · ${entities.length} entities · ${journeys.length} journeys → dist/`);
+console.log(`Built ${total} pages (${LANGS.join(' + ')}) · ${EN_ENTITIES.length} entities · ${EN_JOURNEYS.length} journeys → dist/`);

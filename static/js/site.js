@@ -30,7 +30,7 @@
         card.classList.toggle('is-hidden', !ok);
         if (ok) n++;
       }
-      count.textContent = `${n} ${n === 1 ? 'entry' : 'entries'}`;
+      count.textContent = document.documentElement.lang === 'ko' ? `${n}개 항목` : `${n} ${n === 1 ? 'entry' : 'entries'}`;
       none.hidden = n > 0;
       const p = new URLSearchParams();
       if (q.value.trim()) p.set('q', q.value.trim());

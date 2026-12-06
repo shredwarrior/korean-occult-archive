@@ -57,3 +57,11 @@ PUBLISHING (GitHub Pages)
   and SITE_URL for canonical/OG tags. Locally, plain `node build.cjs` still builds for the root.
   To publish changes:  git add -A  &&  git commit -m "..."  &&  git push
   .env, tools/batches/ and dist/ are git-ignored: never commit the API key.
+
+KOREAN VERSION (/ko/)
+  Every page is also built in Korean under /ko/; the EN / 한국어 switch in the header
+  jumps to the same page in the other language.
+  Translations live in content/ko/ as overlays with the same shape as the English files
+  (entities/<id>.json, journeys/<id>.json, classes.json, map.json for 3D-map place names).
+  Only translated fields need to be present; anything missing falls back to English.
+  Interface strings are written inline in build.cjs as L('English', '한국어').

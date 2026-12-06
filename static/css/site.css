@@ -509,3 +509,21 @@ body.map-mode .site-footer { display: none; }
 .map-nav .sep { width: 1px; height: 22px; background: var(--line-2); margin: 0 4px; }
 .map-nav .compass span { display: inline-block; font: 700 .72rem/1 var(--sans); color: var(--cinnabar); border: 1.5px solid currentColor; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; padding: 5px 6px 7px; transition: transform .1s; }
 @media (max-width: 860px) { .map-nav { position: static; transform: none; justify-content: center; } }
+
+/* Language toggle (EN / 한국어) */
+.site-header .main-navigation { margin-left: auto; }
+.lang-toggle { font-family: var(--sans); order: 3; margin-left: 1.2rem; flex: none; display: inline-flex; align-items: center; gap: .1rem; border: 1px solid var(--line-2); border-radius: 999px; padding: 2px; font-size: .78rem; text-decoration: none; line-height: 1; }
+.lang-toggle span { padding: .32rem .6rem; border-radius: 999px; color: var(--ink-2); }
+.lang-toggle .is-on { background: var(--amber); color: #120d08; font-weight: 600; }
+.lang-toggle:hover span:not(.is-on) { color: var(--amber); }
+@media (max-width: 860px) { .lang-toggle { order: 0; margin-left: auto; } }
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="ko"] .entry-content p, html[lang="ko"] .page-content p, html[lang="ko"] .jx-scene p, html[lang="ko"] .jx-lore p { line-height: 1.85; }
+.menu-toggle { white-space: nowrap; }
+html[lang="ko"] .site-title { letter-spacing: .08em; white-space: nowrap; }
+@media (max-width: 560px) {
+  .site-title small { display: none; }
+  .site-branding { gap: .55rem; }
+  .lang-toggle { font-size: .72rem; }
+  .lang-toggle span { padding: .3rem .45rem; }
+}

@@ -3,7 +3,8 @@
    running past the magistrate's pavilion to the western sea, a mist gate on the
    road to Jeoseung. Each archive entry is a light in the place its tales belong. */
 import * as THREE from '/vendor/three.module.min.js';
-import { ENTITIES, JOURNEYS } from './valley-data.js';
+import { ENTITIES, JOURNEYS, UI, P, PLACE_NAMES, REGION_NAMES } from './valley-data.js';
+const t = (k, v = {}) => (UI[k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
 
 const $ = s => document.querySelector(s);
 const host = $('#map-canvas'), labelsEl = $('#map-labels'), card = $('#map-card'), loading = $('#map-loading');
@@ -114,7 +115,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 } catch (err) {
-  loading.innerHTML = `<div class="container"><p>Your browser could not start WebGL, so the 3D valley is unavailable.</p><p><a class="btn" href="/archive/">Browse the archive instead</a></p></div>`;
+  loading.innerHTML = `<div class="container"><p>${t('noWebgl')}</p><p><a class="btn" href="${P}/archive/">${t('browseArchive')}</a></p></div>`;
   throw err;
 }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
@@ -534,15 +535,15 @@ for (const e of ENTITIES) {
   }
   const pin = document.createElement('button');
   pin.className = 'map-pin'; pin.type = 'button'; pin.style.setProperty('--c', e.color);
-  const badge = { water: '≈ underwater', under: '↓ underground', sky: '↑ sky' }[layer];
+  const badge = { water: '≈ ' + t('underwater'), under: '↓ ' + t('underground'), sky: '↑ ' + t('sky') }[layer];
   pin.innerHTML = `<span class="pl">${badge ? `<span class="lyr">${badge}</span>` : ''}${e.name}<span class="ko">${e.ko}</span></span>`;
-  pin.setAttribute('aria-label', `${e.name}: ${pl[2]}`);
+  pin.setAttribute('aria-label', `${e.name}: ${PLACE_NAMES[e.id] || pl[2]}`);
   pin.addEventListener('click', ev => { ev.stopPropagation(); select(e.id); });
   labelsEl.append(pin);
-  markers.push({ e, pos, anchor, layer, orb, beam, pin, place: pl[2], seed: Math.random() * 10, visible: true });
+  markers.push({ e, pos, anchor, layer, orb, beam, pin, place: PLACE_NAMES[e.id] || pl[2], seed: Math.random() * 10, visible: true });
 }
 const regionEls = REGIONS.map(([x, z, name, ko]) => {
-  const el = document.createElement('div'); el.className = 'map-region'; el.innerHTML = `${name}<small>${ko}</small>`; labelsEl.append(el);
+  const el = document.createElement('div'); el.className = 'map-region'; el.innerHTML = REGION_NAMES ? `${ko}<small>${name}</small>` : `${name}<small>${ko}</small>`; labelsEl.append(el);
   return { el, pos: new THREE.Vector3(x, ground(x, z) + 14, z) };
 });
 
@@ -605,15 +606,15 @@ function goOverview() {
   want.target.copy(OVERVIEW.target); want.r = OVERVIEW.r; want.theta = OVERVIEW.theta; want.phi = OVERVIEW.phi;
 }
 const nav = document.createElement('div');
-nav.className = 'map-panel map-nav'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'View controls');
-nav.innerHTML = `<button data-nav="rotl" title="Turn left (← key)" aria-label="Turn left">⟲</button>
-<button data-nav="north" class="compass" title="Face north" aria-label="Face north"><span>N</span></button>
-<button data-nav="rotr" title="Turn right (→ key)" aria-label="Turn right">⟳</button>
+nav.className = 'map-panel map-nav'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', t('viewControls'));
+nav.innerHTML = `<button data-nav="rotl" title="${t('turnLeft')} (←)" aria-label="${t('turnLeft')}">⟲</button>
+<button data-nav="north" class="compass" title="${t('faceNorth')}" aria-label="${t('faceNorth')}"><span>N</span></button>
+<button data-nav="rotr" title="${t('turnRight')} (→)" aria-label="${t('turnRight')}">⟳</button>
 <span class="sep"></span>
-<button data-nav="in" title="Zoom in (+ key)" aria-label="Zoom in">+</button>
-<button data-nav="out" title="Zoom out (− key)" aria-label="Zoom out">−</button>
+<button data-nav="in" title="${t('zoomIn')} (+)" aria-label="${t('zoomIn')}">+</button>
+<button data-nav="out" title="${t('zoomOut')} (−)" aria-label="${t('zoomOut')}">−</button>
 <span class="sep"></span>
-<button data-nav="home" title="Whole valley (Home key)" aria-label="Show the whole valley">⌂</button>`;
+<button data-nav="home" title="${t('wholeValley')} (Home)" aria-label="${t('wholeValley')}">⌂</button>`;
 document.querySelector('.map-ui').append(nav);
 const compassNeedle = nav.querySelector('.compass span');
 function navDo(k) {
@@ -669,8 +670,8 @@ function select(id, { fly = true } = {}) {
   }
   const e = m.e;
   const media = e.img ? `<div class="mc-media" style="background-image:url(${e.img})"></div>` : `<div class="mc-media"><div class="seal-art" style="--c:${e.color}">${e.seal}</div></div>`;
-  const tourNav = tour ? `<p class="mc-place" style="margin-top:.8rem">Journey ${tour.j.number} · Stop ${tour.i + 1} of ${tour.j.stops.length}</p><div class="mc-actions" style="margin-top:.4rem"><button class="btn" data-tour="-1" ${tour.i === 0 ? 'disabled' : ''}>← Prev</button><button class="btn btn-primary" data-tour="1">${tour.i + 1 === tour.j.stops.length ? 'Finish' : 'Next stop →'}</button></div>` : '';
-  card.innerHTML = `<button class="close" aria-label="Close">×</button>${media}<div class="mc-body"><span class="class-tag" style="--c:${e.color}">${esc(e.className)} · ${esc(e.subtype)}</span><h2>${esc(e.name)} <span class="ko" lang="ko">${esc(e.ko)}</span></h2><p class="mc-place">◆ ${esc(m.place)}</p><p class="tagline">${esc(e.tagline)}</p><p>${esc(e.summary)}</p><div class="mc-actions"><a class="btn btn-primary" href="/entries/${e.id}/">Read the entry</a></div>${tourNav}</div>`;
+  const tourNav = tour ? `<p class="mc-place" style="margin-top:.8rem">${t('journeyStop', { n: tour.j.number, i: tour.i + 1, total: tour.j.stops.length })}</p><div class="mc-actions" style="margin-top:.4rem"><button class="btn" data-tour="-1" ${tour.i === 0 ? 'disabled' : ''}>← ${t('prev')}</button><button class="btn btn-primary" data-tour="1">${tour.i + 1 === tour.j.stops.length ? t('finish') : t('nextStop') + ' →'}</button></div>` : '';
+  card.innerHTML = `<button class="close" aria-label="${t('close')}">×</button>${media}<div class="mc-body"><span class="class-tag" style="--c:${e.color}">${esc(e.className)} · ${esc(e.subtype)}</span><h2>${esc(e.name)} <span class="ko" lang="ko">${esc(e.ko)}</span></h2><p class="mc-place">◆ ${esc(m.place)}</p><p class="tagline">${esc(e.tagline)}</p><p>${esc(e.summary)}</p><div class="mc-actions"><a class="btn btn-primary" href="${P}/entries/${e.id}/">${t('readEntry')}</a></div>${tourNav}</div>`;
   card.classList.add('is-open');
   history.replaceState(null, '', `#${id}`);
 }
@@ -687,7 +688,7 @@ function showRoute(jid) {
   if (routeObj) { scene.remove(routeObj, routeSpark); routeObj.geometry.dispose(); routeObj = routeSpark = routeCurve = null; }
   const j = JOURNEYS.find(x => x.id === jid); walkBtn.disabled = !j;
   markers.forEach(m => m.pin.style.opacity = '');
-  if (!j) { routeNote.textContent = 'The route lights up across the valley; “Walk it” flies you stop to stop.'; return; }
+  if (!j) { routeNote.textContent = t('routeNote'); return; }
   const pts = j.stops.map(id => markers.find(m => m.e.id === id)).filter(Boolean).filter(m => m.layer !== 'sky').map(m => m.layer === 'surface' ? m.pos.clone().setY(m.pos.y - 4) : m.anchor.clone().setY(Math.max(ground(m.anchor.x, m.anchor.z), .5)));
   const dense = [];
   for (let i = 0; i < pts.length - 1; i++) for (let t = 0; t < 1; t += .1) { const p = pts[i].clone().lerp(pts[i + 1], t); p.y = Math.max(ground(p.x, p.z), .5) + 2.2 + Math.sin(t * Math.PI) * 4; dense.push(p); }
@@ -697,7 +698,7 @@ function showRoute(jid) {
   routeSpark = new THREE.Sprite(new THREE.SpriteMaterial({ map: orbTex, color: '#ffe2a8', blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
   routeSpark.scale.setScalar(5); scene.add(routeObj, routeSpark);
   markers.forEach(m => m.pin.style.opacity = j.stops.includes(m.e.id) ? '' : '.25');
-  routeNote.innerHTML = `${j.stops.length} stops: ${j.stops.map(id => esc(byId.get(id)?.name || id)).join(' → ')}. <a href="/journeys/${j.id}/">Read the journey</a>`;
+  routeNote.innerHTML = `${t('nStops', { n: j.stops.length })}: ${j.stops.map(id => esc(byId.get(id)?.name || id)).join(' → ')}. <a href="${P}/journeys/${j.id}/">${t('readJourney')}</a>`;
   want.target.set(0, 4, 4); want.r = 200; want.phi = .75;
 }
 routeSelect.addEventListener('change', () => { stopTour(false); showRoute(routeSelect.value); });
@@ -705,7 +706,7 @@ walkBtn.addEventListener('click', () => { const j = JOURNEYS.find(x => x.id === 
 $('#route-reset').addEventListener('click', () => { stopTour(true); routeSelect.value = ''; showRoute(''); closeCard(); goOverview(); });
 function stepTour(d) {
   tour.i += d;
-  if (tour.i >= tour.j.stops.length) { const j = tour.j; stopTour(true); card.innerHTML = `<button class="close" aria-label="Close">×</button><div class="mc-body"><p class="eyebrow">Route complete</p><h2>${esc(j.title)}</h2><p>You have walked every stop of Journey ${j.number} across the valley. The guided version tells each stop as a scene and then shows what the tradition records.</p><div class="mc-actions"><a class="btn btn-primary" href="/journeys/${j.id}/">Take the guided journey</a></div></div>`; return; }
+  if (tour.i >= tour.j.stops.length) { const j = tour.j; stopTour(true); card.innerHTML = `<button class="close" aria-label="${t('close')}">×</button><div class="mc-body"><p class="eyebrow">${t('routeComplete')}</p><h2>${esc(j.title)}</h2><p>${t('routeDone', { n: j.number })}</p><div class="mc-actions"><a class="btn btn-primary" href="${P}/journeys/${j.id}/">${t('takeJourney')}</a></div></div>`; return; }
   select(tour.j.stops[tour.i]);
 }
 function stopTour(closeCard) { tour = null; if (closeCard) card.classList.remove('is-open'); }
