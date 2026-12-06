@@ -49,3 +49,11 @@ Plates (illustrations) — OpenAI Responses API + Batch API
   py tools/plates.py refine <id> "<instruction>"  iterate on a plate in the same Responses thread
   py tools/plates.py history <id>                 see a plate's prompt/refinement chain
   Then: node build.cjs. Old art is kept in static/img/legacy/ and static/img/versions/.
+
+PUBLISHING (GitHub Pages)
+  Live site: https://shredwarrior.github.io/korean-occult-archive/
+  Every push to main rebuilds and redeploys automatically (.github/workflows/pages.yml).
+  The workflow builds with BASE=/korean-occult-archive so links work under the repo sub-path,
+  and SITE_URL for canonical/OG tags. Locally, plain `node build.cjs` still builds for the root.
+  To publish changes:  git add -A  &&  git commit -m "..."  &&  git push
+  .env, tools/batches/ and dist/ are git-ignored: never commit the API key.
