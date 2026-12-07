@@ -65,3 +65,12 @@ KOREAN VERSION (/ko/)
   (entities/<id>.json, journeys/<id>.json, classes.json, map.json for 3D-map place names).
   Only translated fields need to be present; anything missing falls back to English.
   Interface strings are written inline in build.cjs as L('English', '한국어').
+
+3D VALLEY ASSETS (Blender)
+  The map's buildings, trees, rocks, gates, bridge and props are modelled procedurally in Blender:
+    tools/blender/valley_assets.py  ->  static/models/valley-assets.json + valley-assets.bin
+  Rebuild them (Blender 5.3; the last argument is an optional contact-sheet render):
+    "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/valley_assets.py -- static/models preview.png
+  then run `node build.cjs`. static/js/valley.js loads the kit with no extra libraries.
+  View: a tilted diorama on a cut board. Drag pans, wheel zooms (the tilt lowers as you zoom in),
+  Q/E or the ⟲ ⟳ buttons turn the board in quarter steps, N puts north at the top, Home shows everything.

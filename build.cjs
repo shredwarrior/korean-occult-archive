@@ -513,12 +513,12 @@ for (const j of journeys) {
   <div class="map-labels" id="map-labels"></div>
   <div class="map-loading" id="map-loading"><div><div class="spin" lang="ko">山</div><p>${L('Raising the valley…', '계곡을 일으키는 중…')}</p></div></div>
   <div class="map-ui">
-    <div class="map-title"><p class="eyebrow">${L('Interactive · 3D', '인터랙티브 · 3D')}</p><h1>${L('The Valley of the Unseen', '보이지 않는 것들의 계곡')}</h1><p>${L('Every entry has a place. Drag to turn, scroll to zoom, right-drag to pan. Select a light to meet what lives there.', '모든 항목에는 자리가 있습니다. 끌어서 돌리고, 스크롤로 확대하고, 오른쪽 버튼으로 끌어 이동하세요. 불빛을 누르면 그곳에 사는 것을 만납니다.')}</p></div>
-    <section class="map-panel map-routes" aria-label="${L('Journey routes', '여정 경로')}"><h2>${L('Trace a journey', '여정 따라가기')}</h2><select id="route-select"><option value="">${L('Choose a journey…', '여정을 고르세요…')}</option>${journeys.map(j => `<option value="${j.id}">${j.number}. ${esc(j.title)}</option>`).join('')}</select><div class="row"><button class="btn" id="route-walk" disabled>${L('Walk it', '걸어 보기')}</button><button class="btn" id="route-reset">${L('Overview', '전체 보기')}</button></div><p class="route-note" id="route-note">${L('The route lights up across the valley; “Walk it” flies you stop to stop.', '경로가 계곡 위에 불을 밝힙니다. ‘걸어 보기’를 누르면 정거장마다 날아갑니다.')}</p></section>
+    <div class="map-title"><p class="eyebrow">${L('Interactive · 3D', '인터랙티브 · 3D')}</p><h1>${L('The Valley of the Unseen', '보이지 않는 것들의 계곡')}</h1><p>${L('The valley as a model on a board. Every entry has a place: drag to move, scroll to zoom, select a light to meet what lives there.', '판 위에 놓인 모형 계곡입니다. 모든 항목에는 자리가 있습니다. 끌어서 옮기고, 스크롤로 확대하고, 불빛을 누르면 그곳에 사는 것을 만납니다.')}</p></div>
+    <section class="map-panel map-routes" aria-label="${L('Journey routes', '여정 경로')}"><h2>${L('Trace a journey', '여정 따라가기')}</h2><select id="route-select"><option value="">${L('Choose a journey…', '여정을 고르세요…')}</option>${journeys.map(j => `<option value="${j.id}">${j.number}. ${esc(j.title)}</option>`).join('')}</select><div class="row"><button class="btn" id="route-walk" disabled>${L('Walk it', '걸어 보기')}</button><button class="btn" id="route-reset">${L('Overview', '전체 보기')}</button></div><p class="route-note" id="route-note">${L('The route lights up across the valley; “Walk it” takes you stop to stop.', '경로가 계곡 위에 불을 밝힙니다. ‘걸어 보기’를 누르면 정거장마다 날아갑니다.')}</p></section>
     <section class="map-panel map-layers" aria-label="${L('Layers', '레이어')}"><h2>${L('Classes', '분류')}</h2>${[...CLASS_ORDER, 'lore'].map(k => `<label><input type="checkbox" data-layer="${k}" checked><span class="dot" style="${cvar(k)}"></span>${esc(cls(k).name)}<span class="count">${entities.filter(e => e.class === k).length}</span></label>`).join('')}
-      <div class="map-toggles"><label><input type="checkbox" id="t-spirit" checked>${L('Spirit sight (wisps & dokkaebi fire)', '영안 (도깨비불과 혼불)')}</label><label><input type="checkbox" id="t-xray">${L('X-ray: underground &amp; underwater', '투시: 땅속과 물속')}</label><label><input type="checkbox" id="t-labels" checked>${L('Region names', '지역 이름')}</label><label><input type="checkbox" id="t-rotate">${L('Slow orbit', '천천히 회전')}</label></div></section>
+      <div class="map-toggles"><label><input type="checkbox" id="t-spirit" checked>${L('Spirit sight (wisps & dokkaebi fire)', '영안 (도깨비불과 혼불)')}</label><label><input type="checkbox" id="t-xray">${L('X-ray: underground &amp; underwater', '투시: 땅속과 물속')}</label><label><input type="checkbox" id="t-labels" checked>${L('Region names', '지역 이름')}</label><label><input type="checkbox" id="t-tilt" checked>${L('Miniature lens (tilt-shift)', '미니어처 렌즈 (틸트 시프트)')}</label></div></section>
     <article class="map-panel map-card" id="map-card" aria-live="polite"></article>
-    <div class="map-hint">${L('Drag to turn · scroll or +/− to zoom · double-click to centre · right-drag to pan', '끌어서 회전 · 스크롤 또는 +/−로 확대 · 더블클릭으로 중앙 · 오른쪽 끌기로 이동')}</div>
+    <div class="map-hint">${L('Drag to move · scroll or +/− to zoom · Q/E or ⟲ ⟳ to turn the board · double-click to centre', '끌어서 이동 · 스크롤 또는 +/−로 확대 · Q/E 또는 ⟲ ⟳로 판 돌리기 · 더블클릭으로 중앙')}</div>
   </div>
   <noscript><div class="map-fallback container"><p>${L('The 3D valley needs JavaScript and WebGL. Browse the <a href="/archive/">archive</a> instead.', '3D 계곡에는 JavaScript와 WebGL이 필요합니다. 대신 <a href="/archive/">아카이브</a>를 둘러보세요.')}</p></div></noscript>
 </div>`;
@@ -616,11 +616,12 @@ function mapModule() {
     noWebgl: L('Your browser could not start WebGL, so the 3D valley is unavailable.', '브라우저에서 WebGL을 시작할 수 없어 3D 계곡을 볼 수 없습니다.'),
     browseArchive: L('Browse the archive instead', '대신 아카이브 둘러보기'),
     underwater: L('underwater', '물속'), underground: L('underground', '땅속'), sky: L('sky', '하늘'),
-    viewControls: L('View controls', '보기 조작'), turnLeft: L('Turn left', '왼쪽으로 회전'), turnRight: L('Turn right', '오른쪽으로 회전'), faceNorth: L('Face north', '북쪽 보기'),
+    viewControls: L('View controls', '보기 조작'), turnLeft: L('Turn the board left', '판을 왼쪽으로 돌리기'), turnRight: L('Turn the board right', '판을 오른쪽으로 돌리기'), faceNorth: L('Put north at the top', '북쪽을 위로'),
+    modelsFailed: L('The valley’s models could not be loaded. Check your connection and reload.', '계곡 모형을 불러오지 못했습니다. 연결을 확인하고 새로고침하세요.'),
     zoomIn: L('Zoom in', '확대'), zoomOut: L('Zoom out', '축소'), wholeValley: L('Show the whole valley', '계곡 전체 보기'),
     journeyStop: L('Journey {n} · Stop {i} of {total}', '여정 {n} · 정거장 {i} / {total}'), prev: L('Prev', '이전'), finish: L('Finish', '마치기'), nextStop: L('Next stop', '다음 정거장'),
     close: L('Close', '닫기'), readEntry: L('Read the entry', '항목 읽기'),
-    routeNote: L('The route lights up across the valley; “Walk it” flies you stop to stop.', '경로가 계곡 위에 불을 밝힙니다. ‘걸어 보기’를 누르면 정거장마다 날아갑니다.'),
+    routeNote: L('The route lights up across the valley; “Walk it” takes you stop to stop.', '경로가 계곡 위에 불을 밝힙니다. ‘걸어 보기’를 누르면 정거장마다 날아갑니다.'),
     nStops: L('{n} stops', '정거장 {n}개'), readJourney: L('Read the journey', '여정 읽기'),
     routeComplete: L('Route complete', '경로 완주'),
     routeDone: L('You have walked every stop of Journey {n} across the valley. The guided version tells each stop as a scene and then shows what the tradition records.', '계곡을 가로질러 여정 {n}의 모든 정거장을 걸었습니다. 안내 여정에서는 정거장마다 장면을 펼친 뒤 전통이 기록한 내용을 보여 줍니다.'),
