@@ -184,7 +184,7 @@ def write_plate(i, b64):
             shutil.move(str(out), legacy)
         else:                    # later replacements: keep numbered versions
             vdir = IMG / "versions"; vdir.mkdir(exist_ok=True)
-            shutil.move(str(out), vdir / f"{i}.{int(time.time())}.webp")
+            shutil.move(str(out), vdir / f"{out.stem}.{int(time.time())}.webp")   # out.stem: no ":" (Windows reads it as a stream)
     raw = base64.b64decode(b64)
     if i.startswith("sprite:"):
         raw = chroma_key(raw)
