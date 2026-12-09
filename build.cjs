@@ -19,6 +19,11 @@ const C = p => path.join(ROOT, 'content', p);
 
 /* ------------------------------------------------------------------ config */
 const SITE = {
+  author: {
+    name: 'Aditya Shukla', ko: '아디티야 슈클라', city: 'Seoul', country: 'KR',
+    role: 'Cognitive psychology entrepreneur', roleKo: '인지심리학 기반 창업가',
+    org: 'Miirae Core', writes: { name: 'Cognition Today', url: 'https://www.cognitiontoday.com' },
+  },
   name: 'Korean Occult Archive',
   ko: '한국의 괴담과 민속',
   url: process.env.SITE_URL || 'https://example.com', // production origin for canonical/OG tags (SITE_URL env)
@@ -129,7 +134,7 @@ function ad(kind, cls2 = '') {
 /* Links to the other language are written with this marker so the /ko/ link
    rewriting below leaves them alone; it is stripped when the page is written. */
 const EN_MARK = '@@EN@@';
-function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass = '', head = '', scripts = '', image = '/img/hero.webp' }) {
+function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass = '', head = '', scripts = '', image = '/img/og.jpg' }) {
   const NAV = [['/archive/', L('Bestiary', '도감')], ['/classification/', L('Classification', '분류')], ['/journeys/', L('Journeys', '여정')], ['/map/', L('3D Valley', '3D 계곡')], ['/rites/', L('Rites & Wards', '의례와 액막이')], ['/journal/', L('Journal', '저널')]];
   const full = title ? `${title} · ${siteName()}` : `${siteName()} — ${L(SITE.ko, 'Korean Occult Archive')}`;
   const nav = NAV.map(([h, l]) => `<li><a href="${h}"${p.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a></li>`).join('');
@@ -149,7 +154,8 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <link rel="alternate" hreflang="en" href="${SITE.url}${p}"><link rel="alternate" hreflang="ko" href="${SITE.url}/ko${p}"><link rel="alternate" hreflang="x-default" href="${SITE.url}${p}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${L('en_US', 'ko_KR')}"><meta property="og:image" content="${SITE.url}${image}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1210">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta name="author" content="${SITE.author.name}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200;300;400;500&family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/site.css?v=${BUILD}">
@@ -178,7 +184,7 @@ ${body}
       <section><h2>${L('Journeys', '여정')}</h2><ul>${jLinks}</ul></section>
       <section><h2>${L('Site', '사이트')}</h2><ul><li><a href="/archive/">${L('Full archive', '전체 아카이브')}</a></li><li><a href="/map/">${L('3D Valley', '3D 계곡')}</a></li><li><a href="/sources/">${L('Sources', '출처')}</a></li><li><a href="/about/">${L('About', '소개')}</a></li><li><a href="/privacy/">${L('Privacy policy', '개인정보 처리방침')}</a></li></ul></section>
     </div>
-    <div class="site-info"><span>© ${new Date().getFullYear()} ${siteName()}. ${L('Illustrations are imagined plates, not historical artworks.', '삽화는 상상으로 그린 도판이며 역사적 미술품이 아닙니다.')}</span><span lang="${L('ko', 'en')}">${L(SITE.ko, SITE.name)}</span></div>
+    <div class="site-info"><span>© ${new Date().getFullYear()} ${siteName()} · ${L('Made by <a href="/about/#author">Aditya Shukla</a>, Seoul.', '만든 사람 <a href="/about/#author">아디티야 슈클라</a>, 서울.')} ${L('Illustrations are imagined plates, not historical artworks.', '삽화는 상상으로 그린 도판이며 역사적 미술품이 아닙니다.')}</span><span lang="${L('ko', 'en')}">${L(SITE.ko, SITE.name)}</span></div>
   </div>
 </footer>
 <script src="/js/site.js?v=${BUILD}" defer></script>
@@ -261,7 +267,16 @@ function renderPages() {
   <div class="section-head"><div><p class="eyebrow">${L('Guided journeys', '안내 여정')}</p><h2>${L('Walk a route through the tradition', '전통 속의 길을 걷다')}</h2></div><p>${L('Each journey poses one question, stages a short scene at every stop, then separates the story from the documented record.', '각 여정은 하나의 질문을 던지고, 정거장마다 짧은 장면을 펼친 뒤, 이야기와 기록된 사실을 나누어 보여 줍니다.')}</p></div>
   <div class="journey-list">${journeys.map(journeyCard).join('')}</div>
 </div></section>`;
-  page('/', shell({ path: '/', body, bodyClass: 'home' }));
+  const A = SITE.author, home = `${SITE.url}${LANG === 'ko' ? '/ko' : ''}/`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': `${home}#site`, url: home, name: siteName(), alternateName: L(SITE.ko, 'Korean Occult Archive'), description: siteDesc(), inLanguage: L('en', 'ko'), author: { '@id': `${SITE.url}/#author` }, publisher: { '@id': `${SITE.url}/#author` } },
+    { '@type': 'Person', '@id': `${SITE.url}/#author`, name: A.name, alternateName: A.ko, jobTitle: L(A.role, A.roleKo), url: `${SITE.url}/about/#author`,
+      address: { '@type': 'PostalAddress', addressLocality: A.city, addressCountry: A.country },
+      sameAs: [A.writes.url],
+      knowsAbout: ['Cognitive psychology', 'Korean folklore', 'Experimental music'] },
+    { '@type': 'Organization', name: A.org, founder: { '@id': `${SITE.url}/#author` } },
+  ] };
+  page('/', shell({ path: '/', body, bodyClass: 'home', head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>` }));
 }
 
 /* ------------------------------------------------------------- archive */
@@ -550,10 +565,12 @@ simplePage('/about/', L('About the archive', '아카이브 소개'), L('About', 
 <h2>What this is</h2><p>The Korean Occult Archive is an illustrated field guide to the supernatural in Korean folk belief, shamanic ritual, Buddhist tradition and modern legend. It is written for curious readers, writers and horror fans who want the real material behind the stories.</p>
 <h2>Three kinds of material, kept apart</h2><p><b>Tradition</b> — what oral tellings, ritual practice and published folklore records describe, written in a hedged, encyclopedic voice with sources. <b>Modern legend and media</b> — internet legends, films and dramas, labelled as such. <b>Adaptation notes and original fiction</b> — ideas for storytellers, always boxed and labelled, and one class of wholly invented beings.</p>
 <h2>About the illustrations</h2><p>Painted plates are imagined illustrations made for this archive, not historical artworks. Entries without a plate carry a procedurally drawn bujeok-style talisman unique to that entry. Neither should be taken as a traditional depiction.</p>
+<h2 id="author">Who makes it</h2><p>The archive is made by Aditya Shukla, a cognitive psychology entrepreneur based in Seoul. He founded Miirae Core and writes <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>.</p><p>His work asks what stays distinctly human in a world run on AI productivity. The occult is one place to look: it holds a culture’s oldest fears and desires in forms that are still told, feared and performed. This archive is part of that search, an attempt to unearth latent human experience and keep its value in view.</p><p>He is also an experimental musician, working with synthetic and non-human vocalisations.</p>
 <h2>Corrections</h2><p>Folklore varies by region, teller and era. If you know a variant or a better source, corrections are welcome.</p>`, `
 <h2>이곳은 무엇인가</h2><p>한국 오컬트 아카이브는 한국의 민간신앙, 무속 의례, 불교 전통, 현대 전설 속 초자연을 담은 그림 도감입니다. 이야기 뒤에 있는 실제 자료를 알고 싶은 호기심 많은 독자, 작가, 공포물 애호가를 위해 썼습니다.</p>
 <h2>세 종류의 자료를 나누어 둡니다</h2><p><b>전통</b> — 구전, 의례 관행, 출판된 민속 기록이 전하는 내용. 출처와 함께 신중한 백과사전식 문체로 씁니다. <b>현대 전설과 미디어</b> — 인터넷 괴담, 영화, 드라마. 그렇다고 밝혀 둡니다. <b>각색 노트와 창작</b> — 이야기꾼을 위한 아이디어. 언제나 상자에 넣어 표시하며, 완전히 지어낸 존재들은 별도의 분류 하나에 모았습니다.</p>
 <h2>삽화에 대하여</h2><p>채색 도판은 이 아카이브를 위해 상상해 그린 삽화이며 역사적 미술품이 아닙니다. 도판이 없는 항목에는 그 항목만의 부적풍 문양을 절차적으로 그려 넣었습니다. 어느 쪽도 전통적인 묘사로 받아들여서는 안 됩니다.</p>
+<h2 id="author">만드는 사람</h2><p>이 아카이브는 서울에서 활동하는 인지심리학 기반 창업가 아디티야 슈클라(Aditya Shukla)가 만듭니다. Miirae Core를 세웠고 <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>에 글을 씁니다.</p><p>그의 작업은 AI 생산성이 이끄는 세계에서 무엇이 여전히 인간 고유의 것으로 남는지를 묻습니다. 오컬트는 그 답을 찾을 수 있는 자리 가운데 하나입니다. 한 문화의 가장 오래된 두려움과 욕망이, 지금도 이야기되고 두려워지고 의례로 행해지는 형태로 남아 있기 때문입니다. 이 아카이브는 그 탐색의 일부이며, 드러나지 않은 인간 경험을 발굴해 그 가치를 붙잡아 두려는 시도입니다.</p><p>그는 합성 음성과 비인간 발성을 다루는 실험 음악가이기도 합니다.</p>
 <h2>바로잡기</h2><p>민속은 지역과 화자와 시대에 따라 다릅니다. 다른 이본이나 더 나은 출처를 알고 계시다면 언제든 알려 주세요.</p>`), '我');
 simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Legal', '법적 고지'), '', L(`
 <p><em>Template — review with your own legal requirements before launch.</em></p>
@@ -650,7 +667,7 @@ function mapModule() {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'img/favicon.svg'), hanMark(9, 'fav', '#e4d3ad').replace('class="fav" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('<g ', '<rect x="-6" y="-6" width="112" height="112" rx="18" fill="#0d1210"/><g '));
-let total = 0;
+let total = 0; const indexed = new Map();   // path → languages, for the sitemap
 for (const lang of LANGS) {
   setLang(lang);
   pages = [];
@@ -664,6 +681,7 @@ for (const lang of LANGS) {
     const file = p.endsWith('.html') ? path.join(OUT, pre, p) : path.join(OUT, pre, p, 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
+    if (!p.endsWith('.html') && !p.startsWith('/map-test')) indexed.set(p, [...(indexed.get(p) || []), lang]);
   }
   total += pages.length;
 }
@@ -683,5 +701,90 @@ if (BASE) {
       .replace(/(["'`])\/(img|css|js|vendor|entries|journeys|archive|classes|classification|map|rites)\//g, `$1${BASE}/$2/`);
     fs.writeFileSync(f, s);
   }
+}
+/* ------------------------------------------------------------- production files */
+{
+  const site = SITE.url.replace(/\/$/, ''), day = new Date().toISOString().slice(0, 10), w = (f, t) => fs.writeFileSync(path.join(OUT, f), t);
+  const loc = (p, lang) => `${site}${lang === 'en' ? '' : '/' + lang}${p}`;
+  w('robots.txt', `# ${SITE.name}\nUser-agent: *\nAllow: /\nDisallow: ${BASE}/map-test/\nDisallow: ${BASE}/_test/\n\nSitemap: ${site}/sitemap.xml\n`);
+  w('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    [...indexed].flatMap(([p, langs]) => langs.map(lang => `  <url><loc>${loc(p, lang)}</loc><lastmod>${day}</lastmod>` +
+      langs.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${loc(p, l)}"/>`).join('') +
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${loc(p, 'en')}"/><priority>${p === '/' ? '1.0' : p.split('/').length > 3 ? '0.6' : '0.8'}</priority></url>`)).join('\n') + '\n</urlset>\n');
+  w('site.webmanifest', JSON.stringify({
+    name: SITE.name, short_name: 'Occult Archive', description: SITE.description, lang: 'en', start_url: `${BASE}/`, scope: `${BASE}/`,
+    display: 'standalone', background_color: '#0d1210', theme_color: '#0d1210',
+    icons: [{ src: `${BASE}/img/icons/icon-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${BASE}/img/icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
+            { src: `${BASE}/img/icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: `${BASE}/img/favicon.svg`, sizes: 'any', type: 'image/svg+xml' }],
+  }, null, 2));
+  const A = SITE.author;
+  w('humans.txt', `/* TEAM */\n  Author: ${A.name} (${A.ko})\n  Role: ${A.role}; founder of ${A.org}; writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
+  w('.nojekyll', '');   // GitHub Pages: serve every file as is
+  // Apache hosts only (GitHub Pages ignores it): error page, types, compression, caching, security headers, HTTPS
+  w('.htaccess', `# ${SITE.name} — Apache configuration (ignored by GitHub Pages)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 ${BASE}/404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # HTTPS only
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # one host: drop www
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # folders without a trailing slash
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule [^/]$ %{REQUEST_URI}/ [L,R=301]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+  AddType text/javascript .js .mjs
+  AddType application/octet-stream .bin
+  AddType text/plain .txt
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml text/plain application/xml application/octet-stream
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType application/octet-stream "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # CSS/JS carry a ?v= build stamp, so they can be cached for good; pages are always revalidated
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+`);
 }
 console.log(`Built ${total} pages (${LANGS.join(' + ')}) · ${EN_ENTITIES.length} entities · ${EN_JOURNEYS.length} journeys → dist/`);
