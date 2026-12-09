@@ -547,14 +547,18 @@ try {
 
 /* ------------------------------------------- underground & underwater */
 const under = new THREE.Group(); under.visible = false; scene.add(under);
-const rockMat = new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 1, flatShading: true, transparent: true, opacity: .55, side: THREE.DoubleSide });
+/* Draw order for see-through things: effects (cave shells, glows, marker orbs, beams) are FX_ORDER and never write depth;
+   painted figures are FIGURE_ORDER, drawn after them, so no aura can sit on top of a creature, while opaque trees and land
+   (which do write depth) still hide a figure standing behind them. */
+const FX_ORDER = 1, FIGURE_ORDER = 3;
+const rockMat = new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 1, flatShading: true, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false });
 function mesh(geo, mat, x, y, z, parent = scene) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; }
 function cave(x, z, depth, r, color, mouth) {
   x *= WS; z *= WS; if (mouth) mouth = [mouth[0] * WS, mouth[1] * WS];
   const y = ground(x, z) - depth;
-  const shell = mesh(new THREE.SphereGeometry(r, 14, 10), rockMat, x, y, z, under); shell.scale.y = .62;
+  const shell = mesh(new THREE.SphereGeometry(r, 14, 10), rockMat, x, y, z, under); shell.scale.y = .62; shell.renderOrder = FX_ORDER;
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: .85, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
-  glow.position.set(x, y, z); glow.scale.setScalar(r * 3.2); under.add(glow);
+  glow.position.set(x, y, z); glow.scale.setScalar(r * 3.2); glow.renderOrder = FX_ORDER; under.add(glow);
   if (mouth) {
     const [mx, mz] = mouth, my = ground(mx, mz);
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(x, y, z), new THREE.Vector3((x + mx) / 2, (y + my) / 2 - 2, (z + mz) / 2), new THREE.Vector3(mx, my + .5, mz)]);
@@ -610,15 +614,16 @@ for (const e of ENTITIES) {
   const [x, z] = PLACES[e.id];
   const tex = loader.load(e.sprite); tex.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: .08, depthWrite: false, fog: false, toneMapped: false }));
-  const s = e.id === 'golden-pig' || e.id === 'bulgasari' ? 6.5 : 8.5;
-  sp.scale.set(s, s, 1); sp.userData.base = s; sp.renderOrder = 2; sp.center.set(.5, 0);
+  let s = e.id === 'golden-pig' || e.id === 'bulgasari' ? 6.5 : 8.5;
+  if (PLACES[e.id][3] === 'under') s = Math.min(s, (PLACES[e.id][4] || 3) + 1.9);
+  sp.scale.set(s, s, 1); sp.userData.base = s; sp.renderOrder = FIGURE_ORDER; sp.center.set(.5, 0);
   if (PLACES[e.id][3] === 'under') { sp.position.set(x, ground(x, z) - (PLACES[e.id][4] || 3) - 2.4, z); under.add(sp); }
   else { sp.position.set(x + 3.2, ground(x + 3.2, z + 1.5) + .1, z + 1.5); scene.add(sp); }
-  worldSprites.push(sp);
+  sp.userData.id = e.id; worldSprites.push(sp);
 }
 { // the toad that repays a kindness, facing the great centipede in the sea-cliff cave
   const [x, z, , , depth] = PLACES.jine, tx = loader.load(`${P}/img/sprite-jine-toad.webp`); tx.colorSpace = THREE.SRGBColorSpace;
-  const toad = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, alphaTest: .08, depthWrite: false })); toad.center.set(.5, 0); toad.scale.set(5.5, 5.5, 1);
+  const toad = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, alphaTest: .08, depthWrite: false })); toad.center.set(.5, 0); toad.scale.set(5.5, 5.5, 1); toad.renderOrder = FIGURE_ORDER;
   toad.position.set(x - 2.5, ground(x - 2.5, z + 1.5) - (depth || 3) - 2.4, z + 1.5); under.add(toad);
 }
 
@@ -636,11 +641,12 @@ for (const e of ENTITIES) {
   const anchor = layer === 'water' ? new THREE.Vector3(pos.x, 3.2, pos.z) : layer === 'under' ? new THREE.Vector3(pos.x, ground(pos.x, pos.z) + 2.4, pos.z) : pos.clone();
   const color = new THREE.Color(e.color);
   const orb = new THREE.Sprite(new THREE.SpriteMaterial({ map: orbTex, color, transparent: true, depthWrite: false, depthTest: layer === 'surface' || layer === 'sky', blending: THREE.AdditiveBlending, fog: pl[0] !== null }));
-  orb.position.copy(pos); orb.scale.setScalar(pl[0] === null ? 7 : 3.6); orb.userData.id = e.id; scene.add(orb);
+  if (layer === 'under' && e.sprite) pos.x -= Math.min(8.5, (pl[4] || 3) + 1.9) * .45 + 1.6;   // beside the figure, not in its chest
+  orb.position.copy(pos); orb.scale.setScalar(pl[0] === null ? 7 : 3.6); orb.userData.id = e.id; orb.renderOrder = FX_ORDER; scene.add(orb);
   let beam = null;
   if (layer === 'surface') {
     beam = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 6.5, 6, 1, true), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false }));
-    beam.position.set(pos.x, pos.y - 3.25, pos.z); scene.add(beam);
+    beam.position.set(pos.x, pos.y - 3.25, pos.z); beam.renderOrder = FX_ORDER; scene.add(beam);
   }
   const pin = document.createElement('button');
   pin.className = 'map-pin'; pin.type = 'button'; pin.style.setProperty('--c', e.color);
@@ -649,7 +655,8 @@ for (const e of ENTITIES) {
   pin.setAttribute('aria-label', `${e.name}: ${PLACE_NAMES[e.id] || pl[2]}`);
   pin.addEventListener('click', ev => { ev.stopPropagation(); select(e.id); });
   labelsEl.append(pin);
-  markers.push({ e, pos, anchor, layer, orb, beam, pin, place: PLACE_NAMES[e.id] || pl[2], seed: Math.random() * 10, visible: true });
+  const fig = worldSprites.find(sp => sp.userData.id === e.id && sp.parent === scene);   // a surface figure the orb must stay clear of
+  markers.push({ e, pos, anchor, layer, orb, beam, pin, fig, place: PLACE_NAMES[e.id] || pl[2], seed: Math.random() * 10, visible: true });
 }
 const regionEls = REGIONS.map(([x, z, name, ko]) => {
   const el = document.createElement('div'); el.className = 'map-region'; el.innerHTML = REGION_NAMES ? `${ko}<small>${name}</small>` : `${name}<small>${ko}</small>`; labelsEl.append(el);
@@ -951,7 +958,8 @@ function frame(now) {
     const bob = Math.sin(t * 1.6 + m.seed) * .35;
     if (m.layer === 'under') { m.orb.position.copy(xray ? m.pos : m.anchor); m.orb.scale.setScalar(xray ? 4.4 : 2.2); }
     else if (m.layer === 'water') m.orb.position.set(m.pos.x, m.pos.y + bob * .5, m.pos.z);
-    else if (m.layer === 'surface') m.orb.position.y = m.pos.y + bob;
+    else if (m.layer === 'surface') m.orb.position.y = Math.max(m.pos.y, m.fig?.visible ? m.fig.position.y + m.fig.scale.y + 1.4 : 0) + bob;   // float above the figure's head as it grows
+    if (m.beam) { const g0 = m.pos.y - 6.5, hh = m.orb.position.y - g0; m.beam.scale.y = hh / 6.5; m.beam.position.y = g0 + hh / 2; }
     m.orb.material.opacity = .75 + Math.sin(t * 2.4 + m.seed) * .25;
     if (m.layer === 'water' || (m.layer === 'under' && !xray)) proj.copy(m.anchor); else proj.copy(m.orb.position);
     proj.y += m.layer === 'sky' ? 5 : 1.4; proj.project(camera);
