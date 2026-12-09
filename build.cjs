@@ -29,11 +29,20 @@ const SITE = {
   url: process.env.SITE_URL || 'https://example.com', // production origin for canonical/OG tags (SITE_URL env)
   description: 'An illustrated field guide to Korean ghosts, gods, monsters, curses and the rites that answer them.',
   descriptionKo: '한국의 귀신, 신, 요괴, 저주, 그리고 그에 맞서는 의례를 담은 그림 도감.',
-  ads: {
-    enabled: false,               // flip to true once AdSense is approved
-    client: 'ca-pub-XXXXXXXXXXXXXXXX',
-    slots: { leaderboard: '0000000000', inContent: '0000000000', sidebar: '0000000000', footer: '0000000000' }
-  }
+  /* Google AdSense. Placeholder until approved: set ADSENSE_CLIENT (ca-pub-…) and, once ad units exist,
+     ADSENSE_SLOTS="leaderboard,inContent,sidebar,footer" slot ids. On GitHub these come from repository
+     variables (Settings → Secrets and variables → Actions → Variables); locally from the shell.
+     ADSENSE_CLIENT alone emits the base loader + ads.txt (enough for site verification / Auto ads);
+     slot ids switch the dashed placeholders to live <ins> units. */
+  ads: (() => {
+    const client = (process.env.ADSENSE_CLIENT || '').trim();
+    const ids = (process.env.ADSENSE_SLOTS || '').split(',').map(x => x.trim());
+    const slots = { leaderboard: ids[0] || '', inContent: ids[1] || '', sidebar: ids[2] || '', footer: ids[3] || '' };
+    return { client, base: /^ca-pub-\d{10,}$/.test(client), enabled: /^ca-pub-\d{10,}$/.test(client) && ids.some(Boolean), slots };
+  })(),
+  /* Google Analytics 4. Placeholder until GA_MEASUREMENT_ID (G-…) is set, same places as above.
+     IP-anonymised, no ad personalisation signals, consent mode defaults to denied for ad storage. */
+  analytics: (process.env.GA_MEASUREMENT_ID || '').trim(),
 };
 
 /* -------------------------------------------------------------- languages */
@@ -126,7 +135,7 @@ const glyph = t => `<span class="big-glyph" aria-hidden="true" lang="ko">${t}</s
 function ad(kind, cls2 = '') {
   const a = SITE.ads;
   const k = { leaderboard: 'ad-leaderboard', inContent: 'ad-in-content', sidebar: 'ad-sidebar', footer: 'ad-footer' }[kind];
-  if (a.enabled) return `<div class="ad-slot is-live ${k} ${cls2}"><ins class="adsbygoogle" style="display:block" data-ad-client="${a.client}" data-ad-slot="${a.slots[kind]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>`;
+  if (a.enabled && a.slots[kind]) return `<div class="ad-slot is-live ${k} ${cls2}"><ins class="adsbygoogle" style="display:block" data-ad-client="${a.client}" data-ad-slot="${a.slots[kind]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>`;
   return `<div class="ad-slot ${k} ${cls2}" data-ad-slot="${kind}" aria-hidden="true">${L('Advertisement', '광고')}</div>`;
 }
 
@@ -159,7 +168,9 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200;300;400;500&family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/site.css?v=${BUILD}">
-${SITE.ads.enabled ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.client}" crossorigin="anonymous"></script>` : '<!-- AdSense: set SITE.ads.enabled in build.cjs -->'}
+${SITE.ads.base ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.client}" crossorigin="anonymous"></script>` : '<!-- AdSense base code: placeholder (set ADSENSE_CLIENT=ca-pub-… at build) -->'}
+${/^G-[A-Z0-9]{4,}$/.test(SITE.analytics) ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.analytics}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','${SITE.analytics}',{anonymize_ip:true,allow_google_signals:false});</script>` : '<!-- Google Analytics 4: placeholder (set GA_MEASUREMENT_ID=G-… at build) -->'}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${head}
 </head>
@@ -719,6 +730,8 @@ if (BASE) {
   }, null, 2));
   const A = SITE.author;
   w('humans.txt', `/* TEAM */\n  Author: ${A.name} (${A.ko})\n  Role: ${A.role}; founder of ${A.org} (${A.orgUrl}); writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
+  if (SITE.ads.base) w('ads.txt', `google.com, ${SITE.ads.client.replace('ca-', '')}, DIRECT, f08c47fec0942fa0
+`);
   w('.nojekyll', '');   // GitHub Pages: serve every file as is
   // Apache hosts only (GitHub Pages ignores it): error page, types, compression, caching, security headers, HTTPS
   w('.htaccess', `# ${SITE.name} — Apache configuration (ignored by GitHub Pages)

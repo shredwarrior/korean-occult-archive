@@ -1,9 +1,10 @@
 .env
 .env.*
-tools/plates-state.json
+# tools/plates-state.json  (tracked: holds refine threads)
 tools/batches/
 tools/render-log.json
 dist/
 node_modules/
 __pycache__/
 *.pyc
+!.env.example

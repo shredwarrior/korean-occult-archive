@@ -1,0 +1,997 @@
+{
+  "changgwi": {
+    "history": [
+      {
+        "response_id": "resp_02e11aee85deb043006b101e29086487d0bbe2fa9307b665d1",
+        "note": "refine: Push the tiger slightly further into shadow so only its eyes and one shoulder show, and make the ghost's face more anguished.",
+        "at": "2026-12-02 22:35"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_02e11aee85deb043006b101e29086487d0bbe2fa9307b665d1"
+  },
+  "agwi": {
+    "history": [
+      {
+        "response_id": "resp_02d89c9511458c6e006b101ff1905087d18ff9ddeacee2a145",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_02d89c9511458c6e006b101ff1905087d18ff9ddeacee2a145"
+  },
+  "arang": {
+    "history": [
+      {
+        "response_id": "resp_0ad613aade215402006b101ff19d3487d18332579515147f3e",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0ad613aade215402006b101ff19d3487d18332579515147f3e"
+  },
+  "bulgae": {
+    "history": [
+      {
+        "response_id": "resp_0944c95b8d7657c2006b101ff31eac87d1a6f11e546f29cbfd",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0944c95b8d7657c2006b101ff31eac87d1a6f11e546f29cbfd"
+  },
+  "bulgasari": {
+    "history": [
+      {
+        "response_id": "resp_07c1026d72091c9e006b101ff3455887d19dfee40a32b35852",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_07c1026d72091c9e006b101ff3455887d19dfee40a32b35852"
+  },
+  "cheonyeo-gwisin": {
+    "history": [
+      {
+        "response_id": "resp_0e70e65347b8e0c6006b101ff4140487d18cd7212c07f3a8be",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0e70e65347b8e0c6006b101ff4140487d18cd7212c07f3a8be"
+  },
+  "dalgyal-gwisin": {
+    "history": [
+      {
+        "response_id": "resp_0d564bda61fd74d1006b102074be7887d18a565d9542f8937b",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0d564bda61fd74d1006b102074be7887d18a565d9542f8937b"
+  },
+  "dokkaebi": {
+    "history": [
+      {
+        "response_id": "resp_0718ce8789b02f30006b10207d8f5887d1a4fa58998c44f3c1",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0718ce8789b02f30006b10207d8f5887d1a4fa58998c44f3c1"
+  },
+  "dongti": {
+    "history": [
+      {
+        "response_id": "resp_0fd6f957a01144f5006b10208153d487d1a0e7c8fb7a31d1dc",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0fd6f957a01144f5006b10208153d487d1a0e7c8fb7a31d1dc"
+  },
+  "gaekgwi": {
+    "history": [
+      {
+        "response_id": "resp_021efa6141b9ca5d006b101fe8f47c87d1b4dcd3a0b026a011",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_021efa6141b9ca5d006b101fe8f47c87d1b4dcd3a0b026a011"
+  },
+  "gildal": {
+    "history": [
+      {
+        "response_id": "resp_0bf70955066805a1006b102332132487d1847dd55b6a51a830",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0bf70955066805a1006b102332132487d1847dd55b6a51a830"
+  },
+  "godok": {
+    "history": [
+      {
+        "response_id": "resp_0ada37965a99ed21006b102334dbf487d1be71c66bcbff859f",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0ada37965a99ed21006b102334dbf487d1be71c66bcbff859f"
+  },
+  "golden-pig": {
+    "history": [
+      {
+        "response_id": "resp_06b91bfdc0d0e4a1006b1023356ee087d1a6ef7d55794a5da9",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_06b91bfdc0d0e4a1006b1023356ee087d1a6ef7d55794a5da9"
+  },
+  "gumiho": {
+    "history": [
+      {
+        "response_id": "resp_08c576de7e5dc485006b1023358b8487d1b54ca3b5e32cc86f",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_08c576de7e5dc485006b1023358b8487d1b54ca3b5e32cc86f"
+  },
+  "haetae": {
+    "history": [
+      {
+        "response_id": "resp_094d3d4ce692264f006b101fe8ebcc87d1a877e51fe81d184b",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_094d3d4ce692264f006b101fe8ebcc87d1a877e51fe81d184b"
+  },
+  "human-pillar": {
+    "history": [
+      {
+        "response_id": "resp_083ab97681b70938006b101fe912f087d18fd6978f72da31f3",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_083ab97681b70938006b101fe912f087d18fd6978f72da31f3"
+  },
+  "imugi": {
+    "history": [
+      {
+        "response_id": "resp_028d2a6cde49c317006b101fe8f80887d196eda692defd7f96",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_028d2a6cde49c317006b101fe8f80887d196eda692defd7f96"
+  },
+  "jangsanbeom": {
+    "history": [
+      {
+        "response_id": "resp_022cda02a2dc0568006b101fe91e6487d1ae2bebf4cd1c8bae",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_022cda02a2dc0568006b101fe91e6487d1ae2bebf4cd1c8bae"
+  },
+  "jeoseung-saja": {
+    "history": [
+      {
+        "response_id": "resp_0cd8d5d0cadbc616006b102077efb087d1842d5e5241dbff1c",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0cd8d5d0cadbc616006b102077efb087d1842d5e5241dbff1c"
+  },
+  "jine": {
+    "history": [
+      {
+        "response_id": "resp_0ca4f64c4349686a006b10207b971887d1991b7a52aaee7f7d",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0ca4f64c4349686a006b10207b971887d1991b7a52aaee7f7d"
+  },
+  "layered-spirit": {
+    "history": [
+      {
+        "response_id": "resp_0e5799782c18561e006b10207be74c87d1be92893d6be07364",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0e5799782c18561e006b10207be74c87d1be92893d6be07364"
+  },
+  "mugo": {
+    "history": [
+      {
+        "response_id": "resp_0eedf860714fa5af006b10207e618487d18d766f1a6ac49d2b",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0eedf860714fa5af006b10207e618487d18d766f1a6ac49d2b"
+  },
+  "mul-gwisin": {
+    "history": [
+      {
+        "response_id": "resp_089d1823f7f99112006b1020894f9487d1902fd46707e21603",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_089d1823f7f99112006b1020894f9487d1902fd46707e21603"
+  },
+  "myeongdu": {
+    "history": [
+      {
+        "response_id": "resp_0ff6af60ca31641c006b1021029c7487d1b36352041808a86c",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0ff6af60ca31641c006b1021029c7487d1b36352041808a86c"
+  },
+  "sal": {
+    "history": [
+      {
+        "response_id": "resp_0cbb8f8fe5b31a0f006b10210418f487d192016262857698b4",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0cbb8f8fe5b31a0f006b10210418f487d192016262857698b4"
+  },
+  "sangmun": {
+    "history": [
+      {
+        "response_id": "resp_05ae77498a24772d006b10210792e487d19ad343c99760ac8a",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_05ae77498a24772d006b10210792e487d19ad343c99760ac8a"
+  },
+  "sansin": {
+    "history": [
+      {
+        "response_id": "resp_06959604d85a8b91006b102112121887d18d43fc5140494215",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_06959604d85a8b91006b102112121887d18d43fc5140494215"
+  },
+  "sonnim": {
+    "history": [
+      {
+        "response_id": "resp_06474002bd7bf6ed006b10211dac4087d1b51e85e055fe421c",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_06474002bd7bf6ed006b10211dac4087d1b51e85e055fe421c"
+  },
+  "yacha": {
+    "history": [
+      {
+        "response_id": "resp_01ea52b38944bea9006b102188410887d1b98b669d3901a7e8",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_01ea52b38944bea9006b102188410887d1b98b669d3901a7e8"
+  },
+  "yagwangi": {
+    "history": [
+      {
+        "response_id": "resp_08c5f64ff695d7e9006b102192818087d18daf99db23db577a",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_08c5f64ff695d7e9006b102192818087d18daf99db23db577a"
+  },
+  "yeogwi": {
+    "history": [
+      {
+        "response_id": "resp_0dee9c248d959d77006b102198156887d1884b722ec9d606d8",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0dee9c248d959d77006b102198156887d1884b722ec9d606d8"
+  },
+  "yeoksin": {
+    "history": [
+      {
+        "response_id": "resp_0023e94c77b9f4b6006b1021a7804887d19b8e8d13f8922adb",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0023e94c77b9f4b6006b1021a7804887d19b8e8d13f8922adb"
+  },
+  "yeommae": {
+    "history": [
+      {
+        "response_id": "resp_02b21c651e3398bb006b1021a957c087d1a226d3c9c1a74bf7",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_02b21c651e3398bb006b1021a957c087d1a226d3c9c1a74bf7"
+  },
+  "yeongno": {
+    "history": [
+      {
+        "response_id": "resp_04cc75eb18aebe91006b102214eb7887d180ed995c7a9f0687",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_04cc75eb18aebe91006b102214eb7887d180ed995c7a9f0687"
+  },
+  "yoseong": {
+    "history": [
+      {
+        "response_id": "resp_08e85eaa18987e9d006b10222ec89087d184d4cb1a276a1d7e",
+        "note": "initial (batch batch_6b101f945f648190815a2c93cb697e15)",
+        "at": "2026-12-02 23:01"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_08e85eaa18987e9d006b10222ec89087d184d4cb1a276a1d7e"
+  },
+  "geumjul": {
+    "history": [
+      {
+        "response_id": "resp_0d7dfa80a4b366b3006b10255b062887d19a5201bc90f95d9d",
+        "note": "initial (batch batch_6b102554e51c8190b5ed00825b69a9c9)",
+        "at": "2026-12-03 03:25"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0d7dfa80a4b366b3006b10255b062887d19a5201bc90f95d9d"
+  },
+  "bujeok": {
+    "history": [
+      {
+        "response_id": "resp_071a39569d3608ce006b1025e9f2bc87d1bd1ab10326342445",
+        "note": "initial (batch batch_6b102554e51c8190b5ed00825b69a9c9)",
+        "at": "2026-12-03 03:25"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_071a39569d3608ce006b1025e9f2bc87d1bd1ab10326342445"
+  },
+  "ssitgimgut": {
+    "history": [
+      {
+        "response_id": "resp_06f80fcbe2b783d9006b10267472a887d1ac513c0c91d4a1de",
+        "note": "initial (batch batch_6b102554e51c8190b5ed00825b69a9c9)",
+        "at": "2026-12-03 03:25"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_06f80fcbe2b783d9006b10267472a887d1ac513c0c91d4a1de"
+  },
+  "pungsu": {
+    "history": [
+      {
+        "response_id": "resp_0f417750d8d8d059006b102704043c87d19d9909ff399ca271",
+        "note": "initial (batch batch_6b102554e51c8190b5ed00825b69a9c9)",
+        "at": "2026-12-03 03:25"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0f417750d8d8d059006b102704043c87d19d9909ff399ca271"
+  },
+  "samsin": {
+    "history": [
+      {
+        "response_id": "resp_002bb120bf6d1847006b10279795c887d1bf6e27c39dc7a185",
+        "note": "initial (batch batch_6b102554e51c8190b5ed00825b69a9c9)",
+        "at": "2026-12-03 03:25"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_002bb120bf6d1847006b10279795c887d1bf6e27c39dc7a185"
+  },
+  "seongju": {
+    "history": [
+      {
+        "response_id": "resp_0a18fd46d076743f006b10282129f087d18c258fe24a56ad81",
+        "note": "initial (batch batch_6b102554e51c8190b5ed00825b69a9c9)",
+        "at": "2026-12-03 03:25"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0a18fd46d076743f006b10282129f087d18c258fe24a56ad81"
+  },
+  "bari": {
+    "history": [
+      {
+        "response_id": "resp_0a50d23c0cf71089006b1028b2b86c87d185f083aa726133fd",
+        "note": "initial (batch batch_6b102554e51c8190b5ed00825b69a9c9)",
+        "at": "2026-12-03 03:25"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0a50d23c0cf71089006b1028b2b86c87d185f083aa726133fd"
+  },
+  "sprite:arang": {
+    "history": [
+      {
+        "response_id": "resp_0061918a073942e0006b112c47fc0487d19fab7f3ed2d8208f",
+        "note": "initial (batch batch_6b112abbc7ac81909d18d118a2997caa)",
+        "at": "2026-12-03 17:48"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0061918a073942e0006b112c47fc0487d19fab7f3ed2d8208f"
+  },
+  "sprite:bulgasari": {
+    "history": [
+      {
+        "response_id": "resp_04d1d6cc3bb2caf8006b112afd79b887d1ac56d23ac1d6a505",
+        "note": "initial (batch batch_6b112abbc7ac81909d18d118a2997caa)",
+        "at": "2026-12-03 17:48"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_04d1d6cc3bb2caf8006b112afd79b887d1ac56d23ac1d6a505"
+  },
+  "sprite:changgwi": {
+    "history": [
+      {
+        "response_id": "resp_0afeeaaef0148f49006b112afd608c87d19f9ca5a74184dafb",
+        "note": "initial (batch batch_6b112abbc7ac81909d18d118a2997caa)",
+        "at": "2026-12-03 17:48"
+      },
+      {
+        "response_id": "resp_0b8f0dd51ea5bef6006b194113deac87d0854fee5cac2d9788",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:54"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0b8f0dd51ea5bef6006b194113deac87d0854fee5cac2d9788"
+  },
+  "sprite:golden-pig": {
+    "history": [
+      {
+        "response_id": "resp_0e32de4e25645fc0006b112b5bff6c87d1ae495b4a720bff13",
+        "note": "initial (batch batch_6b112abbc7ac81909d18d118a2997caa)",
+        "at": "2026-12-03 17:48"
+      },
+      {
+        "response_id": "resp_027b43454c4b5b1b006b1940b81d4087d0a3381f397114b6d0",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:53"
+      },
+      {
+        "response_id": "resp_0e1971c8a3041352006b1941a27c0887d0b138730477194056",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:56"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0e1971c8a3041352006b1941a27c0887d0b138730477194056"
+  },
+  "sprite:jangsanbeom": {
+    "history": [
+      {
+        "response_id": "resp_068c08618a9d2397006b112b5b78c087d19739c486f11bed02",
+        "note": "initial (batch batch_6b112abbc7ac81909d18d118a2997caa)",
+        "at": "2026-12-03 17:48"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_068c08618a9d2397006b112b5b78c087d19739c486f11bed02"
+  },
+  "sprite:sansin": {
+    "history": [
+      {
+        "response_id": "resp_02b6b13705f92ffe006b112bba4c1087d18d75f045e017beef",
+        "note": "initial (batch batch_6b112abbc7ac81909d18d118a2997caa)",
+        "at": "2026-12-03 17:48"
+      },
+      {
+        "response_id": "resp_0d62f8f472adadfb006b194114e1ac87d0869b6894898ccd99",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:54"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0d62f8f472adadfb006b194114e1ac87d0869b6894898ccd99"
+  },
+  "sprite:layered-spirit": {
+    "history": [
+      {
+        "response_id": "resp_0dfbd810c7db1e43006b12742f979887d1848e7574ea85e29d",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0dfbd810c7db1e43006b12742f979887d1848e7574ea85e29d"
+  },
+  "sprite:gildal": {
+    "history": [
+      {
+        "response_id": "resp_06a839b551e6a0dc006b12757bf85087d196993b8e9d5274e8",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      },
+      {
+        "response_id": "resp_04c9d5c3a6a6188f006b1940b460bc87d098b0431cd1c7c29b",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:52"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_04c9d5c3a6a6188f006b1940b460bc87d098b0431cd1c7c29b"
+  },
+  "sprite:yacha": {
+    "history": [
+      {
+        "response_id": "resp_01ba2c2a71e06b58006b12757bfb0887d1807a0716ca8b76ab",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_01ba2c2a71e06b58006b12757bfb0887d1807a0716ca8b76ab"
+  },
+  "sprite:yeogwi": {
+    "history": [
+      {
+        "response_id": "resp_098422296101ae2a006b12742fa33887d195801393c50fe05a",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_098422296101ae2a006b12742fa33887d195801393c50fe05a"
+  },
+  "sprite:yeongno": {
+    "history": [
+      {
+        "response_id": "resp_09b7a47811bc95c9006b12742fa42087d18cb62f423936189f",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      },
+      {
+        "response_id": "resp_050ec07917d12488006b1940b2848c87d0ad4ba0334b7ec2e8",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:52"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_050ec07917d12488006b1940b2848c87d0ad4ba0334b7ec2e8"
+  },
+  "sprite:dokkaebi": {
+    "history": [
+      {
+        "response_id": "resp_071289e68f684f49006b127439daf087d1a01275d2af08a7f0",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      },
+      {
+        "response_id": "resp_0fd69a5e922f27b6006b194117b22c87d08afd6b5c0ac896da",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:54"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0fd69a5e922f27b6006b194117b22c87d08afd6b5c0ac896da"
+  },
+  "sprite:myeongdu": {
+    "history": [
+      {
+        "response_id": "resp_00fc5611248c0b8d006b12743e0b2887d1b7c1812d0693a62a",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      },
+      {
+        "response_id": "resp_003830cce3e40a8e006b19410f6e5c87d083ded3f1bc2aa628",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:54"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_003830cce3e40a8e006b19410f6e5c87d083ded3f1bc2aa628"
+  },
+  "sprite:yagwangi": {
+    "history": [
+      {
+        "response_id": "resp_0f157a33ef982529006b12748a98e887d1b4440852911e378f",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0f157a33ef982529006b12748a98e887d1b4440852911e378f"
+  },
+  "sprite:dalgyal-gwisin": {
+    "history": [
+      {
+        "response_id": "resp_087f237d9d820420006b12748c4a0487d1b5f40c47dc3c2758",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_087f237d9d820420006b12748c4a0487d1b5f40c47dc3c2758"
+  },
+  "sprite:sangmun": {
+    "history": [
+      {
+        "response_id": "resp_011d2a44ddd3aae9006b127491cd1087d19595ae8959c4a9ad",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_011d2a44ddd3aae9006b127491cd1087d19595ae8959c4a9ad"
+  },
+  "sprite:sonnim": {
+    "history": [
+      {
+        "response_id": "resp_048d5325cd39860f006b127494f39887d1b0dd5464465751ad",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_048d5325cd39860f006b127494f39887d1b0dd5464465751ad"
+  },
+  "sprite:yeoksin": {
+    "history": [
+      {
+        "response_id": "resp_02e0ab3bf1739b24006b1274995f7487d1aeabcff0ae96c2be",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      },
+      {
+        "response_id": "resp_023da6ba8bcf6d5f006b19410f734087d09834d023f93c8129",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:54"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_023da6ba8bcf6d5f006b19410f734087d09834d023f93c8129"
+  },
+  "sprite:cheonyeo-gwisin": {
+    "history": [
+      {
+        "response_id": "resp_086f7f394d653393006b1274df0db087d1a8cccfc566ed4442",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_086f7f394d653393006b1274df0db087d1a8cccfc566ed4442"
+  },
+  "sprite:gaekgwi": {
+    "history": [
+      {
+        "response_id": "resp_08dda6e845d78819006b1274e1406c87d1b3c3c04217552891",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_08dda6e845d78819006b1274e1406c87d1b3c3c04217552891"
+  },
+  "sprite:gumiho": {
+    "history": [
+      {
+        "response_id": "resp_0c45dc2dd51a15c0006b1274ed877887d1b68a0ba99e5731e5",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0c45dc2dd51a15c0006b1274ed877887d1b68a0ba99e5731e5"
+  },
+  "sprite:jeoseung-saja": {
+    "history": [
+      {
+        "response_id": "resp_0bf185b07293c59a006b1274f5293c87d1bf863dbde8397069",
+        "note": "initial (batch batch_6b1273d3f9f081909f2150ffe789767f)",
+        "at": "2026-12-04 17:13"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0bf185b07293c59a006b1274f5293c87d1bf863dbde8397069"
+  },
+  "sprite:jine": {
+    "history": [
+      {
+        "response_id": "resp_02c695b4b05bb9aa006b192acb418c87d0bf901c96fa8a7271",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:19"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_02c695b4b05bb9aa006b192acb418c87d0bf901c96fa8a7271"
+  },
+  "sprite:agwi": {
+    "history": [
+      {
+        "response_id": "resp_0b3e162f979fff0a006b192acb80fc87d0a72d9d2228bf9c7b",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:19"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0b3e162f979fff0a006b192acb80fc87d0a72d9d2228bf9c7b"
+  },
+  "sprite:human-pillar": {
+    "history": [
+      {
+        "response_id": "resp_0a4a7725b301aa0b006b192acb20b887d080561ef5c580208f",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:19"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0a4a7725b301aa0b006b192acb20b887d080561ef5c580208f"
+  },
+  "sprite:bulgae": {
+    "history": [
+      {
+        "response_id": "resp_01bcc53c0ab0d13a006b192acb2a8c87d0bea806ec98e6dd89",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:19"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_01bcc53c0ab0d13a006b192acb2a8c87d0bea806ec98e6dd89"
+  },
+  "sprite:mul-gwisin": {
+    "history": [
+      {
+        "response_id": "resp_06faa47847e8520a006b192acb67a087d0bd15cdf6d6578c10",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:19"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_06faa47847e8520a006b192acb67a087d0bd15cdf6d6578c10"
+  },
+  "sprite:jine-toad": {
+    "history": [
+      {
+        "response_id": "resp_048392d1a62e337f006b192acb982087d0a68bae9da2440118",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:19"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_048392d1a62e337f006b192acb982087d0a68bae9da2440118"
+  },
+  "sprite:yeommae": {
+    "history": [
+      {
+        "response_id": "resp_0ca58f856c8c4265006b192b2b7b2887d09fe8facd78d8e9ba",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:20"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0ca58f856c8c4265006b192b2b7b2887d09fe8facd78d8e9ba"
+  },
+  "sprite:mugo": {
+    "history": [
+      {
+        "response_id": "resp_0a712fd750924498006b192b296ccc87d08f6d317297f08d23",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:20"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0a712fd750924498006b192b296ccc87d08f6d317297f08d23"
+  },
+  "sprite:sal": {
+    "history": [
+      {
+        "response_id": "resp_05d2416185b8beed006b192b2e076487d090451f3f2ed7cf97",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:21"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_05d2416185b8beed006b192b2e076487d090451f3f2ed7cf97"
+  },
+  "sprite:haetae": {
+    "history": [
+      {
+        "response_id": "resp_04cd3d6f9c317152006b192b2f35d087d095839d0893ace4bc",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:21"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_04cd3d6f9c317152006b192b2f35d087d095839d0893ace4bc"
+  },
+  "sprite:dongti": {
+    "history": [
+      {
+        "response_id": "resp_014423b16f4fab3a006b192b2da0a087d08ea20918850b5a63",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:21"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_014423b16f4fab3a006b192b2da0a087d08ea20918850b5a63"
+  },
+  "sprite:godok": {
+    "history": [
+      {
+        "response_id": "resp_0291f48a8db68a15006b192b2cfaa887d0ba21e2b060cf473f",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:21"
+      },
+      {
+        "response_id": "resp_073ba42f6542ad38006b192bb53cdc87d092636c6970a9c531",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 19:23"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_073ba42f6542ad38006b192bb53cdc87d092636c6970a9c531"
+  },
+  "sprite:pungsu": {
+    "history": [
+      {
+        "response_id": "resp_0719db0156a0417f006b194053245887d0aba9702e4cb4fa87",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:51"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0719db0156a0417f006b194053245887d0aba9702e4cb4fa87"
+  },
+  "sprite:bujeok": {
+    "history": [
+      {
+        "response_id": "resp_05fcb829c1715c90006b1940532b4887d086338d156cdfc2fc",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:51"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_05fcb829c1715c90006b1940532b4887d086338d156cdfc2fc"
+  },
+  "sprite:imugi": {
+    "history": [
+      {
+        "response_id": "resp_0b18a079eb6069ea006b194053431087d09ba0e34585d866ef",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:51"
+      },
+      {
+        "response_id": "resp_03bc4ea366b5a69a006b1941a270c087d0969a6766aa94f22d",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:56"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_03bc4ea366b5a69a006b1941a270c087d0969a6766aa94f22d"
+  },
+  "sprite:geumjul": {
+    "history": [
+      {
+        "response_id": "resp_066e1d071cf93eb5006b194053549887d0935eec57c63bde99",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:51"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_066e1d071cf93eb5006b194053549887d0935eec57c63bde99"
+  },
+  "sprite:bari": {
+    "history": [
+      {
+        "response_id": "resp_0d0b6c517d77e583006b194053592c87d09cf2f28b9add42bc",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:51"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0d0b6c517d77e583006b194053592c87d09cf2f28b9add42bc"
+  },
+  "sprite:samsin": {
+    "history": [
+      {
+        "response_id": "resp_088fc6a0c63ad086006b194055266487d0823f38f45b59dbee",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:51"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_088fc6a0c63ad086006b194055266487d0823f38f45b59dbee"
+  },
+  "sprite:yoseong": {
+    "history": [
+      {
+        "response_id": "resp_0c6454943469d28a006b1940b1b8fc87d0bdb06e706474211e",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:52"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0c6454943469d28a006b1940b1b8fc87d0bdb06e706474211e"
+  },
+  "sprite:ssitgimgut": {
+    "history": [
+      {
+        "response_id": "resp_0929a71122800a59006b1940b1573487d084704d1adb1ab684",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:52"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_0929a71122800a59006b1940b1573487d084704d1adb1ab684"
+  },
+  "sprite:seongju": {
+    "history": [
+      {
+        "response_id": "resp_04040fec24b0f115006b1940b1940487d0b4c3fbf7f3b8cc72",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:52"
+      },
+      {
+        "response_id": "resp_06d9fc54f7a92be3006b1941a26fdc87d097962b891c743445",
+        "note": "figure from sprite-prompts.json",
+        "at": "2026-12-09 20:56"
+      }
+    ],
+    "status": "ok",
+    "response_id": "resp_06d9fc54f7a92be3006b1941a26fdc87d097962b891c743445"
+  }
+}

@@ -1,4 +1,4 @@
-Korean Occult Archive — v2
+Korean Occult Archive — v3
 ===========================
 
 Run locally
@@ -105,3 +105,33 @@ KOREAN VERSION (/ko/)
             waits for the first frame, pins the fire-dog eclipse clear, prints fps and console errors.
             View js gets K = { want, cur, target, camera, PLACES, WS, select, snap }; return a value to print it,
             set K.noSnap = true to leave the camera moving. The screenshot is taken before the fps sample.
+
+ASSET PIPELINE (for anyone experimenting)
+  Requirements: Node 20+ (site build, terrain bake, captures), Python 3.11+ with
+  `pip install -r requirements.txt` (image tools), Blender 4+ (creature models, optional),
+  Microsoft Edge or Chrome (captures, icons). Copy .env.example to .env and add an OpenAI key
+  only if you want to generate new art; everything else runs without one.
+
+  What                  Script                               Output
+  Plates/sprites/figs   py tools/plates.py …                 static/img/plates, sprites, figures
+                        (state in tools/plates-state.json keeps each plate's Responses thread for `refine`)
+  Ground textures       py tools/textures.py [--only-post]   static/textures/*.webp (+ normal maps)
+  Terrain mesh          node tools/bake_terrain.mjs [step]   static/models/terrain.json + terrain.bin
+                        (heights, colours and splat weights sampled from valley.js; rerun after editing it)
+  Creature models       blender -b --factory-startup -P tools/blender/creatures.py -- static/models
+  Valley props          tools/blender/valley_assets.py (Blender), tools/scene_test/props_gen.py → props.sculta
+                        → props.glb (Sculta) → node tools/scene_test/glb2kit.cjs … static/models/test-assets
+  Brand raster assets   py tools/brand_assets.py             favicon.ico, img/icons/*, img/og.jpg (build first)
+  Screenshots           node tools/scene_test/cdp_shot.mjs out.png <url> [js] [ms]
+                        env CDP_W, CDP_H, CDP_MOBILE=1, CDP_FULL=1 (full page)
+
+  Ignored on purpose: .env, dist/, tools/batches/ (≈70 MB of raw Batch API results; regenerate with
+  plates.py submit/collect), tools/render-log.json.
+
+ADS AND ANALYTICS (placeholders until IDs are set)
+  Build-time environment variables; on GitHub set them as repository variables
+  (Settings → Secrets and variables → Actions → Variables) and the Pages workflow passes them in.
+    ADSENSE_CLIENT=ca-pub-…        AdSense base loader in every <head> + /ads.txt (site verification, Auto ads)
+    ADSENSE_SLOTS=a,b,c,d          leaderboard,inContent,sidebar,footer unit ids: dashed slots become live units
+    GA_MEASUREMENT_ID=G-…          Google Analytics 4 (IP-anonymised, ad storage denied by default)
+  Unset = HTML comments only, no third-party requests. Review /privacy/ before switching either on.
