@@ -22,7 +22,7 @@ const SITE = {
   author: {
     name: 'Aditya Shukla', ko: '아디티야 슈클라', city: 'Seoul', country: 'KR',
     role: 'Cognitive psychology entrepreneur', roleKo: '인지심리학 기반 창업가',
-    org: 'Miirae Core', writes: { name: 'Cognition Today', url: 'https://www.cognitiontoday.com' },
+    org: 'Miirae Core', orgUrl: 'https://miiraecore.com', writes: { name: 'Cognition Today', url: 'https://www.cognitiontoday.com' },
   },
   name: 'Korean Occult Archive',
   ko: '한국의 괴담과 민속',
@@ -272,9 +272,9 @@ function renderPages() {
     { '@type': 'WebSite', '@id': `${home}#site`, url: home, name: siteName(), alternateName: L(SITE.ko, 'Korean Occult Archive'), description: siteDesc(), inLanguage: L('en', 'ko'), author: { '@id': `${SITE.url}/#author` }, publisher: { '@id': `${SITE.url}/#author` } },
     { '@type': 'Person', '@id': `${SITE.url}/#author`, name: A.name, alternateName: A.ko, jobTitle: L(A.role, A.roleKo), url: `${SITE.url}/about/#author`,
       address: { '@type': 'PostalAddress', addressLocality: A.city, addressCountry: A.country },
-      sameAs: [A.writes.url],
+      sameAs: [A.writes.url, A.orgUrl],
       knowsAbout: ['Cognitive psychology', 'Korean folklore', 'Experimental music'] },
-    { '@type': 'Organization', name: A.org, founder: { '@id': `${SITE.url}/#author` } },
+    { '@type': 'Organization', name: A.org, url: A.orgUrl, founder: { '@id': `${SITE.url}/#author` } },
   ] };
   page('/', shell({ path: '/', body, bodyClass: 'home', head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>` }));
 }
@@ -565,12 +565,12 @@ simplePage('/about/', L('About the archive', '아카이브 소개'), L('About', 
 <h2>What this is</h2><p>The Korean Occult Archive is an illustrated field guide to the supernatural in Korean folk belief, shamanic ritual, Buddhist tradition and modern legend. It is written for curious readers, writers and horror fans who want the real material behind the stories.</p>
 <h2>Three kinds of material, kept apart</h2><p><b>Tradition</b> — what oral tellings, ritual practice and published folklore records describe, written in a hedged, encyclopedic voice with sources. <b>Modern legend and media</b> — internet legends, films and dramas, labelled as such. <b>Adaptation notes and original fiction</b> — ideas for storytellers, always boxed and labelled, and one class of wholly invented beings.</p>
 <h2>About the illustrations</h2><p>Painted plates are imagined illustrations made for this archive, not historical artworks. Entries without a plate carry a procedurally drawn bujeok-style talisman unique to that entry. Neither should be taken as a traditional depiction.</p>
-<h2 id="author">Who makes it</h2><p>The archive is made by Aditya Shukla, a cognitive psychology entrepreneur based in Seoul. He founded Miirae Core and writes <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>.</p><p>His work asks what stays distinctly human in a world run on AI productivity. The occult is one place to look: it holds a culture’s oldest fears and desires in forms that are still told, feared and performed. This archive is part of that search, an attempt to unearth latent human experience and keep its value in view.</p><p>He is also an experimental musician, working with synthetic and non-human vocalisations.</p>
+<h2 id="author">Who makes it</h2><p>The archive is made by Aditya Shukla, a cognitive psychology entrepreneur based in Seoul. He founded <a href="https://miiraecore.com">Miirae Core</a> and writes <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>.</p><p>His work asks what stays distinctly human in a world run on AI productivity. The occult is one place to look: it holds a culture’s oldest fears and desires in forms that are still told, feared and performed. This archive is part of that search, an attempt to unearth latent human experience and keep its value in view.</p><p>He is also an experimental musician, working with synthetic and non-human vocalisations.</p>
 <h2>Corrections</h2><p>Folklore varies by region, teller and era. If you know a variant or a better source, corrections are welcome.</p>`, `
 <h2>이곳은 무엇인가</h2><p>한국 오컬트 아카이브는 한국의 민간신앙, 무속 의례, 불교 전통, 현대 전설 속 초자연을 담은 그림 도감입니다. 이야기 뒤에 있는 실제 자료를 알고 싶은 호기심 많은 독자, 작가, 공포물 애호가를 위해 썼습니다.</p>
 <h2>세 종류의 자료를 나누어 둡니다</h2><p><b>전통</b> — 구전, 의례 관행, 출판된 민속 기록이 전하는 내용. 출처와 함께 신중한 백과사전식 문체로 씁니다. <b>현대 전설과 미디어</b> — 인터넷 괴담, 영화, 드라마. 그렇다고 밝혀 둡니다. <b>각색 노트와 창작</b> — 이야기꾼을 위한 아이디어. 언제나 상자에 넣어 표시하며, 완전히 지어낸 존재들은 별도의 분류 하나에 모았습니다.</p>
 <h2>삽화에 대하여</h2><p>채색 도판은 이 아카이브를 위해 상상해 그린 삽화이며 역사적 미술품이 아닙니다. 도판이 없는 항목에는 그 항목만의 부적풍 문양을 절차적으로 그려 넣었습니다. 어느 쪽도 전통적인 묘사로 받아들여서는 안 됩니다.</p>
-<h2 id="author">만드는 사람</h2><p>이 아카이브는 서울에서 활동하는 인지심리학 기반 창업가 아디티야 슈클라(Aditya Shukla)가 만듭니다. Miirae Core를 세웠고 <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>에 글을 씁니다.</p><p>그의 작업은 AI 생산성이 이끄는 세계에서 무엇이 여전히 인간 고유의 것으로 남는지를 묻습니다. 오컬트는 그 답을 찾을 수 있는 자리 가운데 하나입니다. 한 문화의 가장 오래된 두려움과 욕망이, 지금도 이야기되고 두려워지고 의례로 행해지는 형태로 남아 있기 때문입니다. 이 아카이브는 그 탐색의 일부이며, 드러나지 않은 인간 경험을 발굴해 그 가치를 붙잡아 두려는 시도입니다.</p><p>그는 합성 음성과 비인간 발성을 다루는 실험 음악가이기도 합니다.</p>
+<h2 id="author">만드는 사람</h2><p>이 아카이브는 서울에서 활동하는 인지심리학 기반 창업가 아디티야 슈클라(Aditya Shukla)가 만듭니다. <a href="https://miiraecore.com">Miirae Core</a>를 세웠고 <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>에 글을 씁니다.</p><p>그의 작업은 AI 생산성이 이끄는 세계에서 무엇이 여전히 인간 고유의 것으로 남는지를 묻습니다. 오컬트는 그 답을 찾을 수 있는 자리 가운데 하나입니다. 한 문화의 가장 오래된 두려움과 욕망이, 지금도 이야기되고 두려워지고 의례로 행해지는 형태로 남아 있기 때문입니다. 이 아카이브는 그 탐색의 일부이며, 드러나지 않은 인간 경험을 발굴해 그 가치를 붙잡아 두려는 시도입니다.</p><p>그는 합성 음성과 비인간 발성을 다루는 실험 음악가이기도 합니다.</p>
 <h2>바로잡기</h2><p>민속은 지역과 화자와 시대에 따라 다릅니다. 다른 이본이나 더 나은 출처를 알고 계시다면 언제든 알려 주세요.</p>`), '我');
 simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Legal', '법적 고지'), '', L(`
 <p><em>Template — review with your own legal requirements before launch.</em></p>
@@ -718,7 +718,7 @@ if (BASE) {
             { src: `${BASE}/img/icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: `${BASE}/img/favicon.svg`, sizes: 'any', type: 'image/svg+xml' }],
   }, null, 2));
   const A = SITE.author;
-  w('humans.txt', `/* TEAM */\n  Author: ${A.name} (${A.ko})\n  Role: ${A.role}; founder of ${A.org}; writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
+  w('humans.txt', `/* TEAM */\n  Author: ${A.name} (${A.ko})\n  Role: ${A.role}; founder of ${A.org} (${A.orgUrl}); writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
   w('.nojekyll', '');   // GitHub Pages: serve every file as is
   // Apache hosts only (GitHub Pages ignores it): error page, types, compression, caching, security headers, HTTPS
   w('.htaccess', `# ${SITE.name} — Apache configuration (ignored by GitHub Pages)
