@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Valley: current vs scene test</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07090d; color: #d9d2c3; font: 14px/1.4 system-ui, sans-serif; }
+  header { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-bottom: 1px solid #2a2a2a; flex-wrap: wrap; }
+  header b { margin-right: .6rem; } button { background: #1b1d22; color: inherit; border: 1px solid #3a3c44; border-radius: 6px; padding: .3rem .7rem; cursor: pointer; }
+  button[aria-pressed=true] { background: #b8892f; color: #111; border-color: #b8892f; } label { margin-left: auto; }
+  main { display: grid; grid-template-columns: 1fr 1fr; height: calc(100% - 46px); }
+  main.one { grid-template-columns: 1fr; } main.one figure.hide { display: none; }
+  figure { margin: 0; position: relative; border-right: 1px solid #2a2a2a; } figure:last-child { border: 0; }
+  figcaption { position: absolute; z-index: 2; top: .5rem; left: .6rem; background: #000a; padding: .2rem .55rem; border-radius: 4px; pointer-events: none; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style></head><body>
+<header><b>Valley comparison</b>
+  <span id="views"></span>
+  <label><input type="checkbox" id="ui"> show map UI</label>
+  <button id="solo">A / B toggle</button>
+</header>
+<main id="m">
+  <figure id="fa"><figcaption>A · current /map/</figcaption><iframe id="a"></iframe></figure>
+  <figure id="fb"><figcaption>B · scene test /map-test/</figcaption><iframe id="b"></iframe></figure>
+</main>
+<script>
+  const VIEWS = [['Whole valley', ''], ['Village square', 'sonnim'], ['Head house', 'seongju'], ['Forge', 'bulgasari'], ['West woods', 'yeommae'], ['Temple gate', 'yacha'], ['Summit', 'sansin'], ['Crossroads tree', 'cheonyeo-gwisin']];
+  const a = document.getElementById('a'), b = document.getElementById('b'), ui = document.getElementById('ui');
+  const hide = f => { try { const d = f.contentDocument; if (!d || d.getElementById('cmp-hide')) return; const s = d.createElement('style'); s.id = 'cmp-hide'; s.textContent = '.map-ui,#map-labels,.site-header,body>header,footer{display:none!important}.map-wrap,#map-canvas{inset:0!important;top:0!important;height:100vh!important}'; d.head.append(s); } catch {} };
+  const apply = () => [a, b].forEach(f => { try { const s = f.contentDocument.getElementById('cmp-hide'); if (ui.checked) s?.remove(); else hide(f); } catch {} });
+  [a, b].forEach(f => f.addEventListener('load', () => { apply(); setTimeout(apply, 800); }));
+  ui.onchange = apply;
+  let n = 0; const go = id => { n++; a.src = `/map/?c=${n}#${id}`; b.src = `/map-test/?c=${n}#${id}`; document.querySelectorAll('#views button').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === id)); };
+  document.getElementById('views').append(...VIEWS.map(([l, id]) => { const x = document.createElement('button'); x.textContent = l; x.dataset.id = id; x.onclick = () => go(id); return x; }));
+  let solo = 0; document.getElementById('solo').onclick = () => { solo = (solo + 1) % 3; m.className = solo ? 'one' : ''; fa.classList.toggle('hide', solo === 2); fb.classList.toggle('hide', solo === 1); };
+  go(new URLSearchParams(location.search).get('v') ?? '');
+</script></body></html>

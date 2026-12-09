@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style></head>
+<body><iframe id="f"></iframe>
+<script>
+  // shot.html?src=/map-test/#sonnim  — the map full-frame with its UI hidden, for headless screenshots
+  const f = document.getElementById('f');
+  f.addEventListener('load', () => { const d = f.contentDocument, s = d.createElement('style');
+    s.textContent = '.map-ui,#map-labels,.site-header,body>header,footer{display:none!important}.map-wrap,#map-canvas{inset:0!important;top:0!important;height:100vh!important}'; d.head.append(s); });
+  f.src = new URLSearchParams(location.search).get('src') || '/map/';
+</script></body></html>
