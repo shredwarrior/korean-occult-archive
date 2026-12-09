@@ -25,7 +25,7 @@ PAL = {
     'thatch': '#a08652', 'thatch_d': '#7b6540', 'rope': '#b09a62',
     'red': '#9a2e22', 'red_d': '#6e1f18', 'green': '#3f7a63', 'blue': '#2f5d7a', 'gold': '#c49a3c',
     'black': '#141414', 'iron': '#2c2c2e', 'white': '#e6e1d4', 'paper_d': '#3b342a',
-    'bark': '#57402f', 'bark_d': '#3c2c21', 'needle': '#2d4a33', 'needle_l': '#3d5c3b', 'leaf': '#33472e', 'leaf_l': '#45603a',
+    'bark': '#57402f', 'bark_d': '#3c2c21', 'needle': '#2d4a33', 'needle_l': '#3d5c3b', 'leaf': '#33472e', 'leaf_l': '#45603a', 'oak': '#3b5230', 'oak_l': '#56703c', 'maple_r': '#a8402a', 'maple_o': '#c8702e', 'ginkgo': '#d2ad3a', 'ginkgo_l': '#e6c65a', 'bark_g': '#6b6258',
     'grass': '#4f6640', 'earth': '#5b4834', 'reed': '#86834f', 'reed_d': '#5f5d38',
     'cloth_r': '#c8402e', 'cloth_w': '#e8e4d8', 'cloth_b': '#3c6fb0', 'cloth_y': '#e0b54e',
     'gate_dark': '#1e0c0e', 'gate_dark2': '#3a1114',
@@ -414,6 +414,12 @@ def build_nature():
         asset(f'pine{v}')
         pine(v)
     asset('bigtree'); big_tree()
+    for v in range(2):
+        asset(f'broad{v}'); broad_tree(v)
+    asset('maple'); maple_tree()
+    asset('ginkgo'); ginkgo_tree()
+    for v in range(2):
+        asset(f'dead{v}'); dead_tree(v)
     for v in range(3):
         asset(f'rock{v}')
         o = ico('stone', 1.0, (0, 0, .25), sub=2, scale=(1.2 + v * .2, 1.0, .75 - v * .1))
@@ -475,6 +481,54 @@ def pine(v):
         else:
             c = p + Vector((0, 0, .3))
         o = ico('needle' if rnd.random() > .4 else 'needle_l', rad, tuple(c), sub=1, scale=(1.25, 1.1, .42)); displace(o, .45, size=.35)
+
+
+def broad_tree(v):
+    """Oak / zelkova of the lower slopes: a short forked trunk under a rounded, lumpy crown."""
+    rnd = random.Random(70 + v)
+    path = trunk_path([3.2, 2.6][v], [.4, -.5][v], .18, v * 3.0)
+    tube('bark', path, .3, .14, seg=7)
+    for a in range(3):
+        ang = a * 2.1 + v
+        tube('bark_d', [path[5], path[5] + Vector((math.cos(ang) * .9, math.sin(ang) * .9, .9))], .14, .06, seg=5)
+    top = path[-1]
+    for i in range(6 + v * 2):
+        ang = rnd.uniform(0, 6.28); r = rnd.uniform(.4, 1.3)
+        o = ico('oak' if i % 3 else 'oak_l', rnd.uniform(1.0, 1.5), (top.x + math.cos(ang) * r, top.y + math.sin(ang) * r, top.z + rnd.uniform(-.2, 1.0)), sub=1, scale=(1, 1, .8))
+        displace(o, .4, size=.4, seed=i + v * 10)
+
+
+def maple_tree():
+    """Danpung: an autumn maple, a spreading open crown in reds and orange."""
+    rnd = random.Random(91)
+    path = trunk_path(3.0, .6, .2, 5.0)
+    tube('bark_d', path, .22, .1, seg=6)
+    for i in range(9):
+        ang = i * .7; r = .5 + (i % 3) * .5
+        o = ico('maple_r' if i % 2 else 'maple_o', .75 + rnd.uniform(0, .35), (path[-1].x + math.cos(ang) * r, path[-1].y + math.sin(ang) * r, path[-1].z - .4 + (i % 3) * .45), sub=1, scale=(1.2, 1.2, .6))
+        displace(o, .3, size=.3, seed=i)
+
+
+def ginkgo_tree():
+    """Eunhaeng: an upright ginkgo, a tall narrow crown of gold."""
+    path = trunk_path(5.2, .1, .08, 2.0)
+    tube('bark_g', path, .28, .1, seg=7)
+    for i in range(7):
+        t = .35 + i * .1; p = path[min(8, int(t * 8))]; rad = 1.25 * (1 - i / 9)
+        o = ico('ginkgo' if i % 2 else 'ginkgo_l', rad, (p.x + math.sin(i * 2.4) * .3, p.y + math.cos(i * 2.4) * .3, p.z + .6), sub=1, scale=(1, 1, .7))
+        displace(o, .25, size=.3, seed=i + 40)
+
+
+def dead_tree(v):
+    """A bare, crooked dead tree: the road to Jeoseung, the grave hill, the woods where things go wrong."""
+    rnd = random.Random(120 + v)
+    path = trunk_path([4.2, 3.4][v], [1.2, -.9][v], .35, v * 4.0 + 1)
+    tube('bark_g', path, .24, .05, seg=6)
+    for i in range(5 + v):
+        p = path[rnd.randint(3, 7)]; ang = rnd.uniform(0, 6.28); L = rnd.uniform(.9, 1.8)
+        mid = p + Vector((math.cos(ang) * L * .5, math.sin(ang) * L * .5, L * .35))
+        end = mid + Vector((math.cos(ang + rnd.uniform(-.6, .6)) * L * .6, math.sin(ang + .4) * L * .6, L * .5))
+        tube('bark_g', [p, mid, end], .08, .02, seg=4)
 
 
 def big_tree():

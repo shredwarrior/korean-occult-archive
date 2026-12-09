@@ -72,5 +72,8 @@ KOREAN VERSION (/ko/)
   Rebuild them (Blender 5.3; the last argument is an optional contact-sheet render):
     "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/valley_assets.py -- static/models preview.png
   then run `node build.cjs`. static/js/valley.js loads the kit with no extra libraries.
-  View: a diorama on a cut board. Drag turns and tilts it, right-drag (or shift-drag) pans, the wheel zooms
+  View: a diorama on a cut board. Drag turns and tilts it, right-drag (or shift-drag) pans, the wheel zooms toward the pointer
   (the default tilt lowers as you zoom in), Q/E or ⟲ ⟳ turn it in quarter steps, N resets north and tilt, Home shows everything.
+  Click empty land to centre it (double-click also zooms in). X toggles x-ray; x-ray switched on by picking an underground or
+  water creature switches itself off when the card closes. The world is laid out in design units spread by WS (valley.js):
+  use placeD()/lamp() with design coordinates. New map figures: content/sprite-prompts.json, then py tools/plates.py figures [ids].

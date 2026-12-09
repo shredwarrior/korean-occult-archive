@@ -518,11 +518,15 @@ for (const j of journeys) {
     <section class="map-panel map-layers" aria-label="${L('Layers', '레이어')}"><h2>${L('Classes', '분류')}</h2>${[...CLASS_ORDER, 'lore'].map(k => `<label><input type="checkbox" data-layer="${k}" checked><span class="dot" style="${cvar(k)}"></span>${esc(cls(k).name)}<span class="count">${entities.filter(e => e.class === k).length}</span></label>`).join('')}
       <div class="map-toggles"><label><input type="checkbox" id="t-spirit" checked>${L('Spirit sight (wisps & dokkaebi fire)', '영안 (도깨비불과 혼불)')}</label><label><input type="checkbox" id="t-xray">${L('X-ray: underground &amp; underwater', '투시: 땅속과 물속')}</label><label><input type="checkbox" id="t-labels" checked>${L('Region names', '지역 이름')}</label><label><input type="checkbox" id="t-tilt" checked>${L('Miniature lens (tilt-shift)', '미니어처 렌즈 (틸트 시프트)')}</label></div></section>
     <article class="map-panel map-card" id="map-card" aria-live="polite"></article>
-    <div class="map-hint">${L('Drag to turn and tilt · right-drag or shift-drag to move · scroll or +/− to zoom · double-click to centre', '끌어서 회전·기울이기 · 오른쪽/Shift 끌기로 이동 · 스크롤 또는 +/−로 확대 · 더블클릭으로 중앙')}</div>
+    <div class="map-hint">${L('Drag to turn and tilt · right-drag or shift-drag to move · click the land to centre it · X for x-ray · scroll or +/− to zoom · double-click to centre', '끌어서 회전·기울이기 · 오른쪽/Shift 끌기로 이동 · 스크롤 또는 +/−로 확대 · 더블클릭으로 중앙')}</div>
   </div>
   <noscript><div class="map-fallback container"><p>${L('The 3D valley needs JavaScript and WebGL. Browse the <a href="/archive/">archive</a> instead.', '3D 계곡에는 JavaScript와 WebGL이 필요합니다. 대신 <a href="/archive/">아카이브</a>를 둘러보세요.')}</p></div></noscript>
 </div>`;
   page('/map/', shell({ title: L('The Valley of the Unseen (3D map)', '보이지 않는 것들의 계곡 (3D 지도)'), path: '/map/', description: L('An interactive 3D valley placing every Korean folklore entry in its landscape.', '한국 민속의 모든 항목을 제자리에 놓은 인터랙티브 3D 계곡.'), body, bodyClass: 'map-mode', scripts: `<script>window.KOA_LANG=${JSON.stringify(LANG)}</script><script type="module" src="/js/valley.js?v=${BUILD}"></script>` }));
+  // local-only experiment (never built in CI): the same valley plus tools/scene_test props and SVG art
+  if (LANG === 'en' && !process.env.CI && fs.existsSync(path.join(ROOT, 'static/models/test-assets.json')))
+    page('/map-test/', shell({ title: 'The Valley of the Unseen (scene test)', path: '/map-test/', description: 'Local scene experiment.', body, bodyClass: 'map-mode', scripts: `<script>window.KOA_LANG='en';window.KOA_TEST=1</script><script type="module" src="/js/valley.js?v=${BUILD}"></script>` }));
+  if (LANG === 'en' && !process.env.CI && fs.existsSync(path.join(ROOT, 'tools/scene_test/compare.html'))) { fs.mkdirSync(path.join(OUT, '_test'), { recursive: true }); for (const f of ['compare.html', 'shot.html']) fs.copyFileSync(path.join(ROOT, 'tools/scene_test', f), path.join(OUT, '_test', f)); }
 }
 
 /* ------------------------------------------------------- simple pages */
@@ -617,6 +621,8 @@ function mapModule() {
     browseArchive: L('Browse the archive instead', '대신 아카이브 둘러보기'),
     underwater: L('underwater', '물속'), underground: L('underground', '땅속'), sky: L('sky', '하늘'),
     viewControls: L('View controls', '보기 조작'), turnLeft: L('Turn the board left', '판을 왼쪽으로 돌리기'), turnRight: L('Turn the board right', '판을 오른쪽으로 돌리기'), faceNorth: L('Put north at the top', '북쪽을 위로'),
+    xrayOn: L('Show below ground (X)', '땅속 보기 (X)'),
+    xrayOff: L('Hide below ground (X)', '땅속 숨기기 (X)'),
     modelsFailed: L('The valley’s models could not be loaded. Check your connection and reload.', '계곡 모형을 불러오지 못했습니다. 연결을 확인하고 새로고침하세요.'),
     zoomIn: L('Zoom in', '확대'), zoomOut: L('Zoom out', '축소'), wholeValley: L('Show the whole valley', '계곡 전체 보기'),
     journeyStop: L('Journey {n} · Stop {i} of {total}', '여정 {n} · 정거장 {i} / {total}'), prev: L('Prev', '이전'), finish: L('Finish', '마치기'), nextStop: L('Next stop', '다음 정거장'),

@@ -4,6 +4,7 @@ Commands (run from the project folder):
   py tools/plates.py one <id>                    render one plate now (synchronous) — for testing a prompt
   py tools/plates.py submit [ids...]             queue plates as one Batch job (default: every prompt not yet rendered)
   py tools/plates.py sprites <ids...>            queue transparent cut-out map figures, drawn from each plate
+  py tools/plates.py figures [ids...]           narrative map figures from content/sprite-prompts.json, generated now in parallel
   py tools/plates.py collect                     check pending batches; save finished plates
   py tools/plates.py retry                       resubmit only rejected plates, with archive context + permission to rework the scene
   py tools/plates.py refine <id> "<instruction>" iterate on an existing plate ("make the tiger larger, lose the lantern")
@@ -117,6 +118,39 @@ def cmd_sprites(ids):
     bt = c.batches.create(input_file_id=up.id, endpoint="/v1/responses", completion_window="24h", metadata={"project": "korean-occult-archive", "kind": "sprites"})
     pend = load(WORK / "pending.json", []); pend.append({"batch": bt.id, "ids": [f"sprite:{i}" for i in ids], "file": f.name}); (WORK / "pending.json").write_text(json.dumps(pend, indent=2))
     print(f"submitted {len(ids)} map figure(s) as batch {bt.id}")
+
+
+def cmd_figures(ids):
+    """Narrative map figures from content/sprite-prompts.json, run now in parallel (Responses API) for quick iteration.
+    Each entry: {id, ref (plate id used as style reference), prompt}. Writes static/img/sprite-<id>.webp."""
+    import concurrent.futures as cf
+    spec = {s["id"]: s for s in json.loads((ROOT / "content" / "sprite-prompts.json").read_text(encoding="utf-8"))}
+    ids = ids or list(spec)
+    state, c = load(STATE, {}), client()
+
+    def run(i):
+        s = spec[i]; content = [{"type": "input_text", "text": SPRITE_ASK + "Subject (follow this description exactly): " + s["prompt"]}]
+        ref = IMG / f"{s.get('ref', i)}.webp"
+        if ref.exists():
+            content.append({"type": "input_image", "image_url": "data:image/webp;base64," + base64.b64encode(ref.read_bytes()).decode()})
+        r = c.responses.create(model=TEXT_MODEL, tools=[SPRITE_TOOL], tool_choice={"type": "image_generation"}, store=True,
+                               input=[{"role": "user", "content": content}]).model_dump()
+        b64, _ = extract(r)
+        if not b64:
+            return i, None, json.dumps(r.get("output"))[:300]
+        write_plate(f"sprite:{i}", b64)
+        return i, r["id"], None
+
+    with cf.ThreadPoolExecutor(6) as ex:
+        for f in cf.as_completed([ex.submit(run, i) for i in ids]):
+            try:
+                i, rid, err = f.result()
+            except Exception as e:
+                print("FAIL", repr(e)[:300], flush=True); continue
+            if rid:
+                record(state, f"sprite:{i}", rid, "figure from sprite-prompts.json"); save_state(state); print("ok", i, flush=True)
+            else:
+                print("REJECTED", i, err, flush=True)
 
 
 def chroma_key(raw):
@@ -267,5 +301,5 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a:
         sys.exit(__doc__)
-    {"one": lambda: cmd_one(a[1]), "submit": lambda: cmd_submit(a[1:]), "sprites": lambda: cmd_sprites(a[1:]), "collect": cmd_collect,
+    {"one": lambda: cmd_one(a[1]), "submit": lambda: cmd_submit(a[1:]), "sprites": lambda: cmd_sprites(a[1:]), "figures": lambda: cmd_figures(a[1:]), "collect": cmd_collect,
      "retry": cmd_retry, "refine": lambda: cmd_refine(a[1], a[2]), "history": lambda: cmd_history(a[1])}.get(a[0], lambda: sys.exit(__doc__))()

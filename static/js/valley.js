@@ -12,6 +12,9 @@ const host = $('#map-canvas'), labelsEl = $('#map-labels'), card = $('#map-card'
 const byId = new Map(ENTITIES.map(e => [e.id, e]));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* World scale: everything below is laid out in design units and spread by WS, so the figures have room;
+   buildings, props and figures keep their size. Use D(x, z) for any design-unit spot. */
+const WS = 1.4;
 /* ------------------------------------------------------------ placements */
 /* [x, z, place, layer, depth] — layer: surface | water | under | sky (see content/map-plan.md) */
 const PLACES = {
@@ -58,6 +61,7 @@ const PLACES = {
   'jeoseung-saja': [-78, 30, 'The gate on the road to Jeoseung', 'surface'],
   bari: [-90, 46, 'The western road beyond the gate', 'surface']
 };
+for (const p of Object.values(PLACES)) if (p[0] !== null) { p[0] *= WS; p[1] *= WS; }
 const REGIONS = [
   [0, -52, 'Mountain of Voices', '목소리의 산'],
   [8, 16, 'Valley Village', '골마을'],
@@ -68,6 +72,7 @@ const REGIONS = [
   [-44, -2, 'Reed Marsh', '갈대밭'],
   [38, 30, 'Grave Hill', '묘지 언덕']
 ];
+for (const r of REGIONS) { r[0] *= WS; r[1] *= WS; }
 /* Roads worn into the land: village → west road → Jeoseung, the mountain road, the grave and shore paths */
 const PATHS = [
   [[2, 30], [-10, 30], [-27, 30], [-38, 25], [-54, 30], [-66, 31], [-78, 30], [-90, 44], [-104, 52]],
@@ -77,11 +82,12 @@ const PATHS = [
   [[-30, 30], [-30, 40], [-24, 52]],
   [[20, 8], [20, -16]]
 ];
+for (const path of PATHS) for (const pt of path) { pt[0] *= WS; pt[1] *= WS; }
 /* The model board: everything outside is cut away */
-const BOARD = { x0: -120, x1: 120, z0: -100, z1: 96, base: -24 };
+const BOARD = { x0: -120 * WS, x1: 120 * WS, z0: -100 * WS, z1: 96 * WS, base: -24 };
 
 /* ------------------------------------------------------------- terrain */
-const RIVER = [[46, -22], [28, -8], [-14, -2], [-20, 18], [-18, 34], [-12, 48], [-4, 72]];
+const RIVER = [[46, -22], [28, -8], [-14, -2], [-20, 18], [-18, 34], [-12, 48], [-4, 72]].map(([x, z]) => [x * WS, z * WS]);
 function hash2(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
 function vnoise(x, y) {
   const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
@@ -101,7 +107,8 @@ function segDist(px, pz, [ax, az], [bx, bz]) {
 const polyDist = (x, z, pts) => { let d = 1e9; for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, segDist(x, z, pts[i], pts[i + 1])); return d; };
 const riverDist = (x, z) => polyDist(x, z, RIVER);
 const pathDist = (x, z) => { let d = 1e9; for (const p of PATHS) d = Math.min(d, polyDist(x, z, p)); return d; };
-function H(x, z) {
+function H(wx, wz) {
+  const x = wx / WS, z = wz / WS;
   let h = 2.5 + fbm(x * .018 + 3, z * .018) * 7;
   const north = sstep(-8, -58, z);
   h += north * (12 + fbm(x * .035 + 9, z * .035 - 4) * 20);
@@ -115,9 +122,9 @@ function H(x, z) {
   h = lerp(h, 2.4 + fbm(x * .05, z * .05) * .8, v * .9); // village plain
   const marsh = 1 - sstep(8, 18, Math.hypot(x + 42, z - 4));
   h = lerp(h, .55, marsh * .9);
-  const dr = riverDist(x, z);
+  const dr = riverDist(wx, wz);
   h = lerp(h, -1.8, 1 - sstep(2.2, 8.5, dr));
-  h = lerp(h, -3.5, 1 - sstep(7, 15, Math.hypot(x - 46, z + 22)));
+  h = lerp(h, -3.5, 1 - sstep(8, 17, Math.hypot(wx - 46 * WS, wz + 22 * WS)));
   const shore = 60 + 5 * Math.sin(x * .06) + 3 * Math.sin(x * .13 + 1);
   h = lerp(h, -6, sstep(shore - 6, shore + 12, z));
   return h;
@@ -143,18 +150,18 @@ host.append(renderer.domElement);
 const scene = new THREE.Scene();
 const BG = new THREE.Color('#07090d');
 scene.background = BG;
-scene.fog = new THREE.FogExp2(BG, .0011);
+scene.fog = new THREE.FogExp2(BG, .0008);
 const FOV = 28;
-const camera = new THREE.PerspectiveCamera(FOV, 1, 2, 2400);
+const camera = new THREE.PerspectiveCamera(FOV, 1, .5, 3000);
 const MOON_DIR = new THREE.Vector3(-.42, .62, -1).normalize();   // light comes from the moon over the north-west peaks
 
 /* ---------------------------------------------------- Blender asset kit */
 const SRGB = new Float32Array(256).map((_, i) => { const c = i / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
-async function loadKit() {
+async function loadKit(base = 'valley-assets') {
   const v = new URL(import.meta.url).search;
   const [meta, buf] = await Promise.all([
-    fetch(new URL('../models/valley-assets.json' + v, import.meta.url)).then(r => r.json()),
-    fetch(new URL('../models/valley-assets.bin' + v, import.meta.url)).then(r => r.arrayBuffer())
+    fetch(new URL(`../models/${base}.json` + v, import.meta.url)).then(r => r.json()),
+    fetch(new URL(`../models/${base}.bin` + v, import.meta.url)).then(r => r.arrayBuffer())
   ]);
   const n = meta.vertices, nOff = n * 12, cOff = nOff + n * 3 + ((4 - (n * 3) % 4) % 4);
   const P = new Float32Array(buf, 0, n * 3), N = new Int8Array(buf, nOff, n * 3), C = new Uint8Array(buf, cOff, n * 3);
@@ -182,6 +189,7 @@ const glowMat = new THREE.MeshBasicMaterial({ vertexColors: true });
 const unlitMat = new THREE.MeshStandardMaterial({ color: '#2b251d', roughness: 1 });
 const kitMeshes = [];
 /* Set a model on the land: its base sinks to the lowest ground under its footprint so it never floats */
+const placeD = (name, x, z, o) => place(name, x * WS, z * WS, o);
 function place(name, x, z, { rot = 0, s = 1, y = null, lit = true, parent = scene, sink = .08 } = {}) {
   const k = KIT[name]; if (!k) { console.warn('missing asset', name); return new THREE.Group(); }
   const g = new THREE.Group();
@@ -205,7 +213,7 @@ function radialTexture(stops) {
 }
 const glowTex = radialTexture([[0, 'rgba(255,255,255,1)'], [.25, 'rgba(255,255,255,.55)'], [.6, 'rgba(255,255,255,.12)'], [1, 'rgba(255,255,255,0)']]);
 /* In a diorama the sky hangs over the model: the moon rises behind the northern peaks, the broom star to its east */
-const MOON_POS = new THREE.Vector3(-34, 40, -84);
+const MOON_POS = new THREE.Vector3(-34 * WS, 44, -84 * WS);
 const moonGroup = new THREE.Group(); moonGroup.position.copy(MOON_POS); scene.add(moonGroup);
 const moon = new THREE.Mesh(new THREE.CircleGeometry(8, 48), new THREE.MeshBasicMaterial({ color: '#f3ead2', fog: false }));
 moonGroup.add(moon);
@@ -213,7 +221,7 @@ const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color
 moonGlow.scale.setScalar(60); moonGroup.add(moonGlow);
 const dog = new THREE.Mesh(new THREE.CircleGeometry(8.4, 48), new THREE.MeshBasicMaterial({ color: '#05070a', fog: false }));
 dog.position.z = .05; moonGroup.add(dog);
-const COMET_POS = new THREE.Vector3(66, 42, -86);
+const COMET_POS = new THREE.Vector3(66 * WS, 46, -86 * WS);
 {
   const c = document.createElement('canvas'); c.width = 512; c.height = 64;
   const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 512, 0);
@@ -228,21 +236,21 @@ scene.add(new THREE.HemisphereLight('#8aa6c8', '#1a2016', 1.15));
 const moonLight = new THREE.DirectionalLight('#c6d6ff', 2.6);
 moonLight.position.copy(MOON_DIR).multiplyScalar(220);
 moonLight.castShadow = true;
-Object.assign(moonLight.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 20, far: 520 });
+Object.assign(moonLight.shadow.camera, { left: -210, right: 210, top: 210, bottom: -210, near: 20, far: 720 });
 moonLight.shadow.mapSize.set(4096, 4096);
 moonLight.shadow.bias = -.0004; moonLight.shadow.normalBias = .06;
 scene.add(moonLight, moonLight.target);
-function lamp(x, z, color, intensity, dist, y = 4) { const l = new THREE.PointLight(color, intensity, dist, 1.4); l.position.set(x, ground(x, z) + y, z); scene.add(l); return l; }
+function lamp(x, z, color, intensity, dist, y = 4) { x *= WS; z *= WS; const l = new THREE.PointLight(color, intensity, dist, 1.4); l.position.set(x, ground(x, z) + y, z); scene.add(l); return l; }
 
 /* ------------------------------------------------------------- terrain */
 let terrainMesh; const forestMeshes = []; const skirtMats = [];
 const C = k => new THREE.Color(k);
 {
   const W = BOARD.x1 - BOARD.x0, D = BOARD.z1 - BOARD.z0;
-  const geo = new THREE.PlaneGeometry(W, D, W, D); geo.rotateX(-Math.PI / 2); geo.translate((BOARD.x0 + BOARD.x1) / 2, 0, (BOARD.z0 + BOARD.z1) / 2);
+  const geo = new THREE.PlaneGeometry(W, D, Math.round(W / 1.2), Math.round(D / 1.2)); geo.rotateX(-Math.PI / 2); geo.translate((BOARD.x0 + BOARD.x1) / 2, 0, (BOARD.z0 + BOARD.z1) / 2);
   const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
   const sand = C('#6f6649'), grass = C('#3f5b36'), forest = C('#26402b'), rock = C('#5f665f'), snow = C('#8d958e'), bed = C('#1f2d31'), reed = C('#57603a'), road = C('#6e5f45'), paddyA = C('#4d6236'), paddyB = C('#6a6a3c'), bund = C('#3a3a26'), moss = C('#33502f');
-  const tmp = new THREE.Color(), NX = W + 1, NZ = D + 1, hs = new Float32Array(pos.count);
+  const tmp = new THREE.Color(), NX = Math.round(W / 1.2) + 1, NZ = Math.round(D / 1.2) + 1, hs = new Float32Array(pos.count);
   for (let i = 0; i < pos.count; i++) hs[i] = H(pos.getX(i), pos.getZ(i));   // heights once; slopes come from neighbours
   const hAt = (ix, iz) => hs[clamp(iz, 0, NZ - 1) * NX + clamp(ix, 0, NX - 1)];
   for (let i = 0; i < pos.count; i++) {
@@ -250,7 +258,7 @@ const C = k => new THREE.Color(k);
     pos.setY(i, h);
     const slope = Math.hypot(hAt(ix + 1, iz) - hAt(ix - 1, iz), hAt(ix, iz + 1) - hAt(ix, iz - 1)) / 2;
     const n = fbm(x * .08, z * .08);
-    const vd = Math.hypot(x - 8, z - 12);
+    const vd = Math.hypot(x / WS - 8, z / WS - 12);
     if (h < -.2) tmp.copy(bed);
     else if (h < 1) tmp.copy(sand).lerp(moss, n * .3);
     else if (h > 38) tmp.copy(snow).lerp(rock, n * .5);
@@ -261,7 +269,7 @@ const C = k => new THREE.Color(k);
       tmp.copy((cx + cz) % 2 ? paddyA : paddyB).lerp(grass, n * .2);
       if ((x / 5.5 + fbm(z * .1, 3) * .6) % 1 < .1 || (z / 4.5) % 1 < .12) tmp.copy(bund);
     } else tmp.copy(grass).lerp(moss, n * .4);
-    if (Math.hypot(x + 42, z - 4) < 14 && h > .3) tmp.lerp(reed, .7);
+    if (Math.hypot(x / WS + 42, z / WS - 4) < 14 && h > .3) tmp.lerp(reed, .7);
     const pd = h > 26 ? 9 : pathDist(x, z);
     if (pd < 1.6 && h > .2) tmp.lerp(road, (1 - sstep(.6, 1.6, pd)) * .85);
     tmp.multiplyScalar(.85 + n * .3);
@@ -357,66 +365,90 @@ void main(){
 /* ------------------------------------------- forest, rocks and reeds (instanced Blender models) */
 const rand = (() => { let s = 20261202; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 const nearPlace = (x, z, r) => Object.values(PLACES).some(([px, pz]) => px !== null && Math.hypot(x - px, z - pz) < r);
-function scatter(names, N, accept, scaleFn, tint) {
+/* Trees keep a little room round each other (a coarse spatial hash), so groves read as groves instead of a solid mat */
+const occ = new Map(), cellOf = (x, z) => `${Math.floor(x / 4)},${Math.floor(z / 4)}`;
+const roomy = (x, z, r) => { const cx = Math.floor(x / 4), cz = Math.floor(z / 4); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const [px, pz, pr] of occ.get(`${cx + i},${cz + j}`) || []) if (Math.hypot(x - px, z - pz) < r + pr) return false; return true; };
+const claim = (x, z, r) => { const k = cellOf(x, z); if (!occ.has(k)) occ.set(k, []); occ.get(k).push([x, z, r]); };
+function scatter(names, N, accept, scaleFn, tint, gap = 0) {
   const meshes = names.map(nm => { const m = new THREE.InstancedMesh(KIT[nm].main, kitMat, N); m.castShadow = true; m.receiveShadow = true; m.count = 0; scene.add(m); return m; });
   const d = new THREE.Object3D(), c = new THREE.Color();
-  for (let tries = 0, k = 0; tries < N * 8 && k < N; tries++) {
+  for (let tries = 0, k = 0; tries < N * 10 && k < N; tries++) {
     const x = lerp(BOARD.x0 + 2, BOARD.x1 - 2, rand()), z = lerp(BOARD.z0 + 2, BOARD.z1 - 2, rand()), h = H(x, z);
-    if (!accept(x, z, h)) continue;
-    const m = meshes[Math.floor(rand() * meshes.length)], s = scaleFn();
+    if (!accept(x, z, h, x / WS, z / WS)) continue;
+    const s = scaleFn();
+    if (gap) { if (!roomy(x, z, gap * s)) continue; claim(x, z, gap * s); }
+    const m = meshes[Math.floor(rand() * meshes.length)];
     d.position.set(x, h - .15, z); d.rotation.set(0, rand() * 6.28, 0); d.scale.set(s, s * (.9 + rand() * .3), s); d.updateMatrix();
     m.setMatrixAt(m.count, d.matrix); tint(c); m.setColorAt(m.count, c); m.count++; k++;
   }
   meshes.forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
   return meshes;
 }
-forestMeshes.push(...scatter(['pine0', 'pine1', 'pine2'], 1650, (x, z, h) => {
-  if (h < 1.2 || h > 34) return false;
-  if (Math.hypot(x - 8, z - 12) < 30 || riverDist(x, z) < 6 || nearPlace(x, z, 12) || Math.hypot(x + 42, z - 4) < 15 || pathDist(x, z) < 2.5) return false;
-  const dense = fbm(x * .04 + 20, z * .04);
-  if (dense < .46 && h < 10) return false;
-  return !(z > 36 && h < 6 && dense < .6);
-}, () => .8 + rand() * .7, c => c.setRGB(.75 + rand() * .35, .8 + rand() * .3, .75 + rand() * .3)));
-forestMeshes.push(...scatter(['rock0', 'rock1', 'rock2'], 380, (x, z, h) => h > 9 && !nearPlace(x, z, 4), () => .6 + rand() * 1.6, c => c.setScalar(.75 + rand() * .4)));
-forestMeshes.push(...scatter(['reeds'], 120, (x, z, h) => Math.hypot(x + 42, z - 4) < 15 && h > .2 && h < 2.5 && !nearPlace(x, z, 3), () => .8 + rand() * .6, c => c.setScalar(.8 + rand() * .3)));
+// shared rules: keep the village, marsh, river, roads and every story's spot open so the figures stand in clearings
+const open = (x, z, X, Z) => Math.hypot(X - 8, Z - 12) < 30 || riverDist(x, z) < 6 || nearPlace(x, z, 14) || Math.hypot(X + 42, Z - 4) < 15 || pathDist(x, z) < 2.8;
+const temple = PATHS[1];
+// red pines own the mountains, in dense stands with gaps
+forestMeshes.push(...scatter(['pine0', 'pine1', 'pine2'], 1450, (x, z, h, X, Z) => {
+  if (h < 5 || h > 34 || open(x, z, X, Z)) return false;
+  return fbm(x * .03 + 20, z * .03) > (h > 12 ? .42 : .52);
+}, () => .8 + rand() * .7, c => c.setRGB(.75 + rand() * .35, .8 + rand() * .3, .75 + rand() * .3), 1.25));
+// oak and zelkova groves on the lower slopes and round the fields
+forestMeshes.push(...scatter(['broad0', 'broad1'], 560, (x, z, h, X, Z) => {
+  if (h < 1.2 || h > 14 || open(x, z, X, Z) || (Z > 36 && h < 5)) return false;
+  return fbm(x * .035 - 7, z * .035 + 3) > .56;
+}, () => .8 + rand() * .55, c => c.setRGB(.8 + rand() * .3, .85 + rand() * .25, .75 + rand() * .25), 1.9));
+// autumn maples line the temple road and colour the north slopes
+forestMeshes.push(...scatter(['maple'], 200, (x, z, h, X, Z) => {
+  if (h < 1.5 || h > 26 || open(x, z, X, Z)) return false;
+  const td = polyDist(x, z, temple);
+  return (td > 3 && td < 16) || (h > 8 && fbm(x * .05 + 40, z * .05) > .66);
+}, () => .8 + rand() * .5, c => c.setRGB(.85 + rand() * .2, .8 + rand() * .25, .8 + rand() * .2), 1.3));
+// dead trees: the road to Jeoseung, the grave hill, the ruined hamlet
+forestMeshes.push(...scatter(['dead0', 'dead1'], 80, (x, z, h, X, Z) => {
+  if (h < .8 || open(x, z, X, Z) && !(X < -60)) return false;
+  return (X < -58 && Z > 12 && Z < 60 && pathDist(x, z) > 2) || Math.hypot(X - 36, Z - 37) < 13 || Math.hypot(X + 60, Z + 10) < 12;
+}, () => .85 + rand() * .5, c => c.setScalar(.75 + rand() * .35), 1.2));
+forestMeshes.push(...scatter(['rock0', 'rock1', 'rock2'], 650, (x, z, h) => h > 9 && !nearPlace(x, z, 4), () => .6 + rand() * 1.6, c => c.setScalar(.75 + rand() * .4)));
+forestMeshes.push(...scatter(['reeds'], 220, (x, z, h, X, Z) => Math.hypot(X + 42, Z - 4) < 15 && h > .2 && h < 2.5 && !nearPlace(x, z, 3), () => .8 + rand() * .6, c => c.setScalar(.8 + rand() * .3)));
 
 /* ------------------------------------------------------- architecture */
 // Valley village: tiled houses for the better-off, thatched houses for the rest
 [['house_tiled', 8, 15, .2, 1.05], ['house_thatch', -2, 12, -.3, 1], ['house_thatch', -6, 18, .5, .85], ['house_tiled', 18, 9, 0, .85, false], ['house_thatch', 17, 22, .6, .95],
  ['house_thatch', 26, 10, -.4, .9], ['house_tiled', -8, 25, .3, .85, false], ['house_thatch', 14, 32, .2, .9], ['house_thatch', 3, 21, -.2, .9], ['house_tiled', 21, 28, .4, .85],
  ['house_thatch', 30, 25, -.3, .85], ['house_thatch', 2, 36, .9, .85], ['house_thatch', -11, 32, .3, .8], ['house_tiled', 12, 20, .1, .8]]
-  .forEach(([nm, x, z, r, s, lit = rand() > .25]) => place(nm, x, z, { rot: r, s, lit }));
-place('school', 26, 2, { rot: -.2, s: .9, lit: false });
-place('forge', 26, 17, { rot: -.6, s: 1 });
-place('pavilion', -7.5, 2.5, { rot: .15, s: .78 });
+  .forEach(([nm, x, z, r, s, lit = rand() > .25]) => placeD(nm, x, z, { rot: r, s, lit }));
+placeD('school', 26, 2, { rot: -.2, s: .9, lit: false });
+placeD('forge', 26, 17, { rot: -.6, s: 1 });
+placeD('pavilion', -7.5, 2.5, { rot: .15, s: .78 });
 // magistrate's town: the red arrow gate guarded by two haetae, the hall above Mugo's buried curse
-place('hongsalmun', 2, 4.5, { s: .85 });
-for (const sx of [-1, 1]) place('haetae', 2 + sx * 3.6, 6.2, { s: .8, rot: sx * .15 });
-place('hall', 8, 9.5, { s: .72 });
+placeD('hongsalmun', 2, 4.5, { s: .85 });
+for (const sx of [-1, 1]) placeD('haetae', 2 + sx * 3.6, 6.2, { s: .8, rot: sx * .15 });
+placeD('hall', 8, 9.5, { s: .72 });
 // the village gate: two pairs of jangseung and the geumjul rope between them
-place('jangseung', -5.2, 29.4, { s: .9 }); place('jangseung', -.8, 29.4, { s: .9 });
+placeD('jangseung', -5.2, 29.4, { s: .9 }); placeD('jangseung', -.8, 29.4, { s: .9 });
 {
-  const y = ground(-3, 29) + 3.2;
-  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-5.2, y, 29), new THREE.Vector3(-3, y - .8, 29), new THREE.Vector3(-.8, y, 29)]);
+  const y = ground(-3 * WS, 29 * WS) + 3.2;
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-5.2 * WS, y, 29 * WS), new THREE.Vector3(-3 * WS, y - .8, 29 * WS), new THREE.Vector3(-.8 * WS, y, 29 * WS)]);
   scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, .09, 5), new THREE.MeshStandardMaterial({ color: '#a8915a', roughness: 1 })));
 }
-place('bigtree', -39, 15.5, { s: .75 });                   // seonangdang tree at the crossroads
-place('bridge', -19, 30, { y: 0 });                          // stone bridge with the sealed pier
-place('shrine', 0, -66, { s: 1 });                           // sansingak on the summit
-place('iljumun', 10, -40, { rot: .3, s: .85 });              // the temple gate
-place('altar', 20, -18, { s: .85 });                         // yeodan altar for the unfed dead
-place('house_thatch', -50, -28, { rot: .7, s: .8, lit: false });   // the shuttered hut in the woods
-for (const [x, z, r] of [[-62, -12, .4], [-58, -6, -.6], [-66, -6, 1.2], [-56, -16, .1]]) place('ruin', x, z, { rot: r, s: .85 });
-for (const [x, z, r] of [[32, 36, .1], [36, 34, -.1], [38, 38, .2], [34, 40, 0], [40, 35, -.2]]) place('mound', x, z, { rot: r, s: .72 });
+placeD('bigtree', -39, 15.5, { s: .75 });                   // seonangdang tree at the crossroads
+placeD('bridge', -19, 30, { y: 0 });                          // stone bridge with the sealed pier
+placeD('shrine', 0, -66, { s: 1 });                           // sansingak on the summit
+placeD('iljumun', 10, -40, { rot: .3, s: .85 });              // the temple gate
+placeD('altar', 20, -18, { s: .85 });
+for (const [x, z, k] of [[14.5, 4.5, 1.1], [31, 4, 1], [14, -38, 1.2], [-3, -60, 1]]) placeD('ginkgo', x, z, { s: k, rot: x });   // golden ginkgos: landmarks you can find from afar                         // yeodan altar for the unfed dead
+placeD('house_thatch', -50, -28, { rot: .7, s: .8, lit: false });   // the shuttered hut in the woods
+for (const [x, z, r] of [[-62, -12, .4], [-58, -6, -.6], [-66, -6, 1.2], [-56, -16, .1]]) placeD('ruin', x, z, { rot: r, s: .85 });
+for (const [x, z, r] of [[32, 36, .1], [36, 34, -.1], [38, 38, .2], [34, 40, 0], [40, 35, -.2]]) placeD('mound', x, z, { rot: r, s: .72 });
 // shore hamlet, boats and the ssitgim-gut banner
-[[38, 52, .3], [44, 50, -.2], [32, 50, .6]].forEach(([x, z, r]) => place('house_thatch', x, z, { rot: r, s: .8 }));
-for (const [x, z, r] of [[36, 66, .4], [42, 68, -.6], [30, 69, 1.1]]) place('boat', x, z, { rot: r, y: .05 });
-place('banner', 38, 58, { rot: .6, s: .9 });
+[[38, 52, .3], [44, 50, -.2], [32, 50, .6]].forEach(([x, z, r]) => placeD('house_thatch', x, z, { rot: r, s: .8 }));
+for (const [x, z, r] of [[36, 66, .4], [42, 68, -.6], [30, 69, 1.1]]) placeD('boat', x, z, { rot: r, y: .05 });
+placeD('banner', 38, 58, { rot: .6, s: .9 });
 // the gate on the road to Jeoseung, and a line of lanterns leading west
-place('gate_jeoseung', -78, 30, { rot: Math.PI / 2 + .3, s: 1.1 });
-for (let i = 0; i < 7; i++) { const x = -82 - i * 3, z = 33 + i * 2; const l = new THREE.Mesh(new THREE.SphereGeometry(.35, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffd9a0' })); l.position.set(x, ground(x, z) + 1.6, z); scene.add(l); }
+placeD('gate_jeoseung', -78, 30, { rot: Math.PI / 2 + .3, s: 1.1 });
+for (let i = 0; i < 7; i++) { const x = (-82 - i * 3) * WS, z = (33 + i * 2) * WS; const l = new THREE.Mesh(new THREE.SphereGeometry(.35, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffd9a0' })); l.position.set(x, ground(x, z) + 1.6, z); scene.add(l); }
 // dongti: a raw cut in the hillside where a foundation was dug
-for (let i = 0; i < 6; i++) place(`rock${i % 3}`, -4 + Math.cos(i) * 3, -12 + Math.sin(i) * 2.4, { s: .5, rot: i });
+for (let i = 0; i < 6; i++) placeD(`rock${i % 3}`, -4 + Math.cos(i) * 3, -12 + Math.sin(i) * 2.4, { s: .5, rot: i });
 
 const forgeLight = lamp(26, 17, '#ff7a2e', 70, 30, 3);
 lamp(8, 14, '#ffbf73', 45, 40, 6);
@@ -427,6 +459,7 @@ const gateLight = lamp(-80, 32, '#ff3030', 60, 40, 5);
 /* ---------------------------------------------------------- spirits */
 const spirit = new THREE.Group(); scene.add(spirit);
 function particles({ n, center, spread, ySpread = 3, color, size, rise = 0, riseH = 0, add = true }) {
+  center = [center[0] * WS, center[1] * WS]; spread *= spread > 100 ? WS : 1;
   const p = new Float32Array(n * 3), ph = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const x = center[0] + (rand() - .5) * spread, z = center[1] + (rand() - .5) * spread;
@@ -458,9 +491,9 @@ addFx(particles({ n: 90, center: [25.4, 17.6], spread: 2, ySpread: .5, color: '#
 
 const mistTex = radialTexture([[0, 'rgba(200,220,230,.55)'], [.5, 'rgba(200,220,230,.18)'], [1, 'rgba(200,220,230,0)']]);
 const mists = [];
-for (const [x, z, s, c] of [[-20, 10, 60, '#9fb8c8'], [30, -10, 50, '#9fb8c8'], [-84, 34, 50, '#d98a80'], [44, -22, 34, '#a9c8d0'], [0, 62, 80, '#8faabb'], [-42, 4, 34, '#8fe0c0'], [-60, -12, 30, '#b9a4ff']]) {
+for (let [x, z, s, c] of [[-20, 10, 60, '#9fb8c8'], [30, -10, 50, '#9fb8c8'], [-84, 34, 50, '#d98a80'], [44, -22, 34, '#a9c8d0'], [0, 62, 80, '#8faabb'], [-42, 4, 34, '#8fe0c0'], [-60, -12, 30, '#b9a4ff']]) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistTex, color: c, transparent: true, opacity: .1, depthWrite: false }));
-  sp.position.set(x, ground(x, z) + 3, z); sp.scale.set(s, s * .28, 1); sp.userData = { x, s }; scene.add(sp); mists.push(sp);
+  x *= WS; z *= WS; sp.position.set(x, ground(x, z) + 3, z); sp.scale.set(s * WS, s * WS * .28, 1); sp.userData = { x, s }; scene.add(sp); mists.push(sp);
 }
 
 const SEGS = 26;
@@ -472,6 +505,7 @@ const under = new THREE.Group(); under.visible = false; scene.add(under);
 const rockMat = new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 1, flatShading: true, transparent: true, opacity: .55, side: THREE.DoubleSide });
 function mesh(geo, mat, x, y, z, parent = scene) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; }
 function cave(x, z, depth, r, color, mouth) {
+  x *= WS; z *= WS; if (mouth) mouth = [mouth[0] * WS, mouth[1] * WS];
   const y = ground(x, z) - depth;
   const shell = mesh(new THREE.SphereGeometry(r, 14, 10), rockMat, x, y, z, under); shell.scale.y = .62;
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: .85, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
@@ -489,13 +523,13 @@ cave(56, 50, 4, 3.4, '#e0703f', [56, 56]);
 const hellY = cave(10, -46, 12, 8, '#ff3b2a');
 {
   const embers = particles({ n: 60, center: [10, -46], spread: 9, ySpread: 3, color: '#ff6a4a', size: 2 });
-  embers.position.y = hellY - ground(10, -46) - 1; under.add(embers); fx.push(embers.material);
+  embers.position.y = hellY - ground(10 * WS, -46 * WS) - 1; under.add(embers); fx.push(embers.material);
 }
 { // Mugo: a box, bones and a copper figure under the magistrate's floor
-  const y = ground(8, 9) - 2.5;
-  mesh(new THREE.BoxGeometry(1.4, .8, 1), new THREE.MeshStandardMaterial({ color: '#5a3b26' }), 8, y, 9, under);
-  for (let i = 0; i < 6; i++) { const bn = mesh(new THREE.CylinderGeometry(.06, .06, .9, 5), new THREE.MeshStandardMaterial({ color: '#e8e4d8' }), 7 + rand() * 2, y - .3, 8 + rand() * 2, under); bn.rotation.set(rand() * 3, rand() * 3, Math.PI / 2); }
-  mesh(new THREE.ConeGeometry(.25, .9, 6), new THREE.MeshStandardMaterial({ color: '#b87333', metalness: .6, roughness: .4 }), 9.2, y, 9.6, under);
+  const y = ground(8 * WS, 9 * WS) - 2.5, g = new THREE.Group(); g.position.set(8 * WS - 8, 0, 9 * WS - 9); under.add(g);
+  mesh(new THREE.BoxGeometry(1.4, .8, 1), new THREE.MeshStandardMaterial({ color: '#5a3b26' }), 8, y, 9, g);
+  for (let i = 0; i < 6; i++) { const bn = mesh(new THREE.CylinderGeometry(.06, .06, .9, 5), new THREE.MeshStandardMaterial({ color: '#e8e4d8' }), 7 + rand() * 2, y - .3, 8 + rand() * 2, g); bn.rotation.set(rand() * 3, rand() * 3, Math.PI / 2); }
+  mesh(new THREE.ConeGeometry(.25, .9, 6), new THREE.MeshStandardMaterial({ color: '#b87333', metalness: .6, roughness: .4 }), 9.2, y, 9.6, g);
 }
 const swirlTex = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.translate(128, 128);
@@ -510,7 +544,7 @@ for (const p of Object.values(PLACES)) if (p[3] === 'water') for (let k = 0; k <
   const ring = new THREE.Mesh(new THREE.RingGeometry(.9, 1.05, 40), new THREE.MeshBasicMaterial({ color: '#cfe8ff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   ring.rotation.x = -Math.PI / 2; ring.position.set(p[0], .08, p[1]); ring.userData.k = k; scene.add(ring); ripples.push(ring);
 }
-let xray = false;
+let xray = false, autoXray = false;   // autoXray: switched on by picking a creature below, so it switches back off on its own
 const xrayToggle = $('#t-xray');
 function setXray(on) {
   xray = on; if (xrayToggle) xrayToggle.checked = on;
@@ -521,7 +555,7 @@ function setXray(on) {
   worldSprites.forEach(sp => { if (sp.parent === scene) sp.visible = !on && spiritToggle.checked; });   // surface figures step aside so the depths are clear
   waterMat.uniforms.alpha.value = on ? .45 : .9;
 }
-xrayToggle?.addEventListener('change', () => setXray(xrayToggle.checked));
+xrayToggle?.addEventListener('change', () => { autoXray = false; setXray(xrayToggle.checked); });
 
 /* Painted figures stand in the world where their stories happen */
 const loader = new THREE.TextureLoader();
@@ -575,9 +609,9 @@ const regionEls = REGIONS.map(([x, z, name, ko]) => {
 /* ----------------------------------------------------------- the diorama camera
    A fixed tilt that eases lower as you zoom in. Drag turns and tilts the board, right-drag pans,
    the wheel zooms; the buttons and Q/E still turn it in quarter steps. */
-const R_MIN = 38, R_MAX = 360, QUARTER = Math.PI / 2;
-const phiFor = r => lerp(1.02, .7, sstep(R_MIN, R_MAX, r));        // angle from straight down: low and cinematic up close, map-like from afar
-const OVERVIEW = { target: new THREE.Vector3(0, 0, -4), r: 330, theta: 0 };
+const R_MIN = 10, R_MAX = 520, QUARTER = Math.PI / 2;
+const phiFor = r => lerp(1.12, .7, sstep(R_MIN, R_MAX * .8, r));        // angle from straight down: low and cinematic up close, map-like from afar
+const OVERVIEW = { target: new THREE.Vector3(0, 0, -6), r: 460, theta: 0 };
 const target = OVERVIEW.target.clone(), want = { target: target.clone(), r: OVERVIEW.r, theta: 0, tilt: 0 };
 const cur = { r: 420, theta: -.35, tilt: 0 };
 const phiNow = () => clamp(phiFor(cur.r) + cur.tilt, .12, 1.4);   // drag up/down tilts the board away from the zoom-linked default
@@ -587,7 +621,7 @@ function camUpdate(dt) {
   cur.r += (want.r - cur.r) * k; cur.theta += (want.theta - cur.theta) * k; cur.tilt += (want.tilt - cur.tilt) * k;
   const phi = phiNow();
   camera.position.set(target.x + cur.r * Math.sin(phi) * Math.sin(cur.theta), target.y + cur.r * Math.cos(phi), target.z + cur.r * Math.sin(phi) * Math.cos(cur.theta));
-  const minY = ground(camera.position.x, camera.position.z) + 4;
+  const minY = ground(camera.position.x, camera.position.z) + 1.5;
   if (camera.position.y < minY) camera.position.y = minY;
   camera.lookAt(target);
 }
@@ -627,12 +661,26 @@ const endPointer = e => {
   pinchD = 0;
 };
 canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
-canvas.addEventListener('wheel', e => { e.preventDefault(); want.r = clamp(want.r * Math.exp(clamp(e.deltaY, -120, 120) * .0013), R_MIN, R_MAX); }, { passive: false });
-canvas.addEventListener('dblclick', e => {
+/* Where the pointer meets the land: march the ray against the height field (cheap, and works with x-ray on) */
+function groundAt(e) {
   setNdc(e); ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObject(terrainMesh)[0]; if (!hit) return;
-  want.target.set(hit.point.x, Math.max(hit.point.y, 0) * .6, hit.point.z); clampTarget(); want.r = Math.min(want.r, 110);
-});
+  const o = ray.ray.origin, d = ray.ray.direction; let prev = 0;
+  for (let t = 1; t < 1600; t += Math.max(.5, t * .01)) {
+    const x = o.x + d.x * t, y = o.y + d.y * t, z = o.z + d.z * t;
+    if (y <= ground(x, z)) { let a = prev, b = t; for (let k = 0; k < 12; k++) { const m = (a + b) / 2; (o.y + d.y * m <= ground(o.x + d.x * m, o.z + d.z * m)) ? b = m : a = m; } return new THREE.Vector3(o.x + d.x * b, 0, o.z + d.z * b); }
+    prev = t;
+  }
+  return null;
+}
+const centreOn = (p, r) => { if (!p) return; want.target.set(p.x, 0, p.z); clampTarget(); want.target.y = surfaceY(want.target.x, want.target.z) * .6; if (r) want.r = clamp(r, R_MIN, R_MAX); };
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r0 = want.r; want.r = clamp(want.r * Math.exp(clamp(e.deltaY, -120, 120) * .0013), R_MIN, R_MAX);
+  const p = groundAt(e); if (!p) return;                 // zoom toward the spot under the pointer
+  const f = 1 - want.r / r0; want.target.x += (p.x - want.target.x) * f; want.target.z += (p.z - want.target.z) * f; clampTarget();
+  want.target.y = surfaceY(want.target.x, want.target.z) * .6;
+}, { passive: false });
+canvas.addEventListener('dblclick', e => centreOn(groundAt(e), want.r * .55));
 
 function goOverview() { want.target.copy(OVERVIEW.target); want.r = OVERVIEW.r; want.tilt = 0; snapTheta(); }
 const nav = document.createElement('div');
@@ -654,6 +702,7 @@ function navDo(k) {
   if (k === 'in') want.r = clamp(want.r * .7, R_MIN, R_MAX);
   if (k === 'out') want.r = clamp(want.r / .7, R_MIN, R_MAX);
   if (k === 'home') { closeCard(); goOverview(); }
+  if (k === 'xray') { autoXray = false; setXray(!xray); }
   const step = 40 * want.r / R_MAX + 6;
   if (k === 'left') panBy(step * 4, 0); if (k === 'right') panBy(-step * 4, 0);
   if (k === 'up') panBy(0, step * 4); if (k === 'down') panBy(0, -step * 4);
@@ -661,7 +710,7 @@ function navDo(k) {
 nav.addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (b) navDo(b.dataset.nav); });
 addEventListener('keydown', e => {
   if (e.target.closest('input, select, textarea')) return;
-  const k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', q: 'rotl', Q: 'rotl', e: 'rotr', E: 'rotr', '+': 'in', '=': 'in', '-': 'out', _: 'out', Home: 'home', n: 'north', N: 'north' }[e.key];
+  const k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', x: 'xray', X: 'xray', q: 'rotl', Q: 'rotl', e: 'rotr', E: 'rotr', '+': 'in', '=': 'in', '-': 'out', _: 'out', Home: 'home', n: 'north', N: 'north' }[e.key];
   if (k) { e.preventDefault(); navDo(k); }
   if (e.key === 'Escape') closeCard();
 });
@@ -683,7 +732,7 @@ function pick(e) {
   return hit?.object.userData.id;
 }
 function hover(e) { canvas.style.cursor = pick(e) ? 'pointer' : 'grab'; }
-function click(e) { const id = pick(e); if (id) select(id); }
+function click(e) { const id = pick(e); if (id) select(id); else centreOn(groundAt(e)); }   // empty land: bring that spot to the centre
 
 /* ---------------------------------------------------------- selection */
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -693,20 +742,22 @@ function select(id, { fly = true } = {}) {
   markers.forEach(x => x.pin.classList.toggle('is-active', x === m));
   if (fly) {
     if (m.layer === 'sky') { want.target.copy(m.pos); want.r = 150; want.theta = Math.round(want.theta / (Math.PI * 2)) * Math.PI * 2; }
-    else if (m.layer === 'under' || m.layer === 'water') { setXray(true); want.target.copy(m.pos); want.r = 92; }
-    else { want.target.set(m.pos.x, m.pos.y - 5, m.pos.z); want.r = 78; }
+    else if (m.layer === 'under' || m.layer === 'water') { if (!xray) { setXray(true); autoXray = true; } want.target.copy(m.pos); want.r = 70; }
+    else { want.target.set(m.pos.x, m.pos.y - 5, m.pos.z); want.r = 60; }
+    if (autoXray && m.layer !== 'under' && m.layer !== 'water') { autoXray = false; setXray(false); }
     clampTarget();
   }
   const e = m.e;
   const media = e.img ? `<div class="mc-media" style="background-image:url(${e.img})"></div>` : `<div class="mc-media"><div class="seal-art" style="--c:${e.color}">${e.seal}</div></div>`;
   const tourNav = tour ? `<p class="mc-place" style="margin-top:.8rem">${tr('journeyStop', { n: tour.j.number, i: tour.i + 1, total: tour.j.stops.length })}</p><div class="mc-actions" style="margin-top:.4rem"><button class="btn" data-tour="-1" ${tour.i === 0 ? 'disabled' : ''}>← ${tr('prev')}</button><button class="btn btn-primary" data-tour="1">${tour.i + 1 === tour.j.stops.length ? tr('finish') : tr('nextStop') + ' →'}</button></div>` : '';
-  card.innerHTML = `<button class="close" aria-label="${tr('close')}">×</button>${media}<div class="mc-body"><span class="class-tag" style="--c:${e.color}">${esc(e.className)} · ${esc(e.subtype)}</span><h2>${esc(e.name)} <span class="ko" lang="ko">${esc(e.ko)}</span></h2><p class="mc-place">◆ ${esc(m.place)}</p><p class="tagline">${esc(e.tagline)}</p><p>${esc(e.summary)}</p><div class="mc-actions"><a class="btn btn-primary" href="${P}/entries/${e.id}/">${tr('readEntry')}</a></div>${tourNav}</div>`;
+  card.innerHTML = `<button class="close" aria-label="${tr('close')}">×</button>${media}<div class="mc-body"><span class="class-tag" style="--c:${e.color}">${esc(e.className)} · ${esc(e.subtype)}</span><h2>${esc(e.name)} <span class="ko" lang="ko">${esc(e.ko)}</span></h2><p class="mc-place">◆ ${esc(m.place)}</p><p class="tagline">${esc(e.tagline)}</p><p>${esc(e.summary)}</p><div class="mc-actions"><a class="btn btn-primary" href="${P}/entries/${e.id}/">${tr('readEntry')}</a>${m.layer === 'under' || m.layer === 'water' ? `<button class="btn" data-xray>${tr(xray ? 'xrayOff' : 'xrayOn')}</button>` : ''}</div>${tourNav}</div>`;
   card.classList.add('is-open');
   history.replaceState(null, '', `#${id}`);
 }
-function closeCard() { card.classList.remove('is-open'); markers.forEach(x => x.pin.classList.remove('is-active')); stopTour(true); history.replaceState(null, '', location.pathname); }
+function closeCard() { if (autoXray) { autoXray = false; setXray(false); } card.classList.remove('is-open'); markers.forEach(x => x.pin.classList.remove('is-active')); stopTour(true); history.replaceState(null, '', location.pathname); }
 card.addEventListener('click', ev => {
   if (ev.target.closest('.close')) closeCard();
+  const xb = ev.target.closest('[data-xray]'); if (xb) { autoXray = false; setXray(!xray); xb.textContent = tr(xray ? 'xrayOff' : 'xrayOn'); }
   const t = ev.target.closest('[data-tour]'); if (t && tour) stepTour(+t.dataset.tour);
 });
 
@@ -785,6 +836,11 @@ function resize() {
 }
 new ResizeObserver(resize).observe(host); resize();
 
+const onFrame = [];   // per-frame hooks (used by the local scene test)
+if (window.KOA_TEST) {
+  const { default: extras } = await import('./valley-test.js' + new URL(import.meta.url).search);
+  await extras({ THREE, scene, camera, renderer, ground, H, place, KIT, loadKit, kitMat, glowMat, PLACES, PATHS, RIVER, BOARD, rand, nearPlace, pathDist, riverDist, onFrame, MOON_POS, lamp, imugi, WS, moonGroup, dog, under, spirit, worldSprites, markers, terrainMesh });
+}
 function frame(now) {
   const dt = Math.min(.12, (now - lastT) / 1000); lastT = now; const t = now / 1000;   // generous dt cap: slow machines still arrive where they are sent
   camUpdate(dt);
@@ -793,7 +849,8 @@ function frame(now) {
   if (Math.abs(viewShift) > .5) camera.setViewOffset(w, h, viewShift, 0, w, h); else camera.clearViewOffset();
   post.uniforms.focusX.value = .5 - viewShift / w;
   compassNeedle.style.transform = `rotate(${cur.theta}rad)`;
-  const grow = clamp(cur.r / 95, 1, 2.2);   // painted figures stay legible from the whole-valley view
+  for (const f of onFrame) f(t, dt);
+  const grow = clamp(cur.r / 110, 1, 1.8);   // painted figures stay legible from the whole-valley view
   for (const sp of worldSprites) { const s = sp.userData.base * (sp.parent === scene ? grow : 1); sp.scale.set(s, s, 1); }
   for (const m of fx) m.uniforms.time.value = t;
   waterMat.uniforms.time.value = t;
@@ -812,7 +869,7 @@ function frame(now) {
   for (let i = 0; i < SEGS; i++) {
     const a = t * .25 - i * .13, rr = 7 + Math.sin(a * 2.3) * 1.2;
     const y = -1.1 + Math.max(0, Math.sin(t * .35)) * .9 * Math.sin(i * .5 + t) + Math.sin(i * .6 - t * 2) * .2;
-    dummy.position.set(46 + Math.cos(a) * rr, y, -22 + Math.sin(a) * rr);
+    dummy.position.set(46 * WS + Math.cos(a) * rr, y, -22 * WS + Math.sin(a) * rr);
     const s = .9 * (1 - i / SEGS * .75) * (i === 0 ? 1.25 : 1); dummy.scale.set(s, s * .8, s); dummy.updateMatrix(); imugi.setMatrixAt(i, dummy.matrix);
   }
   imugi.instanceMatrix.needsUpdate = true; imugi.visible = spirit.visible;
@@ -834,7 +891,7 @@ function frame(now) {
     if (!off2) {
       m.pin.style.transform = `translate(${(proj.x * .5 + .5) * w}px, ${(-proj.y * .5 + .5) * h}px) translate(-50%, -100%)`;
       const dist = camera.position.distanceTo(m.orb.position);
-      m.pin.classList.toggle('is-far', dist > 200 && !m.pin.classList.contains('is-active'));
+      m.pin.classList.toggle('is-far', dist > 280 && !m.pin.classList.contains('is-active'));
       m.pin.style.zIndex = String(2000 - Math.round(dist));
     }
   }
