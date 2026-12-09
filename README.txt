@@ -72,5 +72,5 @@ KOREAN VERSION (/ko/)
   Rebuild them (Blender 5.3; the last argument is an optional contact-sheet render):
     "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/valley_assets.py -- static/models preview.png
   then run `node build.cjs`. static/js/valley.js loads the kit with no extra libraries.
-  View: a tilted diorama on a cut board. Drag pans, wheel zooms (the tilt lowers as you zoom in),
-  Q/E or the ⟲ ⟳ buttons turn the board in quarter steps, N puts north at the top, Home shows everything.
+  View: a diorama on a cut board. Drag turns and tilts it, right-drag (or shift-drag) pans, the wheel zooms
+  (the default tilt lowers as you zoom in), Q/E or ⟲ ⟳ turn it in quarter steps, N resets north and tilt, Home shows everything.

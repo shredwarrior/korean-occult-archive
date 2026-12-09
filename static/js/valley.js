@@ -370,11 +370,11 @@ function scatter(names, N, accept, scaleFn, tint) {
   meshes.forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
   return meshes;
 }
-forestMeshes.push(...scatter(['pine0', 'pine1', 'pine2'], 2600, (x, z, h) => {
+forestMeshes.push(...scatter(['pine0', 'pine1', 'pine2'], 1650, (x, z, h) => {
   if (h < 1.2 || h > 34) return false;
-  if (Math.hypot(x - 8, z - 12) < 30 || riverDist(x, z) < 6 || nearPlace(x, z, 5) || Math.hypot(x + 42, z - 4) < 15 || pathDist(x, z) < 2.5) return false;
+  if (Math.hypot(x - 8, z - 12) < 30 || riverDist(x, z) < 6 || nearPlace(x, z, 12) || Math.hypot(x + 42, z - 4) < 15 || pathDist(x, z) < 2.5) return false;
   const dense = fbm(x * .04 + 20, z * .04);
-  if (dense < .42 && h < 8) return false;
+  if (dense < .46 && h < 10) return false;
   return !(z > 36 && h < 6 && dense < .6);
 }, () => .8 + rand() * .7, c => c.setRGB(.75 + rand() * .35, .8 + rand() * .3, .75 + rand() * .3)));
 forestMeshes.push(...scatter(['rock0', 'rock1', 'rock2'], 380, (x, z, h) => h > 9 && !nearPlace(x, z, 4), () => .6 + rand() * 1.6, c => c.setScalar(.75 + rand() * .4)));
@@ -400,7 +400,7 @@ place('jangseung', -5.2, 29.4, { s: .9 }); place('jangseung', -.8, 29.4, { s: .9
   const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-5.2, y, 29), new THREE.Vector3(-3, y - .8, 29), new THREE.Vector3(-.8, y, 29)]);
   scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, .09, 5), new THREE.MeshStandardMaterial({ color: '#a8915a', roughness: 1 })));
 }
-place('bigtree', -38, 22, { s: .75 });                      // seonangdang tree at the crossroads
+place('bigtree', -39, 15.5, { s: .75 });                   // seonangdang tree at the crossroads
 place('bridge', -19, 30, { y: 0 });                          // stone bridge with the sealed pier
 place('shrine', 0, -66, { s: 1 });                           // sansingak on the summit
 place('iljumun', 10, -40, { rot: .3, s: .85 });              // the temple gate
@@ -530,9 +530,9 @@ for (const e of ENTITIES) {
   if (!e.sprite || !PLACES[e.id] || PLACES[e.id][0] === null) continue;
   const [x, z] = PLACES[e.id];
   const tex = loader.load(e.sprite); tex.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: .95, depthWrite: false }));
-  const s = e.id === 'golden-pig' || e.id === 'bulgasari' ? 5 : 6.5;
-  sp.scale.set(s, s, 1); sp.center.set(.5, 0);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: .08, depthWrite: false, fog: false, toneMapped: false }));
+  const s = e.id === 'golden-pig' || e.id === 'bulgasari' ? 6.5 : 8.5;
+  sp.scale.set(s, s, 1); sp.userData.base = s; sp.renderOrder = 2; sp.center.set(.5, 0);
   if (PLACES[e.id][3] === 'under') { sp.position.set(x, ground(x, z) - (PLACES[e.id][4] || 3) - 2.4, z); under.add(sp); }
   else { sp.position.set(x + 3.2, ground(x + 3.2, z + 1.5) + .1, z + 1.5); scene.add(sp); }
   worldSprites.push(sp);
@@ -573,18 +573,19 @@ const regionEls = REGIONS.map(([x, z, name, ko]) => {
 });
 
 /* ----------------------------------------------------------- the diorama camera
-   A fixed tilt that eases lower as you zoom in. Drag pans the board, the wheel zooms,
-   and the view turns in quarter steps so north is always one of four sides. */
+   A fixed tilt that eases lower as you zoom in. Drag turns and tilts the board, right-drag pans,
+   the wheel zooms; the buttons and Q/E still turn it in quarter steps. */
 const R_MIN = 38, R_MAX = 360, QUARTER = Math.PI / 2;
 const phiFor = r => lerp(1.02, .7, sstep(R_MIN, R_MAX, r));        // angle from straight down: low and cinematic up close, map-like from afar
 const OVERVIEW = { target: new THREE.Vector3(0, 0, -4), r: 330, theta: 0 };
-const target = OVERVIEW.target.clone(), want = { target: target.clone(), r: OVERVIEW.r, theta: 0 };
-const cur = { r: 420, theta: -.35 };
+const target = OVERVIEW.target.clone(), want = { target: target.clone(), r: OVERVIEW.r, theta: 0, tilt: 0 };
+const cur = { r: 420, theta: -.35, tilt: 0 };
+const phiNow = () => clamp(phiFor(cur.r) + cur.tilt, .12, 1.4);   // drag up/down tilts the board away from the zoom-linked default
 function camUpdate(dt) {
   const k = 1 - Math.pow(.002, dt);
   target.lerp(want.target, k);
-  cur.r += (want.r - cur.r) * k; cur.theta += (want.theta - cur.theta) * k;
-  const phi = phiFor(cur.r);
+  cur.r += (want.r - cur.r) * k; cur.theta += (want.theta - cur.theta) * k; cur.tilt += (want.tilt - cur.tilt) * k;
+  const phi = phiNow();
   camera.position.set(target.x + cur.r * Math.sin(phi) * Math.sin(cur.theta), target.y + cur.r * Math.cos(phi), target.z + cur.r * Math.sin(phi) * Math.cos(cur.theta));
   const minY = ground(camera.position.x, camera.position.z) + 4;
   if (camera.position.y < minY) camera.position.y = minY;
@@ -595,7 +596,7 @@ const surfaceY = (x, z) => { let h = 0; for (const [dx, dz] of [[0, 0], [6, 0], 
 function panBy(dx, dy) {   // screen pixels → ground movement, so the land follows the pointer
   const h = host.clientHeight || 600, wpp = 2 * cur.r * Math.tan(FOV * Math.PI / 360) / h;
   const right = new THREE.Vector3(Math.cos(cur.theta), 0, -Math.sin(cur.theta)), fwd = new THREE.Vector3(-Math.sin(cur.theta), 0, -Math.cos(cur.theta));
-  want.target.addScaledVector(right, -dx * wpp).addScaledVector(fwd, dy * wpp / Math.cos(phiFor(cur.r)));
+  want.target.addScaledVector(right, -dx * wpp).addScaledVector(fwd, dy * wpp / Math.max(.3, Math.cos(phiNow())));
   clampTarget(); want.target.y = surfaceY(want.target.x, want.target.z) * .6;
 }
 const snapTheta = () => { want.theta = Math.round(want.theta / QUARTER) * QUARTER; };
@@ -605,7 +606,7 @@ let dragMode = null, last = null, moved = 0, pinchD = 0;
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
-  dragMode = (e.button === 2 || e.shiftKey) ? 'turn' : 'pan'; last = [e.clientX, e.clientY]; moved = 0;
+  dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'turn'; last = [e.clientX, e.clientY]; moved = 0;
   if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinchD = Math.hypot(a[0] - b[0], a[1] - b[1]); dragMode = 'pan'; }
   stopTour(false);
 });
@@ -617,12 +618,12 @@ canvas.addEventListener('pointermove', e => {
     if (pinchD) want.r = clamp(want.r * pinchD / d, R_MIN, R_MAX); pinchD = d;
   }
   const dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
-  if (dragMode === 'turn' && pointers.size === 1) want.theta -= dx * .006;
+  if (dragMode === 'turn' && pointers.size === 1) { want.theta -= dx * .006; want.tilt = clamp(want.tilt - dy * .004, -.9, .55); }
   else panBy(pointers.size === 2 ? dx / 2 : dx, pointers.size === 2 ? dy / 2 : dy);
 });
 const endPointer = e => {
   pointers.delete(e.pointerId);
-  if (!pointers.size) { if (dragMode === 'turn') snapTheta(); if (moved < 6 && e.type === 'pointerup') click(e); dragMode = null; }
+  if (!pointers.size) { if (moved < 6 && e.type === 'pointerup') click(e); dragMode = null; }
   pinchD = 0;
 };
 canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
@@ -633,7 +634,7 @@ canvas.addEventListener('dblclick', e => {
   want.target.set(hit.point.x, Math.max(hit.point.y, 0) * .6, hit.point.z); clampTarget(); want.r = Math.min(want.r, 110);
 });
 
-function goOverview() { want.target.copy(OVERVIEW.target); want.r = OVERVIEW.r; snapTheta(); }
+function goOverview() { want.target.copy(OVERVIEW.target); want.r = OVERVIEW.r; want.tilt = 0; snapTheta(); }
 const nav = document.createElement('div');
 nav.className = 'map-panel map-nav'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', tr('viewControls'));
 nav.innerHTML = `<button data-nav="rotl" title="${tr('turnLeft')} (Q)" aria-label="${tr('turnLeft')}">⟲</button>
@@ -649,7 +650,7 @@ const compassNeedle = nav.querySelector('.compass span');
 function navDo(k) {
   if (k === 'rotl') { snapTheta(); want.theta -= QUARTER; }
   if (k === 'rotr') { snapTheta(); want.theta += QUARTER; }
-  if (k === 'north') want.theta = Math.round(want.theta / (Math.PI * 2)) * Math.PI * 2;
+  if (k === 'north') { want.theta = Math.round(want.theta / (Math.PI * 2)) * Math.PI * 2; want.tilt = 0; }
   if (k === 'in') want.r = clamp(want.r * .7, R_MIN, R_MAX);
   if (k === 'out') want.r = clamp(want.r / .7, R_MIN, R_MAX);
   if (k === 'home') { closeCard(); goOverview(); }
@@ -792,6 +793,8 @@ function frame(now) {
   if (Math.abs(viewShift) > .5) camera.setViewOffset(w, h, viewShift, 0, w, h); else camera.clearViewOffset();
   post.uniforms.focusX.value = .5 - viewShift / w;
   compassNeedle.style.transform = `rotate(${cur.theta}rad)`;
+  const grow = clamp(cur.r / 95, 1, 2.2);   // painted figures stay legible from the whole-valley view
+  for (const sp of worldSprites) { const s = sp.userData.base * (sp.parent === scene ? grow : 1); sp.scale.set(s, s, 1); }
   for (const m of fx) m.uniforms.time.value = t;
   waterMat.uniforms.time.value = t;
 
