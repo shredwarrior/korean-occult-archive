@@ -221,6 +221,10 @@ const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color
 moonGlow.scale.setScalar(60); moonGroup.add(moonGlow);
 const dog = new THREE.Mesh(new THREE.CircleGeometry(8.4, 48), new THREE.MeshBasicMaterial({ color: '#05070a', fog: false }));
 dog.position.z = .05; moonGroup.add(dog);
+// Bulgae itself: the painted fire dog leaps across the moon just ahead of its bite
+const fireDog = new THREE.Mesh(new THREE.PlaneGeometry(15, 15), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+{ const e = ENTITIES.find(x => x.id === 'bulgae'); if (e?.sprite) { const tx = new THREE.TextureLoader().load(e.sprite); tx.colorSpace = THREE.SRGBColorSpace; fireDog.material.map = tx; } else fireDog.visible = false; }
+fireDog.position.z = .3; moonGroup.add(fireDog);
 const COMET_POS = new THREE.Vector3(66 * WS, 46, -86 * WS);
 {
   const c = document.createElement('canvas'); c.width = 512; c.height = 64;
@@ -500,6 +504,47 @@ const SEGS = 26;
 const imugi = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: '#203a33', emissive: '#0d3a30', emissiveIntensity: .6, roughness: .4, metalness: .2 }), SEGS);
 scene.add(imugi);
 
+/* The imugi as a real serpent: tools/blender/creatures.py models it straight along +x (snout at 0, tail at L);
+   every frame its vertices are bent onto the swimming path, so it coils, surfaces and dives as one body,
+   chasing the wish-granting pearl it has not yet won. Falls back to the bead chain above if the kit is missing. */
+let swimSerpent = null;
+try {
+  const CK = await loadKit('creatures'), L = 26, S = 200, up = new THREE.Vector3(0, 1, 0);
+  const mk = (geo, mat) => {
+    const g = geo.clone(), base = geo.attributes.position.array.slice(), nb = Float32Array.from(geo.attributes.normal.array, v => v / 127);
+    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nb.length), 3));
+    const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.castShadow = true; scene.add(m); return { g, base, nb, m };
+  };
+  const parts = [mk(CK.imugi.main, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .38, metalness: .25 })), mk(CK.imugi.glow, glowMat)];
+  const pearl = new THREE.Group(); pearl.add(new THREE.Mesh(CK.yeouiju.glow, glowMat)); if (CK.yeouiju.main) pearl.add(new THREE.Mesh(CK.yeouiju.main, kitMat));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#9fe8ff', transparent: true, opacity: .7, blending: THREE.AdditiveBlending, depthWrite: false }));
+  halo.scale.setScalar(4); pearl.add(halo); scene.add(pearl);
+  const P = Array.from({ length: S + 1 }, () => new THREE.Vector3()), T = P.map(() => new THREE.Vector3()), U = P.map(() => new THREE.Vector3()), Sd = P.map(() => new THREE.Vector3());
+  const spine = (u, t, out) => {   // a looping circuit of the mountain lake, surfacing now and then, head raised when it does
+    const a = t * .25 - u * 3.5, rr = 7 + Math.sin(a * 2.3) * 1.2, rise = Math.max(0, Math.sin(t * .35));
+    const y = -1.1 + rise * .9 * Math.sin(u * 13 + t) + Math.sin(u * 15.6 - t * 2) * .2 + (u < .1 ? rise * (1 - u * 10) * .8 : 0);
+    return out.set(46 * WS + Math.cos(a) * rr, y, -22 * WS + Math.sin(a) * rr);
+  };
+  imugi.count = 0;
+  swimSerpent = (t, on) => {
+    parts.forEach(p => p.m.visible = on); pearl.visible = on; if (!on) return;
+    for (let i = 0; i <= S; i++) spine(i / S, t, P[i]);
+    for (let i = 0; i <= S; i++) { T[i].subVectors(P[Math.max(0, i - 1)], P[Math.min(S, i + 1)]).normalize(); Sd[i].crossVectors(T[i], up).normalize(); U[i].crossVectors(Sd[i], T[i]); }
+    for (const { g, base, nb } of parts) {
+      const pos = g.attributes.position.array, nor = g.attributes.normal.array;
+      for (let k = 0; k < base.length; k += 3) {
+        const x = base[k], y = base[k + 1], z = base[k + 2], i = Math.max(0, Math.min(S, Math.round(x / L * S)));
+        const p = P[i], tt = T[i], uu = U[i], ss = Sd[i], dx = x - i / S * L;     // dx keeps horns and whiskers reaching past the snout
+        pos[k] = p.x + tt.x * dx + uu.x * y + ss.x * z; pos[k + 1] = p.y + tt.y * dx + uu.y * y + ss.y * z; pos[k + 2] = p.z + tt.z * dx + uu.z * y + ss.z * z;
+        const nx = nb[k], ny = nb[k + 1], nz = nb[k + 2];
+        nor[k] = tt.x * nx + uu.x * ny + ss.x * nz; nor[k + 1] = tt.y * nx + uu.y * ny + ss.y * nz; nor[k + 2] = tt.z * nx + uu.z * ny + ss.z * nz;
+      }
+      g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true;
+    }
+    pearl.position.copy(P[0]).addScaledVector(T[0], 2.2); pearl.position.y += 1.2 + Math.sin(t * 2) * .25; pearl.rotation.y = t;
+  };
+} catch (err) { console.warn('creature models unavailable, using the bead serpent', err); }
+
 /* ------------------------------------------- underground & underwater */
 const under = new THREE.Group(); under.visible = false; scene.add(under);
 const rockMat = new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 1, flatShading: true, transparent: true, opacity: .55, side: THREE.DoubleSide });
@@ -570,6 +615,11 @@ for (const e of ENTITIES) {
   if (PLACES[e.id][3] === 'under') { sp.position.set(x, ground(x, z) - (PLACES[e.id][4] || 3) - 2.4, z); under.add(sp); }
   else { sp.position.set(x + 3.2, ground(x + 3.2, z + 1.5) + .1, z + 1.5); scene.add(sp); }
   worldSprites.push(sp);
+}
+{ // the toad that repays a kindness, facing the great centipede in the sea-cliff cave
+  const [x, z, , , depth] = PLACES.jine, tx = loader.load(`${P}/img/sprite-jine-toad.webp`); tx.colorSpace = THREE.SRGBColorSpace;
+  const toad = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, alphaTest: .08, depthWrite: false })); toad.center.set(.5, 0); toad.scale.set(5.5, 5.5, 1);
+  toad.position.set(x - 2.5, ground(x - 2.5, z + 1.5) - (depth || 3) - 2.4, z + 1.5); under.add(toad);
 }
 
 /* ------------------------------------------------------------ markers */
@@ -735,6 +785,23 @@ function hover(e) { canvas.style.cursor = pick(e) ? 'pointer' : 'grab'; }
 function click(e) { const id = pick(e); if (id) select(id); else centreOn(groundAt(e)); }   // empty land: bring that spot to the centre
 
 /* ---------------------------------------------------------- selection */
+/* The selected creature's painted figure stands in the left column, between the title and the layer controls */
+const figure = $('#map-figure');
+function layoutFigure() {
+  if (!figure) return;
+  const l = document.querySelector('.map-layers'), top = 18, bottom = (l ? l.offsetHeight : 0) + 34;   // the title fades while a figure is up
+  figure.style.top = top + 'px'; figure.style.bottom = bottom + 'px';
+  figure.classList.toggle('is-cramped', host.clientHeight - top - bottom < 170);
+}
+function showFigure(e) {
+  if (!figure) return;
+  if (!e.sprite) { figure.classList.remove('is-open'); figure.parentElement.classList.remove('has-figure'); return; }
+  layoutFigure();
+  const img = figure.querySelector('img'); img.src = e.sprite; img.alt = e.name;
+  figure.querySelector('figcaption').innerHTML = `${esc(e.name)} <span lang="ko">${esc(e.ko)}</span>`;
+  figure.style.setProperty('--c', e.color); figure.classList.add('is-open'); figure.parentElement.classList.toggle('has-figure', !figure.classList.contains('is-cramped'));
+}
+addEventListener('resize', layoutFigure);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 let tour = null;
 function select(id, { fly = true } = {}) {
@@ -751,10 +818,10 @@ function select(id, { fly = true } = {}) {
   const media = e.img ? `<div class="mc-media" style="background-image:url(${e.img})"></div>` : `<div class="mc-media"><div class="seal-art" style="--c:${e.color}">${e.seal}</div></div>`;
   const tourNav = tour ? `<p class="mc-place" style="margin-top:.8rem">${tr('journeyStop', { n: tour.j.number, i: tour.i + 1, total: tour.j.stops.length })}</p><div class="mc-actions" style="margin-top:.4rem"><button class="btn" data-tour="-1" ${tour.i === 0 ? 'disabled' : ''}>← ${tr('prev')}</button><button class="btn btn-primary" data-tour="1">${tour.i + 1 === tour.j.stops.length ? tr('finish') : tr('nextStop') + ' →'}</button></div>` : '';
   card.innerHTML = `<button class="close" aria-label="${tr('close')}">×</button>${media}<div class="mc-body"><span class="class-tag" style="--c:${e.color}">${esc(e.className)} · ${esc(e.subtype)}</span><h2>${esc(e.name)} <span class="ko" lang="ko">${esc(e.ko)}</span></h2><p class="mc-place">◆ ${esc(m.place)}</p><p class="tagline">${esc(e.tagline)}</p><p>${esc(e.summary)}</p><div class="mc-actions"><a class="btn btn-primary" href="${P}/entries/${e.id}/">${tr('readEntry')}</a>${m.layer === 'under' || m.layer === 'water' ? `<button class="btn" data-xray>${tr(xray ? 'xrayOff' : 'xrayOn')}</button>` : ''}</div>${tourNav}</div>`;
-  card.classList.add('is-open');
+  card.classList.add('is-open'); showFigure(e);
   history.replaceState(null, '', `#${id}`);
 }
-function closeCard() { if (autoXray) { autoXray = false; setXray(false); } card.classList.remove('is-open'); markers.forEach(x => x.pin.classList.remove('is-active')); stopTour(true); history.replaceState(null, '', location.pathname); }
+function closeCard() { figure?.classList.remove('is-open'); figure?.parentElement.classList.remove('has-figure'); if (autoXray) { autoXray = false; setXray(false); } card.classList.remove('is-open'); markers.forEach(x => x.pin.classList.remove('is-active')); stopTour(true); history.replaceState(null, '', location.pathname); }
 card.addEventListener('click', ev => {
   if (ev.target.closest('.close')) closeCard();
   const xb = ev.target.closest('[data-xray]'); if (xb) { autoXray = false; setXray(!xray); xb.textContent = tr(xray ? 'xrayOff' : 'xrayOn'); }
@@ -859,6 +926,7 @@ function frame(now) {
   moonGroup.quaternion.copy(camera.quaternion);
   const cyc = (t % 60) / 60, off = (cyc - .18) * 190;      // every minute the fire dog crosses the moon
   dog.position.x = off; dog.visible = Math.abs(off) < 26;
+  if (fireDog.material.map) { fireDog.position.x = off + 7.5; fireDog.position.y = Math.sin(t * 3) * .6 + 1.2; fireDog.rotation.z = Math.sin(t * 3) * .06; fireDog.visible = Math.abs(off) < 34; }
   const cover = clamp(1 - Math.abs(off) / 16, 0, 1);
   moonLight.intensity = 2.6 * (1 - cover * .7); moonGlow.material.opacity = .55 * (1 - cover * .75); waterMat.uniforms.eclipse.value = cover;
 
@@ -866,7 +934,8 @@ function frame(now) {
   gateLight.intensity = 50 + Math.sin(t * 1.7) * 20;
   mists.forEach((m, i) => { m.position.x = m.userData.x + Math.sin(t * .05 + i) * 6; });
 
-  for (let i = 0; i < SEGS; i++) {
+  if (swimSerpent) swimSerpent(t, spirit.visible);
+  else for (let i = 0; i < SEGS; i++) {
     const a = t * .25 - i * .13, rr = 7 + Math.sin(a * 2.3) * 1.2;
     const y = -1.1 + Math.max(0, Math.sin(t * .35)) * .9 * Math.sin(i * .5 + t) + Math.sin(i * .6 - t * 2) * .2;
     dummy.position.set(46 * WS + Math.cos(a) * rr, y, -22 * WS + Math.sin(a) * rr);

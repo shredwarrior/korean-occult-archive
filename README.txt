@@ -77,3 +77,5 @@ KOREAN VERSION (/ko/)
   Click empty land to centre it (double-click also zooms in). X toggles x-ray; x-ray switched on by picking an underground or
   water creature switches itself off when the card closes. The world is laid out in design units spread by WS (valley.js):
   use placeD()/lamp() with design coordinates. New map figures: content/sprite-prompts.json, then py tools/plates.py figures [ids].
+  Every entry has a map figure (static/img/sprite-<id>.webp); the selected one also stands in the left column beside the card.
+  The imugi is a Blender mesh (tools/blender/creatures.py -> static/models/creatures.*) bent along its swim path each frame.

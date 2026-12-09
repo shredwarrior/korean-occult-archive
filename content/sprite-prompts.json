@@ -58,5 +58,90 @@
   "id": "haetae",
   "ref": "haetae",
   "prompt": "Haetae (haechi), the living beast of judgement: a heavy, low, lion-like creature with a curled mane, scaled flanks, a single horn rising from its brow, broad paws, standing four-square and looking straight out to judge the guilty; stern, ancient and dangerous, carved-stone colours come alive."
+ },
+ {
+  "id": "imugi",
+  "ref": "imugi",
+  "prompt": "Imugi, a great serpent that has waited a thousand years in a black pool and failed to become a dragon. The SERPENT ITSELF is the subject and must fill the frame: a thick, heavy, unmistakable snake body, dark slate-green on top with pale cream belly plates, rearing up in two big coils, its HEAD large and clearly drawn at the top — long wedge-shaped snake head with angry amber eyes, nostril whiskers, and only two stubby unformed horn buds (it never became a dragon), jaws parted to show fangs. No legs, no wings. A small glowing pale-blue pearl (yeouiju) floats just beyond its reach above the head. Only a little splash of dark water at the very bottom. The body must NOT be made of water or mist."
+ },
+ {
+  "id": "bari",
+  "ref": "bari",
+  "prompt": "Princess Bari, the abandoned seventh daughter who walked to the otherworld for the water of life and became the guide of the dead: a young woman in a torn, travel-worn white and pale-yellow hanbok, a calabash gourd of life-water tied at her waist, a willow staff in one hand, walking forward determinedly, ankle-deep in black water with a few pale drowned hands reaching up around her feet; behind her head a faint glow. Dignified, sorrowful, resolute."
+ },
+ {
+  "id": "bujeok",
+  "ref": "bujeok",
+  "prompt": "A Korean bujeok talisman as a free-standing object: a long strip of yellow mulberry paper brushed in vermilion cinnabar with spiralling sigils, stylised characters and a small tiger figure (illegible, no real text), pasted to a short weathered wooden door-post; a shadowy clawed hand recoils from it, smoking where it touched. Below, a small inkstone and brush."
+ },
+ {
+  "id": "geumjul",
+  "ref": "geumjul",
+  "prompt": "A geumjul taboo rope as a free-standing object: two short wooden gateposts with a thick left-twisted straw rope slung between them, hung with bright red chili peppers, lumps of black charcoal, green pine sprigs and white paper strips; the rope sags slightly; long-haired shadow wisps pressing against the far side but stopped at the rope."
+ },
+ {
+  "id": "pungsu",
+  "ref": "pungsu",
+  "prompt": "A pungsu geomancer (jigwan) at work: an older Joseon man in a black horsehair gat and grey robes, holding up a round wooden geomantic compass (naegyeong/ phase rings) in both hands, studying the land ahead with narrowed eyes, a rolled survey map tucked under his arm, a walking staff leaning against him; at his feet a small turf burial mound edge. Calm, scholarly, slightly ominous."
+ },
+ {
+  "id": "samsin",
+  "ref": "samsin",
+  "prompt": "Samsin Halmeoni, the birth grandmother goddess: a vast, kindly but uncanny old woman in plain white hanbok, hair in a white bun, bending forward protectively with large open hands, half-translucent and luminous at the edges; in front of her a small low table with a bowl of white rice, a bowl of seaweed soup and a lamp, and a rice-filled gourd draped with white paper. Warm, ancient, watchful."
+ },
+ {
+  "id": "seongju",
+  "ref": "seongju",
+  "prompt": "Seongju, the house god who lives in the main ridge beam, shown as an OBJECT only (no body, no arms, no legs, no person): a short horizontal section of a massive dark wooden ridge beam resting on two short carved bracket posts; tied to the beam a folded white paper and a hank of white thread, rice grains stuck to the wood; out of the wood grain on the beam's face a stern bearded face in a black official's hat is carved/emerging, eyes open and watching; beneath the beam on the floor a lidded earthenware rice jar."
+ },
+ {
+  "id": "ssitgimgut",
+  "ref": "ssitgimgut",
+  "prompt": "A Jindo ssitgimgut shaman washing the dead: a woman shaman (dangol) in a white robe and a white peaked paper hat, kneeling and sprinkling water with a pine-needle brush over a straw-mat rolled bundle (yeongdon) that stands upright, topped with a small bowl; a long white cloth (gil-dakkeum, the road for the soul) trails out from it, with a tiny white paper soul-figure riding on the cloth; three bowls of water beside her. Mournful, tender."
+ },
+ {
+  "id": "yoseong",
+  "ref": "yoseong",
+  "prompt": "Yoseong, a baleful star: a court astronomer of the Joseon observatory in a black official hat and dark-blue robe, kneeling on a stone platform beside a bronze armillary sphere, brush poised over paper, staring up in fear; above him, a pale broom-tailed comet streaking diagonally, its tail pointing down past him. Composition: the man, the armillary and the comet together as one tall cut-out, comet near the top."
+ },
+ {
+  "id": "yeongno",
+  "ref": "yeongno",
+  "prompt": "Yeongno, the devouring beast of the southern Korean mask dramas: a long, sinuous, dragon-bodied creature covered in greenish-gold overlapping scales, coiled in an S on short clawed legs, with a big carved-mask-like BIRD face — a great hooked beak, bulging painted eyes, a tall peaked red-and-blue headdress, a reed flute held in its beak; one clawed foot rests on a dropped folding fan and a horsehair gat. Menacing and theatrical, like a masked-dance costume come alive."
+ },
+ {
+  "id": "gildal",
+  "ref": "gildal",
+  "prompt": "Gildal, the Silla spirit who served at court and turned into a fox: a figure mid-transformation, the upper body still a young Silla official in red court robes and a black court hat, but the lower half already a running red-gold fox with a bushy tail, hands becoming paws, face lengthening into a fox muzzle; dark clawed shadow-wisps lunging at it from behind. Fleeing, desperate."
+ },
+ {
+  "id": "golden-pig",
+  "ref": "golden-pig",
+  "prompt": "The Golden Pig of the mountain cave: an enormous wild boar lying half-curled, its whole coat made of thick bristles that SHINE BRIGHT GOLD like gold wire, gleaming yellow-gold and amber highlights everywhere (a golden animal, not grey or brown), long yellowed tusks, small cunning half-open eyes; a thin red silk thread caught round one tusk trails away to the side; beside it on a small patch of cave floor an embroidered woman's shoe and a silver hairpin."
+ },
+ {
+  "id": "yeoksin",
+  "ref": "yeoksin",
+  "prompt": "Yeoksin, the plague spirit of the Cheoyong tale: a tall, gaunt man-shaped spirit in a dark hooded robe, skin ashen and dotted with feverish red pocks, a faint heat-shimmer around his outline, reaching toward a gatepost on which hangs a red-faced Cheoyong mask with a flower hat; the spirit flinches back from the mask, kneeling, one hand raised. Feverish, uncanny."
+ },
+ {
+  "id": "myeongdu",
+  "ref": "myeongdu",
+  "prompt": "Myeongdu, the medium who keeps a dead child's spirit: a woman shaman in a red-and-white robe seated cross-legged, eyes rolled up white, holding up a round polished bronze shaman's mirror (myeongdu) that glows; above her shoulder, small and floating, the pale translucent spirit of a young girl in an old-fashioned hanbok, giggling with a finger to her lips. Paper streamers hang behind. Eerie, intimate."
+ },
+ {
+  "id": "changgwi",
+  "ref": "changgwi",
+  "prompt": "Changgwi, the ghost enslaved to the tiger that ate it: a translucent pale ghost of a villager in a torn gat and tattered white clothes, mouth open as if calling sweetly, beckoning with one hand; directly behind it and partly overlapping, a great striped tiger crouches low with glowing amber eyes, the ghost's feet chained by a faint ghostly cord to the tiger's paw. Lure and predator together."
+ },
+ {
+  "id": "sansin",
+  "ref": "sansin",
+  "prompt": "Sansin, the mountain god: a white-bearded elder in flowing white and pale-blue robes and a scholar's cap, holding a gnarled staff and a fan, seated on a rock; at his side a large Korean tiger lies with paws crossed, its head up and amber eyes watchful; a twisted red pine branch above. Serene, powerful, as in Korean sansindo shrine paintings."
+ },
+ {
+  "id": "dokkaebi",
+  "ref": "dokkaebi",
+  "prompt": "Dokkaebi, the Korean goblin: a big, hulking, shaggy figure with a coat of straw-like matted hair, a broad grinning face with glowing eyes and a single short horn, holding a knobbed wooden club (bangmangi) over its shoulder, crouched and ready to wrestle; a worn-out old straw broom lies at its feet, hinting at what it was born from; small blue-green dokkaebi fires float around it. Mischievous, strong, not cute."
  }
 ]
