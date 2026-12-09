@@ -519,7 +519,7 @@ for (const j of journeys) {
       <div class="map-toggles"><label><input type="checkbox" id="t-spirit" checked>${L('Spirit sight (wisps & dokkaebi fire)', '영안 (도깨비불과 혼불)')}</label><label><input type="checkbox" id="t-xray">${L('X-ray: underground &amp; underwater', '투시: 땅속과 물속')}</label><label><input type="checkbox" id="t-labels" checked>${L('Region names', '지역 이름')}</label><label><input type="checkbox" id="t-tilt" checked>${L('Miniature lens (tilt-shift)', '미니어처 렌즈 (틸트 시프트)')}</label></div></section>
     <figure class="map-figure" id="map-figure"><img alt="" decoding="async"><figcaption></figcaption></figure>
     <article class="map-panel map-card" id="map-card" aria-live="polite"></article>
-    <div class="map-hint">${L('Drag to turn and tilt · right-drag or shift-drag to move · click the land to centre it · X for x-ray · scroll or +/− to zoom · double-click to centre', '끌어서 회전·기울이기 · 오른쪽/Shift 끌기로 이동 · 스크롤 또는 +/−로 확대 · 더블클릭으로 중앙')}</div>
+    <div class="map-hint">${L('Drag to turn and tilt · right-drag or shift-drag to move · click the land to centre it · X for x-ray · scroll or +/− to zoom · double-click to centre · / to search', '끌어서 회전·기울이기 · 오른쪽/Shift 끌기로 이동 · 스크롤 또는 +/−로 확대 · 더블클릭으로 중앙 · / 키로 검색')}</div>
   </div>
   <noscript><div class="map-fallback container"><p>${L('The 3D valley needs JavaScript and WebGL. Browse the <a href="/archive/">archive</a> instead.', '3D 계곡에는 JavaScript와 WebGL이 필요합니다. 대신 <a href="/archive/">아카이브</a>를 둘러보세요.')}</p></div></noscript>
 </div>`;

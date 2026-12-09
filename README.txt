@@ -79,3 +79,29 @@ KOREAN VERSION (/ko/)
   use placeD()/lamp() with design coordinates. New map figures: content/sprite-prompts.json, then py tools/plates.py figures [ids].
   Every entry has a map figure (static/img/sprite-<id>.webp); the selected one also stands in the left column beside the card.
   The imugi is a Blender mesh (tools/blender/creatures.py -> static/models/creatures.*) bent along its swim path each frame.
+
+3D VALLEY — PHASE 1 LOOK (local test, /map-test/ only)
+  static/js/valley-hq.js    render pipeline: depth AO, bloom chain, moon shafts, focus blur on the selected
+                            creature (or the tilt-shift band), FXAA, display-space grading, grain.
+                            No MSAA with the depth texture: on ANGLE/D3D11 that combination renders lit
+                            surfaces black. Grade only after converting to display space (linear contrast crushes the night).
+  static/js/valley-look.js  textured terrain (splat weights from the bake) and the new water: planar
+                            reflection, flow along the river, depth tint, shore lace, moon glint.
+  tools/textures.py         ground detail textures (gpt-image-2) → static/textures/*.webp + normal maps.
+                            `py tools/textures.py --only-post` redoes the seamless/normal step only.
+  tools/bake_terrain.mjs    now also writes 4 splat weights per vertex (rock, path, mud, forest floor).
+  static/js/valley-life.js  phase 2: wind on trees and reeds (gusts roll across the valley), ~68k instanced grass
+                            tufts on the bake's grassy ground (coloured from it, fade out beyond ~200 units,
+                            cleared round each figure), contact shadows and a slow breath for the painted figures.
+                            Frame hooks (onFrame) now run last in the loop, just before rendering.
+  static/js/valley-play.js  interaction phase: autofocus while zooming (lens focuses on the depth under the pointer),
+                            eased arc flights to a picked creature (any drag/wheel takes over), hover glow (HDR colour
+                            into the bloom) and figure picking, focus dimming of everything else while a card is open,
+                            search ("/" — name, Korean, class, place), minimap with the camera's view (click/drag to go),
+                            synthesized ambient sound (wind, water near the river, insects up close, a bell), off by default.
+                            Hooks it uses in valley.js: HOOKS.preCam / onSelect / onClose / pick.
+  Debug switches on /map-test/: ?noplay ?nolife ?nograss ?notex ?nowater ?norefl ?nohq ?hqdbg=1 (raw scene) 2 (AO) 3 (bloom) 4 (depth)
+  Captures: node tools/scene_test/cdp_shot.mjs out.png "http://localhost:8000/map-test/?shot" ["<view js>"] [settle ms]
+            waits for the first frame, pins the fire-dog eclipse clear, prints fps and console errors.
+            View js gets K = { want, cur, target, camera, PLACES, WS, select, snap }; return a value to print it,
+            set K.noSnap = true to leave the camera moving. The screenshot is taken before the fps sample.

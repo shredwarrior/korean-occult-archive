@@ -781,12 +781,13 @@ function shiftWanted() {
   return w / 2 - (left + right) / 2;
 }
 
+const HOOKS = { preCam: [], onSelect: [], onClose: [], pick: [] };   // used by optional modules (valley-play.js)
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 const setNdc = e => { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); };
 function pick(e) {
   setNdc(e); ray.setFromCamera(ndc, camera);
   const hit = ray.intersectObjects(markers.filter(m => m.visible).map(m => m.orb))[0];
-  return hit?.object.userData.id;
+  return hit?.object.userData.id ?? HOOKS.pick.reduce((id, f) => id || f(ray), null);
 }
 function hover(e) { canvas.style.cursor = pick(e) ? 'pointer' : 'grab'; }
 function click(e) { const id = pick(e); if (id) select(id); else centreOn(groundAt(e)); }   // empty land: bring that spot to the centre
@@ -827,8 +828,9 @@ function select(id, { fly = true } = {}) {
   card.innerHTML = `<button class="close" aria-label="${tr('close')}">×</button>${media}<div class="mc-body"><span class="class-tag" style="--c:${e.color}">${esc(e.className)} · ${esc(e.subtype)}</span><h2>${esc(e.name)} <span class="ko" lang="ko">${esc(e.ko)}</span></h2><p class="mc-place">◆ ${esc(m.place)}</p><p class="tagline">${esc(e.tagline)}</p><p>${esc(e.summary)}</p><div class="mc-actions"><a class="btn btn-primary" href="${P}/entries/${e.id}/">${tr('readEntry')}</a>${m.layer === 'under' || m.layer === 'water' ? `<button class="btn" data-xray>${tr(xray ? 'xrayOff' : 'xrayOn')}</button>` : ''}</div>${tourNav}</div>`;
   card.classList.add('is-open'); showFigure(e);
   history.replaceState(null, '', `#${id}`);
+  for (const f of HOOKS.onSelect) f(m, fly);
 }
-function closeCard() { figure?.classList.remove('is-open'); figure?.parentElement.classList.remove('has-figure'); if (autoXray) { autoXray = false; setXray(false); } card.classList.remove('is-open'); markers.forEach(x => x.pin.classList.remove('is-active')); stopTour(true); history.replaceState(null, '', location.pathname); }
+function closeCard() { for (const f of HOOKS.onClose) f(); figure?.classList.remove('is-open'); figure?.parentElement.classList.remove('has-figure'); if (autoXray) { autoXray = false; setXray(false); } card.classList.remove('is-open'); markers.forEach(x => x.pin.classList.remove('is-active')); stopTour(true); history.replaceState(null, '', location.pathname); }
 card.addEventListener('click', ev => {
   if (ev.target.closest('.close')) closeCard();
   const xb = ev.target.closest('[data-xray]'); if (xb) { autoXray = false; setXray(!xray); xb.textContent = tr(xray ? 'xrayOff' : 'xrayOn'); }
@@ -903,27 +905,38 @@ postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post));
 /* --------------------------------------------------------- frame loop */
 const proj = new THREE.Vector3(), dummy = new THREE.Object3D();
 let lastT = performance.now(), started = false;
+let hq = null;         // optional render pipeline (valley-hq.js): replaces the plain render + tilt-shift pass
+const setRenderer = p => { hq = p; resize(); };
 function resize() {
   const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   const pr = renderer.getPixelRatio(); rt.setSize(Math.round(w * pr), Math.round(h * pr)); post.uniforms.res.value.set(w * pr, h * pr);
+  hq?.resize(Math.round(w * pr), Math.round(h * pr));
 }
 new ResizeObserver(resize).observe(host); resize();
 
 const onFrame = [];   // per-frame hooks (used by the local scene test)
+if (new URLSearchParams(location.search).has('shot')) window.KOA_V = { want, cur, target, camera, PLACES, WS, select: id => select(id), snap() { cur.r = want.r; cur.theta = want.theta; cur.tilt = want.tilt; target.copy(want.target); } };   // capture tool hook (tools/scene_test/cdp_shot.mjs)
+const V = { THREE, resize, scene, camera, renderer, ground, H, place, KIT, loadKit, kitMat, glowMat, PLACES, PATHS, RIVER, BOARD, rand, nearPlace, pathDist, riverDist, onFrame, MOON_POS, MOON_DIR, lamp, imugi, WS, setRenderer, waterMat, moonLight, target, card, moonGroup, dog, under, spirit, worldSprites, markers, terrainMesh, forestMeshes, FIGURE_ORDER, HOOKS, want, cur, target, select, closeCard, markers, ENTITIES, canvas, host, xrayIsOn: () => xray, tr, R_MIN, R_MAX, OVERVIEW };
+if (!new URLSearchParams(location.search).has('classic')) {   // HD terrain + look + life + interaction, tiered by device (valley-hd.js)
+  try { const { upgrade } = await import('./valley-hd.js' + new URL(import.meta.url).search); await upgrade(V); }
+  catch (err) { console.warn('valley upgrade failed: classic map', err); }
+}
 if (window.KOA_TEST) {
   const { default: extras } = await import('./valley-test.js' + new URL(import.meta.url).search);
-  await extras({ THREE, scene, camera, renderer, ground, H, place, KIT, loadKit, kitMat, glowMat, PLACES, PATHS, RIVER, BOARD, rand, nearPlace, pathDist, riverDist, onFrame, MOON_POS, lamp, imugi, WS, moonGroup, dog, under, spirit, worldSprites, markers, terrainMesh });
+  await extras(V);
 }
+// captures (?shot) start the minute-long fire-dog cycle just after an eclipse, so every screenshot sees the same clear moon
+const T_OFF = new URLSearchParams(location.search).has('shot') ? 60 - (performance.now() / 1000 % 60) + 33 : 0;
 function frame(now) {
-  const dt = Math.min(.12, (now - lastT) / 1000); lastT = now; const t = now / 1000;   // generous dt cap: slow machines still arrive where they are sent
+  const dt = Math.min(.12, (now - lastT) / 1000); lastT = now; const t = now / 1000 + T_OFF;   // generous dt cap: slow machines still arrive where they are sent
+  for (const f of HOOKS.preCam) f(t, dt);
   camUpdate(dt);
   const w = host.clientWidth, h = host.clientHeight;
   viewShift += (shiftWanted() - viewShift) * Math.min(1, dt * 6);
   if (Math.abs(viewShift) > .5) camera.setViewOffset(w, h, viewShift, 0, w, h); else camera.clearViewOffset();
   post.uniforms.focusX.value = .5 - viewShift / w;
   compassNeedle.style.transform = `rotate(${cur.theta}rad)`;
-  for (const f of onFrame) f(t, dt);
   const grow = clamp(cur.r / 110, 1, 1.8);   // painted figures stay legible from the whole-valley view
   for (const sp of worldSprites) { const s = sp.userData.base * (sp.parent === scene ? grow : 1); sp.scale.set(s, s, 1); }
   for (const m of fx) m.uniforms.time.value = t;
@@ -979,11 +992,12 @@ function frame(now) {
     r.el.style.transform = `translate(${(proj.x * .5 + .5) * w}px, ${(-proj.y * .5 + .5) * h}px) translate(-50%, -50%)`;
   }
   post.uniforms.amount.value += ((tiltToggle?.checked ?? true ? 1 : 0) - post.uniforms.amount.value) * Math.min(1, dt * 5);
-  renderer.setRenderTarget(rt); renderer.render(scene, camera);
-  renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  for (const f of onFrame) f(t, dt);   // last, so hooks can adjust anything the loop set this frame
+  if (hq) hq.render(t, dt, { tilt: post.uniforms.amount.value, focusX: post.uniforms.focusX.value, focus: card.classList.contains('is-open') ? target : null });
+  else { renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(postScene, postCam); }
   if (!started) { started = true; performance.mark("valley:first-frame"); console.info("valley ready in", Math.round(performance.measure("valley", "valley:start", "valley:first-frame").duration), "ms"); loading.classList.add('is-done'); const id = location.hash.slice(1); if (byId.has(id)) setTimeout(() => select(id), 600); }
   requestAnimationFrame(frame);
 }
-try { await renderer.compileAsync(scene, camera); await renderer.compileAsync(postScene, postCam); } catch (e) { /* older drivers: compile on first frame */ }
+try { await renderer.compileAsync(scene, camera); await renderer.compileAsync(postScene, postCam); await hq?.compile?.(); } catch (e) { /* older drivers: compile on first frame */ }
 requestAnimationFrame(frame);
 addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId.has(id)) select(id); });

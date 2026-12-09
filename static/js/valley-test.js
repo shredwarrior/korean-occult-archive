@@ -11,21 +11,8 @@ export default async function extras(V) {
   const nearPlace = (x, z, r) => V.nearPlace(x * WS, z * WS, r), pathDist = (x, z) => V.pathDist(x * WS, z * WS), riverDist = (x, z) => V.riverDist(x * WS, z * WS);
   const PATHS = V.PATHS.map(p => p.map(([x, z]) => [x / WS, z / WS]));
   Object.assign(KIT, await loadKit('test-assets'));
+  // the HD terrain and the three upgrade phases now load for every visitor (valley-hd.js); this adds only the experimental props
 
-  /* ---------------- baked high-definition terrain (tools/bake_terrain.mjs): one indexed mesh, smooth normals, baked colour */
-  {
-    const base = new URL('../models/', import.meta.url), meta = await (await fetch(new URL('terrain.json', base))).json();
-    const buf = await (await fetch(new URL('terrain.bin', base))).arrayBuffer(), { nx, nz, step, x0, z0, hmin, hmax } = meta, N = nx * nz;
-    const q = new Uint16Array(buf, 0, N), c8 = new Uint8Array(buf, N * 2, N * 3), pos = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) { pos[i * 3] = x0 + (i % nx) * step; pos[i * 3 + 1] = hmin + q[i] / 65535 * (hmax - hmin); pos[i * 3 + 2] = z0 + Math.floor(i / nx) * step; }
-    const idx = new Uint32Array((nx - 1) * (nz - 1) * 6); let k = 0;
-    for (let z = 0; z < nz - 1; z++) for (let x = 0; x < nx - 1; x++) { const a = z * nx + x, b = a + 1, c = a + nx, d = c + 1; idx.set([a, c, b, b, c, d], k); k += 6; }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const lut = Float32Array.from({ length: 256 }, (_, v) => (v /= 255, v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
-    geo.setAttribute('color', new THREE.BufferAttribute(Float32Array.from(c8, v => lut[v]), 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
-    geo.computeVertexNormals(); geo.computeBoundingSphere();
-    const m = V.terrainMesh; m.geometry.dispose(); m.geometry = geo; m.material.flatShading = false; m.material.needsUpdate = true;
-  }
   const R = (() => { let s = 99173; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   const local = (x, z, rot, lx, lz) => [x + lx * Math.cos(rot) + lz * Math.sin(rot), z - lx * Math.sin(rot) + lz * Math.cos(rot)];
   const placed = [];

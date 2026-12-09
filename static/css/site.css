@@ -536,3 +536,4 @@ html[lang="ko"] .site-title { letter-spacing: .08em; white-space: nowrap; }
   .lang-toggle { font-size: .72rem; }
   .lang-toggle span { padding: .3rem .45rem; }
 }
+@media (min-width: 861px) and (max-width: 1280px) { .map-hint { white-space: normal; text-align: center; max-width: calc(100vw - 620px); border-radius: 14px; } }

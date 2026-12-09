@@ -3,7 +3,7 @@
 // The height field H() is lifted straight out of static/js/valley.js, so props placed with ground() still sit on the land.
 // The bake adds what is too slow to do in the browser: twice-finer grid, rock detail on the mountains, strata on cliffs,
 // baked cavity shading (valleys darker, ridges lighter), wet riverbanks, shore foam and richer field colour.
-// terrain.bin = Uint16 heights (quantised to [hmin, hmax]) row by row, then Uint8 sRGB colours. Normals are computed on load.
+// terrain.bin = Uint16 heights (quantised to [hmin, hmax]) row by row, then Uint8 sRGB colours, then Uint8 splat weights ×4. Normals are computed on load.
 import fs from 'node:fs';
 
 const STEP = +(process.argv[2] || .6);
@@ -33,7 +33,7 @@ const K = Object.fromEntries(Object.entries({
 }).map(([k, v]) => [k, hex(v)]));
 const mix = (c, d, t) => { t = clamp(t, 0, 1); c[0] += (d[0] - c[0]) * t; c[1] += (d[1] - c[1]) * t; c[2] += (d[2] - c[2]) * t; return c; };
 
-const col = new Uint8Array(N * 3), c = [0, 0, 0];
+const col = new Uint8Array(N * 3), splat = new Uint8Array(N * 4), c = [0, 0, 0];   // splat: rock, path earth, wet mud, forest floor (grass = the rest)
 for (let i = 0; i < N; i++) {
   const ix = i % NX, iz = Math.floor(i / NX), x = X(i), z = Z(i), h = hs[i];
   const slope = Math.hypot(hAt(ix + 1, iz) - hAt(ix - 1, iz), hAt(ix, iz + 1) - hAt(ix, iz - 1)) / (2 * STEP);
@@ -59,6 +59,11 @@ for (let i = 0; i < N; i++) {
   const pd = h > 26 ? 9 : pathDist(x, z);
   if (pd < 1.6 && h > .2) { mix(c, K.road, (1 - sstep(.5, 1.5, pd)) * .85); mix(c, K.sand, (1 - sstep(0, .5, pd)) * .2 * n2); }
   const shade = (.86 + n * .22 + (n2 - .5) * .12) * clamp(1 - cav * .35, .62, 1.18);
+  const wR = clamp(sstep(.7, 1.3, slope) + sstep(24, 32, h), 0, 1);
+  const wE = h > .2 && h < 26 ? (1 - sstep(.6, 1.8, pd)) * (1 - wR) : 0;
+  const wM = (h < 1.4 ? 1 - sstep(-.2, 1.4, h) : 0) + (h > -.2 && h < 3 ? (1 - sstep(2.4, 5.5, rd)) * .7 : 0);
+  const wF = h > 5 && h < 30 ? sstep(5, 9, h) * (1 - wR) * (1 - wE) : 0;
+  [wR, wE, clamp(wM, 0, 1) * (1 - wR), wF].forEach((w, k) => splat[i * 4 + k] = Math.round(clamp(w, 0, 1) * 255));
   for (let k = 0; k < 3; k++) { const v = clamp(c[k] * shade, 0, 1); col[i * 3 + k] = Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055)); }
 }
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -66,6 +71,6 @@ function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; re
 let hmin = Infinity, hmax = -Infinity; for (const h of hs) { hmin = Math.min(hmin, h); hmax = Math.max(hmax, h); }
 const q = new Uint16Array(N); for (let i = 0; i < N; i++) q[i] = Math.round((hs[i] - hmin) / (hmax - hmin) * 65535);
 const out = new URL('../static/models/', import.meta.url);
-fs.writeFileSync(new URL('terrain.bin', out), Buffer.concat([Buffer.from(q.buffer), Buffer.from(col.buffer)]));
+fs.writeFileSync(new URL('terrain.bin', out), Buffer.concat([Buffer.from(q.buffer), Buffer.from(col.buffer), Buffer.from(splat.buffer)]));
 fs.writeFileSync(new URL('terrain.json', out), JSON.stringify({ version: 1, nx: NX, nz: NZ, step: STEP, x0: BOARD.x0, z0: BOARD.z0, hmin: +hmin.toFixed(4), hmax: +hmax.toFixed(4) }));
 console.log(`terrain ${NX}×${NZ} (${(N * 2 / 1e3).toFixed(0)}k triangles), ${((N * 5) / 1e6).toFixed(2)} MB`);
