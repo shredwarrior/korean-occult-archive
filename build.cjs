@@ -108,7 +108,14 @@ const dangerLabel = n => L(`Danger ${n} of 5`, `위험도 5 중 ${n}`);
 const dangerPips = n => `<span class="danger" title="${dangerLabel(n)}" aria-label="${dangerLabel(n)}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 
 const sealArt = e => `<div class="title-card" style="${cvar(e.class)}" aria-hidden="true"><span class="tc-glyph" lang="ko">${esc(cls(e.class).hanja)}</span><span class="tc-ko" lang="ko">${esc(e.ko.split(/[ ·(]/)[0])}</span><span class="tc-note">${L('Plate in preparation', '도판 준비 중')}</span></div>`;
-const mark = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="2" fill="none" stroke="#e6b46e" stroke-width="1.5"/><rect x="7" y="7" width="26" height="26" fill="#c8402e"/><path d="M13 13h14M20 13v15M14 20h12M14 28h12" stroke="#ecd27c" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
+/* The mark: 한 (han — the knot of grievance that keeps the dead from leaving), turned upside down, the way the world of the
+   dead mirrors ours. Strokes in writing order; the ring of ㅎ is the one point of cinnabar, a moon. sw: stroke weight
+   (heavier when small). The paths carry pathLength so the home hero can draw them. */
+const HAN = [['M30 16v7'], ['M17 27h26'], ['M64 12v50'], ['M64 37h12'], ['M24 68v18h56']];
+const hanMark = (sw = 6, cls = 'mark', ink = 'currentColor') => `<svg class="${cls}" viewBox="-6 -6 112 112" aria-hidden="true" focusable="false"><g transform="rotate(180 50 50)" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${HAN.map(([d], i) => `<path d="${d}" pathLength="1" style="--i:${i}"/>`).join('')}<circle class="moon" cx="30" cy="43" r="8" fill="#c8402e" stroke="none"/></g></svg>`;
+const mark = hanMark(7);
+/* big vertical Hangul beside page titles (replaces the old single hanja glyphs) */
+const glyph = t => `<span class="big-glyph" aria-hidden="true" lang="ko">${t}</span>`;
 
 /* -------------------------------------------------------------------- ads */
 function ad(kind, cls2 = '') {
@@ -144,7 +151,7 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <meta name="theme-color" content="#0d1210">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200;300;400;500&family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/site.css?v=${BUILD}">
 ${SITE.ads.enabled ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.client}" crossorigin="anonymous"></script>` : '<!-- AdSense: set SITE.ads.enabled in build.cjs -->'}
 <script>document.documentElement.classList.replace('no-js','js')</script>
@@ -217,12 +224,13 @@ function renderPages() {
 <section class="hero">
   <div class="hero-media" role="img" aria-label="${L('A mountain shrine on a cliff under a crescent moon', '초승달 아래 절벽 위의 산신당')}"></div><div class="hero-mist"></div>
   <div class="container hero-inner">
-    <p class="hero-kr" lang="ko">${L('귀신 · 신 · 요괴 · 살', 'GWISIN · SIN · YOGOE · SAL')}</p>
-    <h1>${L('Every voice in the mountain <em>belongs to someone.</em>', '산에서 들리는 모든 목소리에는 <em>주인이 있다.</em>')}</h1>
+    ${hanMark(2.4, 'hero-mark')}
+    <h1>${L('Every voice in the mountain belongs to someone.', '산에서 들리는 모든 목소리에는 주인이 있다.')}</h1>
+    <p class="hero-echo" lang="${L('ko', 'en')}">${L('산에서 들리는 모든 목소리에는 주인이 있다', 'Every voice in the mountain belongs to someone')}</p>
     <p class="lede">${L('A field guide to the things Korean tradition feared: the vengeful dead, man-eating demons, shapeshifters, reapers with your name on a list, curses sealed in jars — and what the old records say they did to people.', '한국의 전통이 두려워한 것들의 도감. 원한을 품은 죽은 이, 사람을 잡아먹는 악귀, 둔갑하는 요괴, 당신의 이름이 적힌 명부를 든 저승사자, 항아리에 봉인된 저주 — 그리고 옛 기록이 전하는, 그들이 사람에게 한 일.')}</p>
     <div class="hero-actions"><a class="btn btn-primary" href="/archive/">${L('Open the archive', '아카이브 열기')}</a><a class="btn" href="/journeys/called-off-the-path/">${L('Begin a guided journey', '안내 여정 시작하기')}</a></div>
-    <div class="hero-stats"><div><b>${beings.length}</b><span>${L('Terrors catalogued', '수록된 공포')}</span></div><div><b>${CLASS_ORDER.length}</b><span>${L('Classes', '분류')}</span></div><div><b>${journeys.length}</b><span>${L('Guided journeys', '안내 여정')}</span></div></div>
   </div>
+  <p class="hero-vertical" lang="ko" aria-hidden="true">보이지 않는 것들의 기록</p>
 </section>
 <div class="container ad-band">${ad('leaderboard')}</div>
 <section class="band"><div class="container">
@@ -260,7 +268,7 @@ function renderPages() {
 {
   const dom = taxonomy.axes.domain;
   const body = `
-<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">錄</span>${crumbs([[null, L('Archive', '아카이브')]])}<p class="eyebrow">${L('The Bestiary', '도감')}</p><h1>${L('The Archive', '아카이브')}</h1><p class="lede">${L('Every entry, filterable by class, domain and temperament. Search names in English or Korean, or by motif — try “tiger”, “water”, “han”, “불”.', '모든 항목을 분류·영역·성향으로 걸러 볼 수 있습니다. 한글이나 영어 이름, 혹은 모티프로 검색해 보세요 — “호랑이”, “물”, “한”, “불”.')}</p></div></header>
+<header class="page-header"><div class="container">${glyph(L('도감', '도감'))}${crumbs([[null, L('Archive', '아카이브')]])}<p class="eyebrow">${L('The Bestiary', '도감')}</p><h1>${L('The Archive', '아카이브')}</h1><p class="lede">${L('Every entry, filterable by class, domain and temperament. Search names in English or Korean, or by motif — try “tiger”, “water”, “han”, “불”.', '모든 항목을 분류·영역·성향으로 걸러 볼 수 있습니다. 한글이나 영어 이름, 혹은 모티프로 검색해 보세요 — “호랑이”, “물”, “한”, “불”.')}</p></div></header>
 <div class="container site-content">
 <main class="site-main">
   <form class="filter-bar" role="search" onsubmit="return false">
@@ -352,7 +360,7 @@ for (const e of entities) {
   const heads = L(['Name', 'Korean', 'Class', 'Origin', 'Temperament', 'Danger', 'Domain', 'Source'], ['이름', '로마자', '분류', '기원', '성향', '위험도', '영역', '전승']);
   const table = `<div class="table-wrap"><table class="data-table" data-sortable><thead><tr>${heads.map((h, i) => `<th scope="col"${i === 0 ? ' aria-sort="ascending"' : ''}><button type="button">${h}</button></th>`).join('')}</tr></thead><tbody>${beings.slice().sort((a, b) => a.name.localeCompare(b.name, LANG)).map(e => `<tr><td><a href="${url.entity(e.id)}">${esc(e.name)}</a></td><td lang="${L('ko', 'en')}">${esc(sub(e))}</td><td data-v="${CLASS_ORDER.indexOf(e.class)}"><span class="dot" style="${cvar(e.class)}"></span> ${esc(cls(e.class).name)}</td><td>${esc(axisLabel[e.origin_axis] || '')}</td><td data-v="${taxonomy.axes.disposition.indexOf(e.disposition)}">${esc(dispL(e.disposition))}</td><td data-v="${e.danger}">${e.danger ? dangerPips(e.danger) : '—'}</td><td>${esc(dom[e.domain] || '')}</td><td>${esc(e.tradition)}</td></tr>`).join('')}</tbody></table></div>`;
   const body = `
-<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">類</span>${crumbs([[null, L('Classification', '분류')]])}<p class="eyebrow">${L('Field guide', '현장 안내서')}</p><h1>${L('How Korean tradition sorts the unseen', '한국의 전통은 보이지 않는 것을 어떻게 나누는가')}</h1><p class="lede">${L('Western bestiaries divide the supernatural into angels and demons. Korean folk belief asks different questions: was it once human? Who or what does it guard? What was disturbed, and what does it want? These seven classes are this archive’s answer.', '서양의 괴물 도감은 초자연을 천사와 악마로 나눕니다. 한국의 민간신앙은 다른 질문을 던집니다. 한때 사람이었는가? 누구를, 무엇을 지키는가? 무엇이 건드려졌고, 그것은 무엇을 원하는가? 이 일곱 분류가 이 아카이브의 대답입니다.')}</p></div></header>
+<header class="page-header"><div class="container">${glyph('분류')}${crumbs([[null, L('Classification', '분류')]])}<p class="eyebrow">${L('Field guide', '현장 안내서')}</p><h1>${L('How Korean tradition sorts the unseen', '한국의 전통은 보이지 않는 것을 어떻게 나누는가')}</h1><p class="lede">${L('Western bestiaries divide the supernatural into angels and demons. Korean folk belief asks different questions: was it once human? Who or what does it guard? What was disturbed, and what does it want? These seven classes are this archive’s answer.', '서양의 괴물 도감은 초자연을 천사와 악마로 나눕니다. 한국의 민간신앙은 다른 질문을 던집니다. 한때 사람이었는가? 누구를, 무엇을 지키는가? 무엇이 건드려졌고, 그것은 무엇을 원하는가? 이 일곱 분류가 이 아카이브의 대답입니다.')}</p></div></header>
 <div class="container site-content has-sidebar">
 <main class="site-main">
   <section>
@@ -403,7 +411,7 @@ for (const k of CLASS_ORDER) {
   const c = cls(k);
   const m = entities.filter(e => e.class === k);
   const body = `
-<header class="page-header" style="${cvar(k)}"><div class="container"><span class="big-glyph" aria-hidden="true">${c.hanja}</span>${crumbs([['/classification/', L('Classification', '분류')], [null, c.plural]])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · ${L('Class', '분류')}</p><h1>${esc(c.plural)}</h1><p class="lede">${esc(c.lede)}</p></div></header>
+<header class="page-header" style="${cvar(k)}"><div class="container">${glyph(String(c.ko || '').split(' · ')[0])}${crumbs([['/classification/', L('Classification', '분류')], [null, c.plural]])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · ${L('Class', '분류')}</p><h1>${esc(c.plural)}</h1><p class="lede">${esc(c.lede)}</p></div></header>
 <div class="container site-content has-sidebar">
 <main class="site-main">
   <div class="page-content">${c.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
@@ -424,7 +432,7 @@ for (const k of CLASS_ORDER) {
 {
   const c = cls('lore');
   const body = `
-<header class="page-header" style="${cvar('lore')}"><div class="container"><span class="big-glyph" aria-hidden="true">${c.hanja}</span>${crumbs([[null, L('Rites & Wards', '의례와 액막이')]])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · ${L('Not part of the bestiary', '도감에 속하지 않음')}</p><h1>${L('Rites, wards and guardians', '의례, 액막이, 수호신')}</h1><p class="lede">${esc(c.lede)}</p></div></header>
+<header class="page-header" style="${cvar('lore')}"><div class="container">${glyph(String(c.ko || '').split(' · ')[0])}${crumbs([[null, L('Rites & Wards', '의례와 액막이')]])}<p class="eyebrow" style="color:var(--c)"><span lang="ko">${esc(c.ko)}</span> · ${L('Not part of the bestiary', '도감에 속하지 않음')}</p><h1>${L('Rites, wards and guardians', '의례, 액막이, 수호신')}</h1><p class="lede">${esc(c.lede)}</p></div></header>
 <div class="container site-content has-sidebar">
 <main class="site-main">
   <div class="page-content">${c.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
@@ -440,7 +448,7 @@ for (const k of CLASS_ORDER) {
 {
   const lo = Math.min(...journeys.map(j => j.stops.length)), hi = Math.max(...journeys.map(j => j.stops.length));
   const body = `
-<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">路</span>${crumbs([[null, L('Journeys', '여정')]])}<p class="eyebrow">${L('Guided journeys', '안내 여정')}</p><h1>${L('Walk a route through the tradition', '전통 속의 길을 걷다')}</h1><p class="lede">${L(`Each journey answers one question in ${lo}–${hi} stops. At every stop you first stand inside a short scene, then step out of it to read what the folklore actually records. At the end you get a summary of what you learned.`, `각 여정은 ${lo}–${hi}개의 정거장을 지나며 하나의 질문에 답합니다. 정거장마다 먼저 짧은 장면 안에 서 보고, 그 밖으로 나와 민속이 실제로 기록한 내용을 읽습니다. 끝에서는 배운 것을 정리해 드립니다.`)}</p></div></header>
+<header class="page-header"><div class="container">${glyph('여정')}${crumbs([[null, L('Journeys', '여정')]])}<p class="eyebrow">${L('Guided journeys', '안내 여정')}</p><h1>${L('Walk a route through the tradition', '전통 속의 길을 걷다')}</h1><p class="lede">${L(`Each journey answers one question in ${lo}–${hi} stops. At every stop you first stand inside a short scene, then step out of it to read what the folklore actually records. At the end you get a summary of what you learned.`, `각 여정은 ${lo}–${hi}개의 정거장을 지나며 하나의 질문에 답합니다. 정거장마다 먼저 짧은 장면 안에 서 보고, 그 밖으로 나와 민속이 실제로 기록한 내용을 읽습니다. 끝에서는 배운 것을 정리해 드립니다.`)}</p></div></header>
 <div class="container site-content">
 <main class="site-main">
   <div class="two-up" style="margin-top:0">
@@ -531,8 +539,9 @@ for (const j of journeys) {
 }
 
 /* ------------------------------------------------------- simple pages */
-function simplePage(p, title, eyebrow, lede, html, glyph = '文') {
-  const body = `<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">${glyph}</span>${crumbs([[null, title]])}<p class="eyebrow">${eyebrow}</p><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div></header>
+function simplePage(p, title, eyebrow, lede, html, gl = '기록') {
+  gl = { '/about/': '소개', '/privacy/': '비밀', '/sources/': '출처', '/journal/': '글' }[p] || gl;
+  const body = `<header class="page-header"><div class="container">${glyph(gl)}${crumbs([[null, title]])}<p class="eyebrow">${eyebrow}</p><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div></header>
 <div class="container site-content has-sidebar"><main class="site-main"><div class="page-content">${html}</div></main>
 <aside class="widget-area"><section class="widget"><h2 class="widget-title">${L('Explore', '둘러보기')}</h2><ul><li><a href="/archive/">${L('The archive', '아카이브')}</a></li><li><a href="/classification/">${L('Classification', '분류')}</a></li><li><a href="/journeys/">${L('Guided journeys', '안내 여정')}</a></li><li><a href="/map/">${L('3D Valley', '3D 계곡')}</a></li></ul></section>${ad('sidebar')}</aside></div>`;
   page(p, shell({ title, path: p, description: lede || siteDesc(), body, bodyClass: 'page' }));
@@ -578,10 +587,10 @@ simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Leg
 <p>온전히 겪어 보고 싶다면 <a href="/journeys/called-off-the-path/">여정 1 — 길 밖에서 부르는 소리</a>가 이 길을 정거장마다 따라 걷습니다.</p>
 <h2>출처</h2>`) + `<ul class="sources-list"><li><a href="https://folkency.nfm.go.kr/en/topic/detail/10291">Changgwi · National Folk Museum of Korea</a></li><li><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002335450">Lee So-yun · Study of Urban Horror Stories</a></li></ul>`;
   const t = L('Voices in the mountain', '산속의 목소리'), q = L('Why the most frightening sound in a Korean mountain tale is a familiar one.', '한국의 산 이야기에서 가장 무서운 소리가 왜 익숙한 소리인가.');
-  simplePage('/journal/mountain-voices/', t, L('Journal · Essay', '저널 · 에세이'), q, art, '聲');
+  simplePage('/journal/mountain-voices/', t, L('Journal · Essay', '저널 · 에세이'), q, art, '소리');
   simplePage('/journal/', L('Journal', '저널'), L('Essays', '에세이'), L('Longer essays on themes that cut across the archive.', '아카이브 전체를 가로지르는 주제에 관한 긴 글.'), `<div class="journey-list" style="max-width:none"><a class="journey-card" href="/journal/mountain-voices/"><div class="jc-media" style="background-image:url(/img/jangsanbeom.webp)"></div><div class="jc-body"><div class="journey-meta"><span>${L('Essay', '에세이')}</span><span>${L('4 min', '4분')}</span></div><h3>${t}</h3><p class="q">${q}</p><p>${L('Changgwi and Jangsanbeom, two tales a century apart, share the same trap.', '한 세기를 사이에 둔 두 이야기, 창귀와 장산범은 같은 덫을 공유합니다.')}</p></div></a></div>`, '誌');
 }
-if (LANG === 'en') page('/404.html', shell({ title: 'Not found', path: '/404.html', body: `<header class="page-header"><div class="container"><span class="big-glyph" aria-hidden="true">無</span><p class="eyebrow">404</p><h1>Nothing answers here. <span lang="ko" class="muted">아무것도 대답하지 않습니다.</span></h1><p class="lede">The page you followed has gone quiet. Try the <a href="/archive/">archive</a> · <a href="/ko/archive/" lang="ko">아카이브</a>.</p></div></header>` }));
+if (LANG === 'en') page('/404.html', shell({ title: 'Not found', path: '/404.html', body: `<header class="page-header"><div class="container">${glyph('없음')}<p class="eyebrow">404</p><h1>Nothing answers here. <span lang="ko" class="muted">아무것도 대답하지 않습니다.</span></h1><p class="lede">The page you followed has gone quiet. Try the <a href="/archive/">archive</a> · <a href="/ko/archive/" lang="ko">아카이브</a>.</p></div></header>` }));
 }
 
 /* ------------------------------------------------------- classification chart */
@@ -640,7 +649,7 @@ function mapModule() {
 /* ------------------------------------------------------------- write */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, 'img/favicon.svg'), mark.replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" '));
+fs.writeFileSync(path.join(OUT, 'img/favicon.svg'), hanMark(9, 'fav', '#e4d3ad').replace('class="fav" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('<g ', '<rect x="-6" y="-6" width="112" height="112" rx="18" fill="#0d1210"/><g '));
 let total = 0;
 for (const lang of LANGS) {
   setLang(lang);

@@ -21,10 +21,14 @@ const VW = +(process.env.CDP_W || 1600), VH = +(process.env.CDP_H || 1000), MOB 
 await cmd('Emulation.setDeviceMetricsOverride', { width: VW, height: VH, deviceScaleFactor: MOB ? 2 : 1, mobile: MOB });
 if (MOB) { await cmd('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); await cmd('Emulation.setEmitTouchEventsForMouse', { enabled: true }); }
 await cmd('Page.navigate', { url });
-let ready = false; for (let i = 0; i < 240 && !ready; i++) { await sleep(500); ready = await ev(`!!document.querySelector('.is-done') && !!window.KOA_V`); }
+let ready = false; for (let i = 0; i < 240 && !ready; i++) { await sleep(500); ready = await ev(`document.readyState === 'complete' && (!document.querySelector('#map-canvas') || (!!document.querySelector('.is-done') && !!window.KOA_V))`); }
 if (!ready) logs.push('TIMEOUT waiting for first frame');
-if (view) { const r = await ev(`(async () => { const K = window.KOA_V; const out = await (async () => { ${view} })(); if (!K.noSnap) K.snap(); return out; })()`); if (r !== undefined) console.log('view →', JSON.stringify(r)); }
+if (view) { const r = await ev(`(async () => { const K = window.KOA_V || { snap() {} }; const out = await (async () => { ${view} })(); if (!K.noSnap) K.snap(); return out; })()`); if (r !== undefined) console.log('view →', JSON.stringify(r)); }
 await sleep(+settle);
+if (process.env.CDP_FULL) {   // CDP_FULL=1: the whole page, top to bottom
+  const fullH = await ev('Math.min(document.documentElement.scrollHeight, 16000)');
+  await cmd('Emulation.setDeviceMetricsOverride', { width: VW, height: fullH, deviceScaleFactor: MOB ? 2 : 1, mobile: MOB }); await sleep(900);
+}
 const shot = await cmd('Page.captureScreenshot', { format: 'png', captureBeyondViewport: MOB });
 const fps = await ev(`new Promise(r => { let n = 0; const t0 = performance.now(); const f = () => (++n, performance.now() - t0 < 2000 ? requestAnimationFrame(f) : r(Math.round(n / 2))); requestAnimationFrame(f); })`);
 fs.writeFileSync(out, Buffer.from(shot.result.data, 'base64'));
