@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [v2]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build static site
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: stable
+      - name: Build current site
+        working-directory: stable
         run: node build.cjs
         env:
           BASE: /${{ github.event.repository.name }}
@@ -31,9 +36,16 @@ jobs:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           ADSENSE_SLOTS: ${{ vars.ADSENSE_SLOTS }}
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+      - name: Add v2 preview
+        env:
+          BASE: /${{ github.event.repository.name }}/v2
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/v2
+        run: |
+          node build.cjs
+          mv dist stable/dist/v2
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: stable/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

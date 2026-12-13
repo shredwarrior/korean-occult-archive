@@ -651,7 +651,7 @@ function scatter() {
 
 /* ---------------------------------------------------- data for the map */
 function mapModule() {
-  const mapData = entities.map(e => ({ id: e.id, name: e.name, ko: sub(e), class: e.class, color: cls(e.class).color, className: cls(e.class).name, subtype: e.subtype, tagline: e.tagline, summary: e.summary, domain: e.domain, danger: e.danger, img: hasImg(e.id) ? `/img/${e.id}.webp` : null, sprite: SPRITES.has(e.id) ? `/img/sprite-${e.id}.webp?v=${Math.round(fs.statSync(path.join(ROOT, 'static/img', `sprite-${e.id}.webp`)).mtimeMs)}` : null, seal: hasImg(e.id) ? null : sealArt(e) }));
+  const mapData = entities.map(e => ({ id: e.id, name: e.name, ko: sub(e), class: e.class, color: cls(e.class).color, className: cls(e.class).name, subtype: e.subtype, tagline: e.tagline, summary: e.summary, facts: e.facts, tradition: e.tradition, related: e.related, motifs: e.motifs, domain: e.domain, danger: e.danger, img: hasImg(e.id) ? `/img/${e.id}.webp` : null, sprite: SPRITES.has(e.id) ? `/img/sprite-${e.id}.webp?v=${Math.round(fs.statSync(path.join(ROOT, 'static/img', `sprite-${e.id}.webp`)).mtimeMs)}` : null, seal: hasImg(e.id) ? null : sealArt(e) }));
   const journeyData = journeys.map(j => ({ id: j.id, number: j.number, title: j.title, stops: j.stops.map(s => s.entity) }));
   const mapKo = overlay(LANG, 'map.json') || {};
   const UI = {
@@ -687,7 +687,7 @@ for (const lang of LANGS) {
   fs.mkdirSync(path.join(OUT, 'js', pre), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'js', lang === 'en' ? 'valley-data.js' : `valley-data-${lang}.js`), mapModule());
   for (let [p, html] of pages) {
-    if (pre) html = html.replace(/(href=")\/(?!\/|img\/|css\/|js\/|vendor\/|@@)/g, `$1${pre}/`);
+    if (pre) html = html.replace(/(href=")\/(?!\/|img\/|css\/|js\/|vendor\/|favicon\.ico|site\.webmanifest|@@)/g, `$1${pre}/`);
     html = html.split(EN_MARK).join('');
     const file = p.endsWith('.html') ? path.join(OUT, pre, p) : path.join(OUT, pre, p, 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true });

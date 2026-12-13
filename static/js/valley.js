@@ -922,10 +922,15 @@ if (!new URLSearchParams(location.search).has('classic')) {   // HD terrain + lo
   try { const { upgrade } = await import('./valley-hd.js' + new URL(import.meta.url).search); await upgrade(V); }
   catch (err) { console.warn('valley upgrade failed: classic map', err); }
 }
-if (window.KOA_TEST) {
+const version = new URL(import.meta.url).search;
+try {
+  const { installJournal } = await import('./journal.js' + version);
+  installJournal(V, esc);
+} catch (error) { console.warn('Field journal unavailable', error); }
+if (window.KOA_TEST || V.tier === 'full') try {
   const { default: extras } = await import('./valley-test.js' + new URL(import.meta.url).search);
   await extras(V);
-}
+} catch (error) { console.warn('Valley details unavailable', error); }
 // captures (?shot) start the minute-long fire-dog cycle just after an eclipse, so every screenshot sees the same clear moon
 const T_OFF = new URLSearchParams(location.search).has('shot') ? 60 - (performance.now() / 1000 % 60) + 33 : 0;
 function frame(now) {

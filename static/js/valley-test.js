@@ -1,4 +1,4 @@
-/* LOCAL SCENE TEST (/map-test/ only — never built in CI).
+/* Full-tier valley details.
    Fills the village and forest with real-world detail, built two ways:
    · Sculta props (tools/scene_test/props.sculta → static/models/test-assets.*): jar terraces, dry-stone walls, wells,
      millstone, sotdae bird poles, lantern poles, firewood, chili mats, persimmon trees, an ox cart; bamboo groves,
@@ -69,13 +69,13 @@ export default async function extras(V) {
 
   // sky lanterns rising over the village and river, looping
   const sky = [];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 16 && !matchMedia("(prefers-reduced-motion: reduce)").matches; i++) {
     const g = halo(place('sky_lantern', -20 + R() * 50, 0 + R() * 40, { y: 0, s: 1.6 }), 'sky_lantern');
     g.userData = { x: g.position.x, z: g.position.z, ph: R(), sp: .6 + R() * .5 }; sky.push(g);
   }
   onFrame.push(t => { for (const g of sky) { const u = (t * .012 * g.userData.sp + g.userData.ph) % 1; g.position.set(g.userData.x + Math.sin(t * .3 + g.userData.ph * 9) * 1.5 + u * 10, V.ground(g.userData.x, g.userData.z) + 6 + u * 55, g.userData.z - u * 18); g.scale.setScalar(1.6 * Math.min(1, (1 - u) * 6)); } });
 
-  console.info('scene test props', JSON.stringify(tally));
+  console.info('Valley details', tally);
 
   // more figures now stand in the (wider) valley: draw them a little smaller
   for (const sp of V.worldSprites) { sp.userData.base *= .8; sp.scale.multiplyScalar(.8); }
