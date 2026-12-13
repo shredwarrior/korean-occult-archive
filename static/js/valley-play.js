@@ -113,8 +113,8 @@ export async function applyPlay(V, { lite = false } = {}) {
 .map-search li small { display: block; color: var(--muted); font-size: .7rem; font-weight: 400; }
 .map-search li span.ko { color: var(--muted); font-size: .74rem; }
 .map-search li.is-on, .map-search li:hover { background: #ffffff12; }
-.map-search.is-side { left: auto; right: 20px; transform: none; width: 270px; }
-@media (max-width: 860px) { .map-search, .map-search.is-side { position: relative; top: auto; left: auto; right: auto; transform: none; width: auto; order: -1; } }`;
+
+@media (max-width: 860px) { .map-search { position: relative; top: auto; left: auto; right: auto; transform: none; width: auto; order: -1; } }`;
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
   const index = markers.map(m => ({ m, hay: norm([m.e.name, m.e.ko, m.e.className, m.e.subtype, m.place, m.e.id].join(' ')) }));
   let hits = [], at = 0;
@@ -155,13 +155,20 @@ export async function applyPlay(V, { lite = false } = {}) {
 .map-mini { position: absolute; right: 20px; border-radius: 10px; border: 1px solid #ffffff22; box-shadow: 0 8px 30px -10px #000; cursor: crosshair; pointer-events: auto; transition: opacity .35s; z-index: 4; }
 .map-ui:has(.map-card.is-open) .map-mini { opacity: 0; pointer-events: none; }
 @media (max-width: 860px) { .map-mini { display: none; } }`;
-  const placeMini = () => {   // wide: search centred over the map; 861–1180px: search joins the right column above the minimap
-    const r = ui.querySelector('.map-routes'), below = (r ? r.offsetTop + r.offsetHeight : 0) + 12, side = innerWidth > 860 && innerWidth < 1180;
-    box.classList.toggle('is-side', side); box.style.top = side ? below + 'px' : '';
-    mini.style.top = (side ? below + box.querySelector('input').offsetHeight + 12 : below) + 'px';
+  // Stay inside the right rail even when route text wraps or fonts change.
+  const routes = ui.querySelector('.map-routes');
+  const placeMini = () => {
+    const below = routes.offsetTop + routes.offsetHeight + 12;
+    const height = Math.min(MH, host.clientHeight - below - 18);
+    mini.hidden = height < 94;
+    mini.style.top = below + 'px';
+    mini.style.height = Math.max(0,height) + 'px';
+    mini.style.width = Math.max(0,height) * MW / MH + 'px';
   };
-  placeMini(); addEventListener('resize', placeMini);
-  new ResizeObserver(placeMini).observe(ui.querySelector('.map-routes'));
+  placeMini();
+  const miniObserver = new ResizeObserver(placeMini);
+  miniObserver.observe(routes);
+  miniObserver.observe(host);
   const bg = document.createElement('canvas'); bg.width = MW * dpr; bg.height = MH * dpr;
   {
     const g = bg.getContext('2d'), img = g.createImageData(bg.width, bg.height);
@@ -195,7 +202,7 @@ export async function applyPlay(V, { lite = false } = {}) {
   });
   let miniT = 0;
   onFrame.push(t => {
-    if (t - miniT < .05 || mini.style.opacity === '0') return; miniT = t;   // 20 fps is plenty for the map
+    if (t - miniT < .05 || V.watching || mini.hidden || V.card.classList.contains('is-open') || innerWidth<=860) return; miniT = t;   // 20 fps is plenty for the map
     mctx.clearRect(0, 0, mini.width, mini.height); mctx.drawImage(bg, 0, 0);
     mctx.save(); mctx.beginPath(); footprint().forEach(([x, y], i) => i ? mctx.lineTo(x, y) : mctx.moveTo(x, y)); mctx.closePath();
     mctx.fillStyle = '#e8c27a22'; mctx.fill(); mctx.strokeStyle = '#e8c27acc'; mctx.lineWidth = 1.2 * dpr; mctx.stroke(); mctx.restore();

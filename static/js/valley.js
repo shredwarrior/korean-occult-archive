@@ -784,10 +784,9 @@ addEventListener('keydown', e => {
 let viewShift = 0;
 function shiftWanted() {
   if (V.watching) return 0;
-  const w = host.clientWidth; if (w < 860) return 0;
-  const left = 20 + (document.querySelector('.map-layers')?.offsetWidth || 0) + 12;
-  const right = w - (card.classList.contains('is-open') ? card.offsetWidth + 32 : 20);
-  return w / 2 - (left + right) / 2;
+  if (host.clientWidth<=860) return 0;
+  const right = card.classList.contains('is-open') ? card : $('.map-routes');
+  return (right.offsetWidth - $('.map-layers').offsetWidth)/2;
 }
 
 const HOOKS = { preCam: [], onSelect: [], onClose: [], pick: [] };   // used by optional modules (valley-play.js)
@@ -806,10 +805,18 @@ function click(e) { if (V.watching) return; const id = pick(e); if (id) select(i
 const figure = $('#map-figure');
 function layoutFigure() {
   if (!figure) return;
-  const l = document.querySelector('.map-layers'), top = 18, bottom = (l ? l.offsetHeight : 0) + 34;   // the title fades while a figure is up
+  const l = $('.map-layers'), top = 18, bottom = l.offsetHeight + 32;
   figure.style.top = top + 'px'; figure.style.bottom = bottom + 'px';
-  figure.classList.toggle('is-cramped', host.clientHeight - top - bottom < 170);
+  const cramped = host.clientWidth<=860 || host.clientHeight - top - bottom < 170;
+  figure.classList.toggle('is-cramped', cramped);
+  figure.parentElement.classList.toggle('has-figure', !cramped && figure.classList.contains('is-open'));
 }
+const railObserver = new ResizeObserver(() => {
+  host.parentElement.style.setProperty('--map-guide', $('.map-title').offsetHeight+'px');
+  layoutFigure();
+});
+railObserver.observe($('.map-title'));
+railObserver.observe($('.map-layers'));
 function showFigure(e) {
   if (!figure) return;
   if (!e.sprite) { figure.classList.remove('is-open'); figure.parentElement.classList.remove('has-figure'); return; }
@@ -945,6 +952,123 @@ if (V.tier) try {
   const { nightWatch } = await import('./valley-watch.js' + version);
   await nightWatch(V);
 } catch (error) { console.warn('Night watch unavailable', error); }
+/* Protect the readable area of the map. Keep full text metrics independent of
+   the current zoom, so switching to a dot never feeds back into measurement. */
+function makeLabelLayout() {
+  const shell = host.parentElement;
+  const reserved = '.map-title,.map-layers,.map-routes,.map-figure.is-open,.map-card.is-open,.map-search,.map-mini,.map-nav,.watch-bar';
+  const project = new THREE.Vector3();
+  const overlaps = (a,b,pad=4) => a.l < b.r+pad && a.r > b.l-pad && a.t < b.b+pad && a.b > b.t-pad;
+  const box = (x,y,width,height) => ({l:x-width/2, r:x+width/2, t:y-height, b:y});
+  function measure() {
+    const row = document.createElement('div');
+    row.style.cssText = 'position:absolute;inset:0;visibility:hidden;pointer-events:none';
+    for (const m of markers) {
+      const clone = m.pin.cloneNode(true);
+      clone.className = 'map-pin';
+      row.append(clone);
+    }
+    labelsEl.append(row);
+    markers.forEach((m,i) => {
+      m.width = row.children[i].offsetWidth + 2;
+      m.height = row.children[i].offsetHeight + 1;
+    });
+    row.remove();
+  }
+  measure();
+  document.fonts.ready.then(measure);
+  addEventListener('resize', measure);
+
+  return (w,h) => {
+    if (V.watching) return;
+    // Batch DOM reads before updating any transforms.
+    const origin = host.getBoundingClientRect(), blocks = [];
+    for (const el of shell.querySelectorAll(reserved)) {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height || rect.top>=origin.bottom || getComputedStyle(el).visibility==='hidden') continue;
+      if (el === figure && el.classList.contains('is-cramped')) continue;
+      if (el.matches('.map-title') && el.parentElement.classList.contains('has-figure')) continue;
+      blocks.push({l:rect.left-origin.left, r:rect.right-origin.left, t:rect.top-origin.top, b:rect.bottom-origin.top});
+    }
+    const regions = regionEls.map(r=>({ ...r, width:r.el.offsetWidth, height:r.el.offsetHeight }));
+    const fits = b => b.l>=4 && b.r<=w-4 && b.t>=4 && b.b<=h-4 && !blocks.some(a=>overlaps(a,b,7));
+    const active = markers.find(m=>m.pin.classList.contains('is-active'));
+    const list = [];
+    for (const m of markers) {
+      if (m.pin.classList.contains('is-off')) continue;
+      m.focused = m===active || m.pin.classList.contains('is-hover') || m.pin.matches(':hover, :focus-visible');
+      m.priority = (m===active ? 3000 : m.focused ? 2000 : 0) - m.dist;
+      list.push(m);
+    }
+    list.sort((a,b)=>b.priority-a.priority);
+
+    // Give the selected illustration first claim on the scene. Nearby painted
+    // figures step back if their silhouettes cover another face or a caption.
+    const figures = [];
+    for (const m of list) {
+      const sp=m.fig;
+      if (!sp?.visible) continue;
+      project.copy(sp.position).applyMatrix4(camera.matrixWorldInverse);
+      const depth = Math.max(.5,-project.z);
+      project.applyMatrix4(camera.projectionMatrix);
+      const x=(project.x*.5+.5)*w, y=(.5-project.y*.5)*h;
+      const size=sp.scale.y*h*camera.projectionMatrix.elements[5]/(2*depth);
+      const rect=box(x,y-size*.11,size*.5,size*.71);
+      const obscured=figures.some(a=>overlaps(a,rect,0));
+      const underPanel=blocks.some(a=>overlaps(a,rect,0));
+      // applyPlay resets opacity every frame. Leave the classic material alone.
+      if (sp.userData.dim!=null && !m.focused && (active || obscured || underPanel)) {
+        sp.material.opacity *= obscured ? .09 : active ? .32 : .25;
+      } else figures.push(rect);
+    }
+    function placePin(m) {
+      const {x,y,pin}=m;
+      const clear = b=>fits(b) && !figures.some(a=>overlaps(a,b,1));
+      const far=m.dist>280 && !m.focused;
+      let rect=box(x,y,m.width,m.height);
+      let compact=far || !clear(rect);
+      if (compact && m.focused) {
+        // Slide an important caption away from the header or frame edge.
+        const xx=Math.min(w-m.width/2-6,Math.max(m.width/2+6,x));
+        for (const dy of [0,22,44,-26,-52,66]) {
+          const moved=box(xx,y+dy,m.width,m.height);
+          if (clear(moved)) { rect=moved; compact=false; break; }
+        }
+      }
+      if (compact) rect=box(x,y,11,17);
+      const blocked=compact && !clear(rect);
+      pin.classList.toggle('is-blocked',blocked);
+      pin.classList.toggle('is-far',far);
+      pin.classList.toggle('is-compact',compact && !far);
+      if (blocked) return;
+      blocks.push(rect);
+      pin.style.transform=`translate(${(rect.l+rect.r)/2}px,${rect.b}px) translate(-50%,-100%)`;
+      pin.style.zIndex=String(2000-Math.round(m.dist));
+    }
+    for (const m of list) if (m.focused || m.dist<=280) placePin(m);
+    // Try a few offsets near the region's actual position, never a clipped name.
+    for (const {el,pos,width,height} of regions) {
+      project.copy(pos).project(camera);
+      const x=(project.x*.5+.5)*w, y=(.5-project.y*.5)*h;
+      let found=false;
+      if (project.z<=1 && cur.r>=120 && width) {
+        for (const [dx,dy] of [[0,0],[0,-28],[0,28],[0,-58],[0,58],[-52,0],[52,0],[-60,-42],[60,-42],[-60,42],[60,42]]) {
+          const rect=box(x+dx,y+dy+height/2,width,height);
+          if (!fits(rect) || figures.some(a=>overlaps(a,rect))) continue;
+          el.style.transform=`translate(${x+dx}px,${y+dy}px) translate(-50%,-50%)`;
+          blocks.push(rect);
+          found=true;
+          break;
+        }
+      }
+      el.classList.toggle('is-blocked',!found);
+    }
+    for (const m of list) if (!m.focused && m.dist>280) placePin(m);
+  };
+}
+const layoutLabels = makeLabelLayout();
+
+
 // captures (?shot) start the minute-long fire-dog cycle just after an eclipse, so every screenshot sees the same clear moon
 const T_OFF = new URLSearchParams(location.search).has('shot') ? 60 - (performance.now() / 1000 % 60) + 33 : 0;
 function frame(now) {
@@ -1001,20 +1125,14 @@ function frame(now) {
     const off2 = proj.z > 1 || !m.visible || Math.abs(proj.x) > 1.1 || Math.abs(proj.y) > 1.1;
     m.pin.classList.toggle('is-off', off2);
     if (!off2) {
-      m.pin.style.transform = `translate(${(proj.x * .5 + .5) * w}px, ${(-proj.y * .5 + .5) * h}px) translate(-50%, -100%)`;
-      const dist = camera.position.distanceTo(m.orb.position);
-      m.pin.classList.toggle('is-far', dist > 280 && !m.pin.classList.contains('is-active'));
-      m.pin.style.zIndex = String(2000 - Math.round(dist));
+      m.x = (proj.x*.5+.5)*w;
+      m.y = (.5-proj.y*.5)*h;
+      m.dist = camera.position.distanceTo(m.orb.position);
     }
-  }
-  for (const r of regionEls) {
-    proj.copy(r.pos).project(camera);
-    const hide = proj.z > 1 || cur.r < 120;
-    r.el.style.opacity = hide ? '0' : '1';
-    r.el.style.transform = `translate(${(proj.x * .5 + .5) * w}px, ${(-proj.y * .5 + .5) * h}px) translate(-50%, -50%)`;
   }
   post.uniforms.amount.value += ((!V.watching && (tiltToggle?.checked ?? true) ? 1 : 0) - post.uniforms.amount.value) * Math.min(1, dt * 5);
   for (const f of onFrame) f(t, dt);   // last, so hooks can adjust anything the loop set this frame
+  layoutLabels(w,h);
   if (hq) hq.render(t, dt, { tilt: post.uniforms.amount.value, focusX: post.uniforms.focusX.value, focus: !V.watching && card.classList.contains('is-open') ? target : null });
   else { renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(postScene, postCam); }
   if (!started) { started = true; performance.mark("valley:first-frame"); console.info("valley ready in", Math.round(performance.measure("valley", "valley:start", "valley:first-frame").duration), "ms"); loading.classList.add('is-done'); const id = location.hash.slice(1); if (byId.has(id)) setTimeout(() => select(id), 600); }
