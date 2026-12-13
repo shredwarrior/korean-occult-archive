@@ -73,7 +73,7 @@ void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vR = texMat 
 }`;
   waterMat.fragmentShader = `#include <common>
 #include <fog_pars_fragment>
-uniform float time, eclipse, alpha, hasDepth, reflAmt; uniform vec3 moonDir; uniform sampler2D tRefl, tDepthW; uniform vec4 board; uniform vec2 river[${river.length}];
+uniform float time, rain, eclipse, alpha, hasDepth, reflAmt; uniform vec3 moonDir; uniform sampler2D tRefl, tDepthW; uniform vec4 board; uniform vec2 river[${river.length}];
 varying vec3 vW; varying vec4 vR;
 vec2 h2(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453) * 2. - 1.; }
 float gn(vec2 p){ vec2 i = floor(p), f = fract(p), u = f * f * (3. - 2. * f);
@@ -103,6 +103,12 @@ void main(){
   float foam = edge * lace * hasDepth;   // broken lace where the water thins, drifting with the current
   c = mix(c, vec3(.5, .56, .58), foam * .45);
   float a = alpha * mix(.55, 1., smoothstep(.0, .25, dep));          // shallows see through to the bed
+  if (rain > .01) {
+    vec2 cell = p * 1.15;
+    float phase = fract(sin(dot(floor(cell),vec2(14.32,83.57)))*278.14 + t*1.88);
+    float ripple = abs(length(fract(cell)-.5) - phase*.46);
+    c += vec3(.18,.32,.42) * rain * (1.-phase) * (1.-smoothstep(0.,.043,ripple));
+  }
   gl_FragColor = vec4(c, max(a, foam * .5));
 #include <fog_fragment>
 }`;
@@ -120,10 +126,10 @@ void main(){
     const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion); fwd.y = -fwd.y;
     reflCam.up.set(0, -1, 0); reflCam.lookAt(reflCam.position.clone().add(fwd)); reflCam.updateMatrixWorld(); reflCam.updateProjectionMatrix();
     texMat.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(reflCam.projectionMatrix).multiply(reflCam.matrixWorldInverse);
-    waterObjs.forEach(o => o.visible = false);
+    waterObjs.forEach(o => { o.userData.beforeReflection = o.visible; o.visible = false; });
     const auto = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.clippingPlanes = clip;
     renderer.setRenderTarget(reflRT); renderer.render(scene, reflCam);
-    renderer.clippingPlanes = []; renderer.shadowMap.autoUpdate = auto; waterObjs.forEach(o => o.visible = true);
+    renderer.clippingPlanes = []; renderer.shadowMap.autoUpdate = auto; waterObjs.forEach(o => o.visible = o.userData.beforeReflection);
   }
   V.dropHQ = () => { setRenderer(null); waterMat.uniforms.reflAmt.value = 0; };   // the frame-rate governor's last step
   setRenderer({

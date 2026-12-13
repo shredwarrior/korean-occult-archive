@@ -10,6 +10,7 @@ const tr = (k, v = {}) => (UI[k] || k).replace(/{(w+)}/g, (_, x) => v[x]);
 const $ = s => document.querySelector(s);
 const host = $('#map-canvas'), labelsEl = $('#map-labels'), card = $('#map-card'), loading = $('#map-loading');
 const byId = new Map(ENTITIES.map(e => [e.id, e]));
+const V = {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* World scale: everything below is laid out in design units and spread by WS, so the figures have room;
@@ -174,7 +175,7 @@ async function loadKit(base = 'valley-assets') {
     g.computeBoundingSphere(); return g;
   };
   const kit = {};
-  for (const [k, a] of Object.entries(meta.assets)) kit[k] = { main: a.main && geo(a.main), glow: a.glow && geo(a.glow), size: a.size };
+  for (const [k, a] of Object.entries(meta.assets)) kit[k] = { main: a.main && geo(a.main), glow: a.glow && geo(a.glow), size: a.size, clip: meta.animation?.[k] };
   return kit;
 }
 performance.mark("valley:start");
@@ -339,7 +340,7 @@ const C = k => new THREE.Color(k);
 /* Water */
 const waterMat = new THREE.ShaderMaterial({
   transparent: true, fog: true,
-  uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { time: { value: 0 }, moonDir: { value: MOON_DIR }, eclipse: { value: 0 }, alpha: { value: .9 } }]),
+  uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { time: { value: 0 }, moonDir: { value: MOON_DIR }, eclipse: { value: 0 }, rain: { value: 0 }, alpha: { value: .9 } }]),
   vertexShader: `#include <common>
 #include <fog_pars_vertex>
 varying vec3 vW;
@@ -348,7 +349,7 @@ void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; vec4 mvPositi
 }`,
   fragmentShader: `#include <common>
 #include <fog_pars_fragment>
-uniform float time; uniform vec3 moonDir; uniform float eclipse; uniform float alpha; varying vec3 vW;
+uniform float time, rain; uniform vec3 moonDir; uniform float eclipse; uniform float alpha; varying vec3 vW;
 void main(){
   vec2 p = vW.xz; float t = time;
   vec3 n = normalize(vec3(sin(p.x*.32+t*1.1)*.07 + sin(p.y*.21-t*.7)*.05 + sin((p.x+p.y)*.9+t*1.9)*.025, 1., cos(p.y*.29+t*.9)*.07 + cos(p.x*.17-t*.6)*.05 + cos((p.x-p.y)*.8-t*1.6)*.025));
@@ -357,6 +358,12 @@ void main(){
   float glit = pow(max(dot(r, moonDir), 0.), 90.) * .07 * (1. - eclipse);
   float fres = pow(1. - max(dot(n, v), 0.), 3.);
   vec3 c = mix(vec3(.012,.04,.055), vec3(.06,.12,.16), fres) + vec3(1.,.93,.78) * (spec + glit);
+  if (rain > .01) {
+    vec2 cell = p * 1.15;
+    float phase = fract(sin(dot(floor(cell),vec2(14.32,83.57)))*278.14 + t*1.88);
+    float ripple = abs(length(fract(cell)-.5) - phase*.46);
+    c += vec3(.18,.32,.42) * rain * (1.-phase) * (1.-smoothstep(0.,.043,ripple));
+  }
   gl_FragColor = vec4(c, alpha);
 #include <fog_fragment>
 }`
@@ -622,7 +629,7 @@ for (const e of ENTITIES) {
   sp.userData.id = e.id; worldSprites.push(sp);
 }
 { // the toad that repays a kindness, facing the great centipede in the sea-cliff cave
-  const [x, z, , , depth] = PLACES.jine, tx = loader.load(`${P}/img/sprite-jine-toad.webp`); tx.colorSpace = THREE.SRGBColorSpace;
+  const [x, z, , , depth] = PLACES.jine, tx = loader.load(new URL('../img/sprite-jine-toad.webp', import.meta.url).href); tx.colorSpace = THREE.SRGBColorSpace;
   const toad = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, alphaTest: .08, depthWrite: false })); toad.center.set(.5, 0); toad.scale.set(5.5, 5.5, 1); toad.renderOrder = FIGURE_ORDER;
   toad.position.set(x - 2.5, ground(x - 2.5, z + 1.5) - (depth || 3) - 2.4, z + 1.5); under.add(toad);
 }
@@ -699,7 +706,7 @@ canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
   dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'turn'; last = [e.clientX, e.clientY]; moved = 0;
   if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinchD = Math.hypot(a[0] - b[0], a[1] - b[1]); dragMode = 'pan'; }
-  stopTour(false);
+  if (!V.watching) stopTour(false);
 });
 canvas.addEventListener('pointermove', e => {
   if (!pointers.has(e.pointerId)) { hover(e); return; }
@@ -733,11 +740,12 @@ const centreOn = (p, r) => { if (!p) return; want.target.set(p.x, 0, p.z); clamp
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
   const r0 = want.r; want.r = clamp(want.r * Math.exp(clamp(e.deltaY, -120, 120) * .0013), R_MIN, R_MAX);
+  if (V.watching) return;
   const p = groundAt(e); if (!p) return;                 // zoom toward the spot under the pointer
   const f = 1 - want.r / r0; want.target.x += (p.x - want.target.x) * f; want.target.z += (p.z - want.target.z) * f; clampTarget();
   want.target.y = surfaceY(want.target.x, want.target.z) * .6;
 }, { passive: false });
-canvas.addEventListener('dblclick', e => centreOn(groundAt(e), want.r * .55));
+canvas.addEventListener('dblclick', e => !V.watching && centreOn(groundAt(e), want.r * .55));
 
 function goOverview() { want.target.copy(OVERVIEW.target); want.r = OVERVIEW.r; want.tilt = 0; snapTheta(); }
 const nav = document.createElement('div');
@@ -775,6 +783,7 @@ addEventListener('keydown', e => {
 /* Keep the focused spot centred in the free space between the side panels and the card */
 let viewShift = 0;
 function shiftWanted() {
+  if (V.watching) return 0;
   const w = host.clientWidth; if (w < 860) return 0;
   const left = 20 + (document.querySelector('.map-layers')?.offsetWidth || 0) + 12;
   const right = w - (card.classList.contains('is-open') ? card.offsetWidth + 32 : 20);
@@ -789,8 +798,8 @@ function pick(e) {
   const hit = ray.intersectObjects(markers.filter(m => m.visible).map(m => m.orb))[0];
   return hit?.object.userData.id ?? HOOKS.pick.reduce((id, f) => id || f(ray), null);
 }
-function hover(e) { canvas.style.cursor = pick(e) ? 'pointer' : 'grab'; }
-function click(e) { const id = pick(e); if (id) select(id); else centreOn(groundAt(e)); }   // empty land: bring that spot to the centre
+function hover(e) { if (V.watching) { canvas.style.cursor = "grab"; return; } canvas.style.cursor = pick(e) || V.landmarkHit?.(ray) ? 'pointer' : 'grab'; }
+function click(e) { if (V.watching) return; const id = pick(e); if (id) select(id); else if (!V.visitLandmark?.(ray)) centreOn(groundAt(e)); }   // empty land: bring that spot to the centre
 
 /* ---------------------------------------------------------- selection */
 /* The selected creature's painted figure stands in the left column, between the title and the layer controls */
@@ -813,6 +822,7 @@ addEventListener('resize', layoutFigure);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 let tour = null;
 function select(id, { fly = true } = {}) {
+  V.leaveWatch?.();
   const m = markers.find(x => x.e.id === id); if (!m) return;
   markers.forEach(x => x.pin.classList.toggle('is-active', x === m));
   if (fly) {
@@ -917,7 +927,7 @@ new ResizeObserver(resize).observe(host); resize();
 
 const onFrame = [];   // per-frame hooks (used by the local scene test)
 if (new URLSearchParams(location.search).has('shot')) window.KOA_V = { want, cur, target, camera, PLACES, WS, select: id => select(id), snap() { cur.r = want.r; cur.theta = want.theta; cur.tilt = want.tilt; target.copy(want.target); } };   // capture tool hook (tools/scene_test/cdp_shot.mjs)
-const V = { THREE, resize, scene, camera, renderer, ground, H, place, KIT, loadKit, kitMat, glowMat, PLACES, PATHS, RIVER, BOARD, rand, nearPlace, pathDist, riverDist, onFrame, MOON_POS, MOON_DIR, lamp, imugi, WS, setRenderer, waterMat, moonLight, target, card, moonGroup, dog, under, spirit, worldSprites, markers, terrainMesh, forestMeshes, FIGURE_ORDER, HOOKS, want, cur, target, select, closeCard, markers, ENTITIES, canvas, host, xrayIsOn: () => xray, tr, R_MIN, R_MAX, OVERVIEW };
+Object.assign(V, { THREE, mists, glowTex, moonGlow, setXray, resize, scene, camera, renderer, ground, H, place, KIT, loadKit, kitMat, glowMat, PLACES, PATHS, RIVER, BOARD, rand, nearPlace, pathDist, riverDist, onFrame, MOON_POS, MOON_DIR, lamp, imugi, WS, setRenderer, waterMat, moonLight, target, card, moonGroup, dog, under, spirit, worldSprites, markers, terrainMesh, forestMeshes, FIGURE_ORDER, HOOKS, want, cur, select, closeCard, ENTITIES, canvas, host, xrayIsOn: () => xray, tr, R_MIN, R_MAX, OVERVIEW });
 if (!new URLSearchParams(location.search).has('classic')) {   // HD terrain + look + life + interaction, tiered by device (valley-hd.js)
   try { const { upgrade } = await import('./valley-hd.js' + new URL(import.meta.url).search); await upgrade(V); }
   catch (err) { console.warn('valley upgrade failed: classic map', err); }
@@ -931,6 +941,10 @@ if (window.KOA_TEST || V.tier === 'full') try {
   const { default: extras } = await import('./valley-test.js' + new URL(import.meta.url).search);
   await extras(V);
 } catch (error) { console.warn('Valley details unavailable', error); }
+if (V.tier) try {
+  const { nightWatch } = await import('./valley-watch.js' + version);
+  await nightWatch(V);
+} catch (error) { console.warn('Night watch unavailable', error); }
 // captures (?shot) start the minute-long fire-dog cycle just after an eclipse, so every screenshot sees the same clear moon
 const T_OFF = new URLSearchParams(location.search).has('shot') ? 60 - (performance.now() / 1000 % 60) + 33 : 0;
 function frame(now) {
@@ -969,7 +983,10 @@ function frame(now) {
   imugi.instanceMatrix.needsUpdate = true; imugi.visible = spirit.visible;
   whirl.rotation.z = -t * 1.4;
   for (const r of ripples) { const ph = ((t * .45 + r.userData.k * .5) % 1); r.scale.setScalar(1 + ph * 3.5); r.material.opacity = (1 - ph) * .6; }
-  if (routeSpark && routeCurve) routeSpark.position.copy(routeCurve.getPointAt((t * .06) % 1));
+  if (routeSpark && routeCurve) {
+    routeObj.visible = routeSpark.visible = !V.watching;
+    routeSpark.position.copy(routeCurve.getPointAt((t * .06) % 1));
+  }
 
   camera.updateMatrixWorld();
   for (const m of markers) {
@@ -996,9 +1013,9 @@ function frame(now) {
     r.el.style.opacity = hide ? '0' : '1';
     r.el.style.transform = `translate(${(proj.x * .5 + .5) * w}px, ${(-proj.y * .5 + .5) * h}px) translate(-50%, -50%)`;
   }
-  post.uniforms.amount.value += ((tiltToggle?.checked ?? true ? 1 : 0) - post.uniforms.amount.value) * Math.min(1, dt * 5);
+  post.uniforms.amount.value += ((!V.watching && (tiltToggle?.checked ?? true) ? 1 : 0) - post.uniforms.amount.value) * Math.min(1, dt * 5);
   for (const f of onFrame) f(t, dt);   // last, so hooks can adjust anything the loop set this frame
-  if (hq) hq.render(t, dt, { tilt: post.uniforms.amount.value, focusX: post.uniforms.focusX.value, focus: card.classList.contains('is-open') ? target : null });
+  if (hq) hq.render(t, dt, { tilt: post.uniforms.amount.value, focusX: post.uniforms.focusX.value, focus: !V.watching && card.classList.contains('is-open') ? target : null });
   else { renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(postScene, postCam); }
   if (!started) { started = true; performance.mark("valley:first-frame"); console.info("valley ready in", Math.round(performance.measure("valley", "valley:start", "valley:first-frame").duration), "ms"); loading.classList.add('is-done'); const id = location.hash.slice(1); if (byId.has(id)) setTimeout(() => select(id), 600); }
   requestAnimationFrame(frame);

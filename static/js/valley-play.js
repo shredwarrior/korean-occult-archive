@@ -34,14 +34,17 @@ export async function applyPlay(V, { lite = false } = {}) {
   let flight = null;
   const ease = u => u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
   const stopFlight = () => { if (!flight) return; flight = null; want.target.copy(target); want.r = cur.r; want.theta = cur.theta; want.tilt = cur.tilt; };
+  V.stopFlight = stopFlight;
   canvas.addEventListener('pointerdown', stopFlight, { capture: true });
   canvas.addEventListener('wheel', stopFlight, { capture: true, passive: true });
-  HOOKS.onSelect.push((m, fly) => {
-    if (!fly || reduce) return;
+  V.flightEnd = () => flight?.e;
+  V.flyToTarget = duration => {
+    if (reduce) return;
     const d = target.distanceTo(want.target); if (d < 6 && Math.abs(cur.r - want.r) < 20) return;
-    flight = { t0: now(), dur: Math.min(2600, 1000 + d * 5.5), s: { p: target.clone(), r: cur.r, th: cur.theta, tl: cur.tilt },
+    flight = { t0: now(), dur: duration ?? Math.min(2600, 1000 + d * 5.5), s: { p: target.clone(), r: cur.r, th: cur.theta, tl: cur.tilt },
                e: { p: want.target.clone(), r: want.r, th: want.theta, tl: want.tilt }, lift: Math.min(d * .7, 240) * (1 - Math.min(1, Math.min(cur.r, want.r) / 400)) };
-  });
+  };
+  HOOKS.onSelect.push((m, fly) => { if (fly) V.flyToTarget(); });
   HOOKS.preCam.push(() => {
     if (!flight) return;
     const u = Math.min(1, (now() - flight.t0) / flight.dur), k = ease(u), { s, e } = flight;
@@ -158,6 +161,7 @@ export async function applyPlay(V, { lite = false } = {}) {
     mini.style.top = (side ? below + box.querySelector('input').offsetHeight + 12 : below) + 'px';
   };
   placeMini(); addEventListener('resize', placeMini);
+  new ResizeObserver(placeMini).observe(ui.querySelector('.map-routes'));
   const bg = document.createElement('canvas'); bg.width = MW * dpr; bg.height = MH * dpr;
   {
     const g = bg.getContext('2d'), img = g.createImageData(bg.width, bg.height);
@@ -226,6 +230,9 @@ export async function applyPlay(V, { lite = false } = {}) {
     // water: a brighter band that grows near the river and lakes
     const vf = ac.createBiquadFilter(); vf.type = 'bandpass'; vf.frequency.value = 1100; vf.Q.value = .6; const vg = ac.createGain(); vg.gain.value = 0;
     noise().connect(vf).connect(vg).connect(master);
+    const shower = ac.createBiquadFilter(), rainGain = ac.createGain();
+    shower.type = 'highpass'; shower.frequency.value = 1900; rainGain.gain.value = 0;
+    noise().connect(shower).connect(rainGain).connect(master);
     // insects and the bell share a soft echo
     const echo = ac.createDelay(1); echo.delayTime.value = .31; const fb = ac.createGain(); fb.gain.value = .28; echo.connect(fb).connect(echo); echo.connect(master);
     const ig = ac.createGain(); ig.gain.value = 0; ig.connect(master); ig.connect(echo);
@@ -241,6 +248,19 @@ export async function applyPlay(V, { lite = false } = {}) {
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(a, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + 9 / r ** .3);
         o.connect(g); g.connect(master); g.connect(echo); o.start(t0); o.stop(t0 + 10); });
     };
+    V.chime = index => {
+      if (!audio?.on) return;
+      const notes = [[587,880,1175],[123,123,123],[392,493.9,587,784]][index];
+      notes.forEach((hz,i)=>{
+        const o=ac.createOscillator(), g=ac.createGain(), start=ac.currentTime+.03+i*.23;
+        o.frequency.value=hz;
+        g.gain.setValueAtTime(0,start);
+        g.gain.linearRampToValueAtTime(.14/(1+i*.5),start+.045);
+        g.gain.exponentialRampToValueAtTime(.0001,start+2.7);
+        o.connect(g); g.connect(master); g.connect(echo);
+        o.start(start); o.stop(start+3);
+      });
+    };
     let nextChirp = 0, nextBell = ac.currentTime + 12 + Math.random() * 20;
     const riverNear = () => { let best = 1e9; const R = V.RIVER; for (let i = 0; i < R.length - 1; i++) { const [ax, az] = R[i], [bx, bz] = R[i + 1], dx = bx - ax, dz = bz - az;
       const k = Math.max(0, Math.min(1, ((target.x - ax) * dx + (target.z - az) * dz) / (dx * dx + dz * dz))); best = Math.min(best, Math.hypot(target.x - ax - dx * k, target.z - az - dz * k)); } return best; };
@@ -249,7 +269,9 @@ export async function applyPlay(V, { lite = false } = {}) {
       const t = ac.currentTime, close = 1 - Math.min(1, cur.r / R_MAX), gust = .55 + .45 * Math.sin(t * .23) * Math.sin(t * .071 + 1.3);
       wg.gain.setTargetAtTime(.18 + gust * .32 * (.5 + (1 - close) * .5), t, .4); wf.frequency.setTargetAtTime(260 + gust * 420, t, .6);
       vg.gain.setTargetAtTime(Math.max(0, 1 - riverNear() / 60) * .22 * (.4 + close * .6), t, .5);
-      ig.gain.setTargetAtTime(close ** 1.5 * .9, t, .6);
+      const rain = V.weather?.rain || 0, snow = V.weather?.snow || 0;
+      rainGain.gain.setTargetAtTime(rain * .91, t, .3);
+      ig.gain.setTargetAtTime(close ** 1.5 * .9 * (1 - Math.max(rain,snow)), t, .6);
       if (t > nextChirp) { if (close > .3) chirp(); nextChirp = t + .25 + Math.random() * 1.4; }
       if (t > nextBell) { bell(); nextBell = t + 40 + Math.random() * 45; }
     };
