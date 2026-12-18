@@ -13,6 +13,27 @@ export async function nightWatch(V) {
   const tau = Math.PI*2;
   const glow = new T.MeshBasicMaterial({vertexColors:true, color:new T.Color(1.58,1.58,1.58)});
   const paint = new T.MeshStandardMaterial({vertexColors:true, roughness:.83, emissive:0x090809});
+  // The mimic is lit independently of the painted buildings. Local coordinates
+  // keep the coat's broken stripes and fine grain attached as the animal moves.
+  const fur = new T.MeshStandardMaterial({ vertexColors:true, roughness:.95, emissive:0x0c0907 });
+  const hide = fur.clone();
+  fur.customProgramCacheKey = ()=>'mimic-hair';
+  hide.customProgramCacheKey = ()=>'mimic-coat';
+  fur.onBeforeCompile = hide.onBeforeCompile = function(shader) {
+    shader.vertexShader = 'varying vec3 furPos;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nfurPos = position;');
+    shader.fragmentShader = 'varying vec3 furPos;\n' + shader.fragmentShader.replace('#include <color_fragment>', `
+      #include <color_fragment>
+      vec3 p=furPos;
+      float grain=fract(sin(dot(floor(p*vec3(132.,38.,138.)),vec3(7.31,17.87,23.43)))*413.81);
+      float arc=sin(p.z*6.+p.y*3.)*.91+sin(p.x*11.+p.y*4.)*.86;
+      float tuft=sin(p.x*94.+p.y*22.+sin(p.z*30.))*sin(p.z*55.+p.y*6.);
+      float band=sin(p.y*23.+p.z*7.+arc+grain*.72+tuft*.38);
+      float broken=.45+.35*sin(p.z*8.+p.y*9.)+.2*cos(p.x*9.-p.z*4.);
+      float stripe=smoothstep(.32+broken*.64,1.,band)*smoothstep(.38,1.3,p.y);
+      diffuseColor.rgb *= (.73+.47*grain+.19*tuft)*(1.-${this===hide?'.87':'.0'}*stripe);
+    `);
+  };
   const parts = [];
   const world = new T.Group();
   scene.add(world);
@@ -21,7 +42,8 @@ export async function nightWatch(V) {
     g.name = name;
     parent.add(g);
     if (kit[name].main) {
-      const m = new T.Mesh(kit[name].main,paint);
+      const surface = name==='mimic' ? hide : name.startsWith('mimic_') ? fur : paint;
+      const m = new T.Mesh(kit[name].main,surface);
       m.castShadow = m.receiveShadow = true;
       g.add(m);
     }
@@ -31,14 +53,18 @@ export async function nightWatch(V) {
   function animal(name, scale, offset=0) {
     const root = model(name);
     root.scale.setScalar(scale);
-    for (const [part,asset] of Object.entries(kit)) {
-      const clip = asset.clip;
-      if (clip?.parent !== name) continue;
-      const joint = model(part,root);
-      joint.position.fromArray(clip.pivot);
-      parts.push({ joint, offset, duration:clip.duration,
-        keys:clip.keys.map(q=>new T.Quaternion().fromArray(q).normalize()) });
+    function attach(parent) {
+      for (const [part,asset] of Object.entries(kit)) {
+        const clip = asset.clip;
+        if (clip?.parent !== parent.name) continue;
+        const joint = model(part,parent);
+        joint.position.fromArray(clip.pivot);
+        parts.push({ joint, offset, duration:clip.duration,
+          keys:clip.keys.map(q=>new T.Quaternion().fromArray(q).normalize()) });
+        attach(joint);
+      }
     }
+    attach(root);
     return root;
   }
   function lampHalo(parent,x,y,z,size,color) {
@@ -61,16 +87,24 @@ export async function nightWatch(V) {
   function encounter(id, name, scale, yaw) {
     const marker = markers.find(m=>m.e.id===id);
     const {x,z} = marker.pos;
-    const base = plant('plinth',x,z,1.32);
+    const radius = name==='mimic' ? 1.92 : 1.32;
+    const base = plant('plinth',x,z,radius);
+    base.scale.y=1.32;
     // Place the terrace just above the highest part of the slope.
     for (let i=0;i<12;i++) base.position.y = Math.max(base.position.y,
-      ground(x+Math.cos(i*tau/12)*2.9,z+Math.sin(i*tau/12)*2.9)-.29);
+      ground(x+Math.cos(i*tau/12)*radius*2.2,z+Math.sin(i*tau/12)*radius*2.2)-.29);
     const root = animal(name,scale);
     root.position.set(x,base.position.y+.46,z);
     root.rotation.y = yaw;
     root.traverse(obj=>{obj.userData.id=id;});
     actors.push({root,marker});
-    if (marker.fig) marker.fig.visible = false;
+    root.visible = !marker.fig;
+    if (marker.fig) {
+      marker.fig.position.copy(root.position);
+      const shadow = marker.fig.userData.shadow;
+      if (shadow) shadow.position.copy(root.position).y += .06;
+      marker.fig.userData.base = 8;
+    }
     marker.beam.material.visible = false;
     marker.pos.y = root.position.y + (name==='fox'?8.2:6);
     for (const side of [-1,1]) {
@@ -80,7 +114,7 @@ export async function nightWatch(V) {
     return root;
   }
   const fox = encounter('gumiho','fox',1.25,-.12);
-  const tiger = encounter('jangsanbeom','mimic',1.52,-.3);
+  const tiger = encounter('jangsanbeom','mimic',1.42,-.72);
   HOOKS.pick.unshift(ray => ray.intersectObjects(actors.filter(a=>a.root.visible).map(a=>a.root),true)[0]?.object.userData.id);
   const hill = fox.position, peak = tiger.position;
   plant('maple_arch',hill.x-6,hill.z-3.3,1.22,Math.PI);
@@ -115,7 +149,7 @@ export async function nightWatch(V) {
   const scenes = [
     {center:hill, h:2.76, r:26, yaw:.15, tilt:.27, id:'gumiho',
       where:L('Grave Hill','묘지 언덕'),title:L('Nine wandering flames','떠도는 아홉 불꽃')},
-    {center:peak,h:1.65,r:22,yaw:-.24,tilt:.26,id:'jangsanbeom',
+    {center:peak,h:2.52,r:22.6,yaw:.24,tilt:.28,id:'jangsanbeom',
       where:L('Mountain of Voices','목소리의 산'),title:L('The mountain answers','산이 대답할 때')},
     {center:sea,id:'lotus',h:5.9,r:47,yaw:-.14,tilt:.18,
       where:L('Western Sea','서해'),title:L('The lotus crossing','연꽃 나루')}
@@ -242,6 +276,7 @@ export async function nightWatch(V) {
     if (reduce.matches) snap();
     V.resize();
     caller?.focus({preventScroll:true});
+    V.revealMap();
   }
   const linked=scenes.findIndex(s=>s.id===params.get('watch'));
   if (linked>=0 && !location.hash) {
@@ -295,22 +330,28 @@ export async function nightWatch(V) {
     const watching=current>=0;
     world.visible=watching || !V.xrayIsOn();
     for (const {root,marker} of actors) {
-      root.visible=watching || (marker.visible && V.spirit.visible && world.visible);
-      if (marker.fig) marker.fig.visible=false;
+      root.visible=watching || (!marker.fig && marker.visible && V.spirit.visible && world.visible);
     }
     for (const m of markers) {
       m.orb.visible=m.visible && !watching;
       if (m.beam) m.beam.visible=m.visible && !watching;
-    }
-    for (const sp of V.worldSprites) {
-      if (sp.parent===scene && sp!==actors[0].marker.fig && sp!==actors[1].marker.fig)
-        sp.visible=!watching && V.spirit.visible && !V.xrayIsOn();
+      if (m.fig) {
+        const surface = world.visible || (m.layer==='water' && m.pin.classList.contains('is-active'));
+        m.fig.visible=m.visible && !watching && V.spirit.visible && surface;
+        if (m.fig.userData.shadow) m.fig.userData.shadow.visible=m.fig.visible;
+      }
     }
     for (const {joint,keys,offset,duration} of parts) {
       const u=((t+offset)/duration%1)*(keys.length-1), a=Math.floor(u);
       joint.quaternion.slerpQuaternions(keys[a],keys[a+1],u-a);
     }
-    tiger.scale.y=1.52+.052*Math.sin(t*2.8);
+    tiger.scale.y=1.42+.014*Math.sin(t*1.94);
+    tiger.rotation.y=-.72+.028*Math.sin(t*.88);
+    if (watching && current===1) {
+      const jaw=tiger.getObjectByName('mimic_jaw');
+      const echo=(performance.now()/1000-called);
+      if (jaw && !reduce.matches && echo<2) jaw.rotation.x+=.36*Math.sin(echo*Math.PI/2);
+    }
     fox.scale.y=1.25+.025*Math.sin(t*2.1);
     for (let i=0;i<cranes.length;i++) {
       const bird=cranes[i], a=t*.235-i*.54, r=12.5+(i%2?1:-1)*i*.65;
@@ -338,12 +379,12 @@ export async function nightWatch(V) {
     }
     for (const mesh of flowers) mesh.instanceMatrix.needsUpdate=true;
     const k=watching ? current : Math.floor(t/22)%3;
-    const intensity=watching?1:(V.spirit.visible && (k===2 || actors[k].root.visible) ? Math.min(1,Math.sin(Math.PI*(t%22)/22)*4) : 0);
+    const intensity=watching?1:(V.spirit.visible && (k===2 || actors[k].marker.visible) ? Math.min(1,Math.sin(Math.PI*(t%22)/22)*4) : 0);
     const elapsed=performance.now()/1000-called;
     const summoned=watching && elapsed<8;
     const phase=reduce.matches ? .48 : summoned ? .11+.89*elapsed/8 : (clock%11)/11;
     const power=Math.min(1,Math.sin(phase*Math.PI)*4)*intensity;
-    animateOmen(k,phase,power*(summoned?1:.38));
+    animateOmen(k,phase,power*(summoned ? 1 : k===1 ? 0 : .38));
     const color=colors[k], c=scenes[k].center;
     if (k!==last) {
       trails.material.uniforms.color.value=color;
@@ -355,8 +396,9 @@ export async function nightWatch(V) {
     glowLight.position.x-=k===2?0:2.8;
     glowLight.position.z+=k===2?1:5.3;
     glowLight.color.setHex([0xffa056,0x82cbff,0xff8a36][k]);
-    glowLight.intensity=world.visible?intensity*[12,6,18][k]*(1+.13*Math.sin(t*3)):0;
-    trails.material.uniforms.intensity.value=intensity;
+    glowLight.intensity=world.visible?intensity*[12,11,18][k]*(1+.13*Math.sin(t*3)):0;
+    const wispPower=k===1 ? intensity*(summoned ? .56 : .21) : intensity;
+    trails.material.uniforms.intensity.value=wispPower;
     trails.position.copy(c);
     for (let i=0;i<wisps.length;i++) {
       for (let j=0;j<count;j++) {
@@ -364,7 +406,7 @@ export async function nightWatch(V) {
         if (j===0) wisps[i].position.copy(p).add(c);
       }
       wisps[i].scale.setScalar((summoned?1.22:.77)+.21*Math.sin(t*4+i));
-      wisps[i].material.opacity=intensity*.7;
+      wisps[i].material.opacity=wispPower*.7;
     }
     geometry.attributes.position.needsUpdate=true;
   });
@@ -420,12 +462,12 @@ function omens(V, world, kit, centers, materials) {
       const u=(phase*1.65-i*.18);
       ring.visible=k===1 && strength>0 && u>0 && u<1;
       if (!ring.visible) return;
-      ring.position.y=peak.y+2+u*1.2;
-      ring.position.z=peak.z+3.8+u*4;
-      ring.position.x=peak.x-1.04-u;
+      ring.position.y=peak.y+4.7-u*.39;
+      ring.position.z=peak.z+3.8+u*2;
+      ring.position.x=peak.x-1.67-u*5;
       ring.rotation.x=.19*Math.sin(5*u);
       ring.scale.setScalar(.12+u*7.2);
-      ring.material.opacity=.85*ease(u)*strength;
+      ring.material.opacity=.48*ease(u)*strength;
     });
     for (const mesh of lanterns) mesh.visible=k===2 && strength>0;
     if (!lanterns[0].visible) return;

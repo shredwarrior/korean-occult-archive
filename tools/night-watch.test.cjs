@@ -24,7 +24,7 @@ test('the Blender buffers match loadKit and contain contiguous triangles', () =>
 });
 
 test('every articulated part moves and returns to its initial rotation', () => {
-  for (const name of ['fox_face','mimic_face','mimic_tail','wing0','wing1',
+  for (const name of ['fox_face','mimic_face','mimic_jaw','mimic_tail','wing0','wing1',
     ...Array.from({length:9}, (_,i) => 'brush'+i)]) {
     const { parent, pivot, keys, duration } = animation[name];
     assert.ok(assets[parent] && assets[name], name);

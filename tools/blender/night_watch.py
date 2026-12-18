@@ -168,57 +168,106 @@ for i in range(-4,5):
     finish('brush'+str(i+4),(i*.052,.74,.8),'fox',72,
            lambda t:(.11*cos(t+i*.6),.045*sin(t+i*.49),.08*cos(t+i)))
 
-# The mountain mimic crouches behind a cascade of ice-white hair.
+# Mountain mimic. The shoulder is the high point, the wrists nearly touch
+# the ground. Keep the long, broken silhouette of sprite-jangsanbeom.
+coat, bone, shade, gum = 'a29580', 'dfd0b3', '554d45', '321d20'
+hair = random.Random(81)
+def locks(x,y,z,dx,dy,length,r,n):
+    """Layer coarse wet locks with flyaways. A separate seed keeps the valley stable."""
+    for i in range(n):
+        w = hair.uniform(.16,.74)*r if i else r*1.12
+        h = length*hair.uniform(.64,1.14)
+        xx, yy = x+hair.uniform(-r,r), y+hair.uniform(-r,r)
+        bend = hair.uniform(-.09,.09)
+        col = hair.choice(['988e7e','c4bca9','e6ddc9','b8a993','d9d0b9','eee4d3'])
+        points=[]
+        for j in range(6):
+            u=j/5
+            wave = sin(u*8+i)*min(h*.07,.055)
+            points.append((xx+u*dx+bend*sin(u*6)+wave*.42, yy+u*dy+wave,
+                           z-u*h, max(.001,w*(1-u)**.8*(.14 if j==0 else 1))))
+        tube([shade if i==0 else col,col,col,col,col],points,4,.58)
+
 begin()
-solid(gray,(0,.39,1.03),(1.11,1.96,1.03),2)
-solid(pale,(0,-.7,1.37),(1.21,1.07,1.08),2)
+tube(coat,[(0,1.93,1.91,.19),(0,1.64,2.07,.59),(0,.95,2.25,.64),
+           (0,.32,2.42,.51),(0,-.44,2.71,.72),(0,-1,3.02,.84),
+           (0,-1.46,3.34,.58),(0,-1.9,3.59,.39)],16,1.22,(0,0,1))
 for s in (-1,1):
-    solid(gray,(s*.87,.84,.85),(.63,.86,.81),2)
-    for x,y in [(.94,-1.22),(1.04,.15)]:
-        tube([slate,gray,pale],[(s*x,y-.5,.13,.25),(s*x,y-.31,.7,.29),
-                (s*(x+.14),y,1.1,.41),(s*(x-.18),y+.21,1.46,.44)])
-        solid(gray,(s*x,y-.59,.18),(.39,.53,.22),2)
-        for j in range(-1,2):
-            beam(ivory,(s*x+j*.17,y-.89,.2),(s*x+j*.18,y-1.19,.07),.091,.01)
-    for j in range(8):
-        y=-1.1+j*.38
-        tube(pale if j%3 else gray,[(s*.61,y,1.82,.37),(s*1.08,y+.13,1.15,.31),
-             (s*(1.36+.13*cos(j)),y+.25,.18+.26*sin(j)**2,.011)])
+    # Scapula, elbow held back, thin wrist and four splayed hooked digits.
+    b=.24*s
+    tube(coat,[(s*.45,-.49,3.34,.18),(s*.56,-.8,3.09,.393),
+        (s*.68,-.93,2.74,.344),(s*.77,-.88,2.19,.214),
+        (s*.78,-.82,1.84,.175),(s*.81,-1.04,1.48,.213),
+        (s*.89,-1.47+b*.5,.84,.129),(s*.98,-1.89+b,.32,.111),
+        (s*.99,-2.05+b,.22,.166)],12,1.11)
+    for j in range(4):
+        x=s*(.98+(j-1.5)*.148)
+        y=-2.45+b+.074*abs(j-1.5)
+        tube([coat,coat,shade,'221b17'],[(s*.99,-1.99+b,.257,.10),
+             (x,-2.19+b,.15,.075),(x,y,.17,.058),
+             (x,y-.11,.091,.036),(x,y-.125,.008,.003)],7)
+    # Folded stifle and raised hock, set back from the forelimbs.
+    tube(coat,[(s*.36,1.43,2.28,.27),(s*.49,1.16,1.94,.43),
+         (s*.54,.78,1.69,.354),(s*.58,.23+b,1.18,.216),
+         (s*.59,.44+b,1.04,.23),(s*.65,1.32+b,.63,.124),
+         (s*.67,1.14+b,.33,.12),(s*.69,.93+b,.12,.135)],12)
+    for j in range(-1,2):
+        solid(shade,(s*.69+j*.123,.76+b,.106),(.081,.257,.1),2)
+    for i in range(15):
+        u=i/14
+        locks(s*.36,-1.43+u*2.81,3.85-u*1.08,.37*s,.35,.79,.071,5)
+        locks(s*.59,-1.05+u*.62,3.42-u*.35,.19*s,.27,1.13,.043,4)
+        locks(s*.49,1.02+u*.65,2.58-u*.17,.24*s,.32,1.02,.047,3)
 finish('mimic')
 begin()
-tube([gray,pale,pale,slate,pale,slate,pale],[(0,0,0,.23),(.55,.57,-.23,.2),(1.38,.8,-.46,.195),
-      (1.95,.7,-.24,.18),(2.26,.53,.24,.17),(2.18,.31,.7,.158),(1.92,.22,.98,.14),(1.68,.26,1.13,.02)])
-finish('mimic_tail',(0,1.94,1.32),'mimic',72,lambda t:(.18*sin(t),.27*cos(t),.38*sin(t)))
+tube(shade,[(0,0,0,.2),(.14,.42,-.22,.19),(.37,.61,-.65,.129),
+     (.45,.72,-1.17,.116),(.59,.98,-1.48,.093),(.74,1.01,-1.73,.018)],10)
+locks(.52,.81,-1.28,.23,.23,.68,.095,10)
+finish('mimic_tail',(0,1.63,2.09),'mimic',120,lambda t:(.08*sin(t),.13*cos(t),.21*sin(t)))
 begin()
-solid(slate,(0,-.42,0),(.96,.83,.89),2)
-solid(ink,(0,-1.02,-.07),(.72,.35,.67),2)
+solid(coat,(0,-.29,.02),(.567,.641,.549),3)
+solid('191312',(0,-.825,-.201),(.315,.17,.34),3)
+solid(gum,(0,-.965,-.39),(.19,.045,.08),2)
 for s in (-1,1):
-    solid(gray,(s*.86,-.29,.62),(.35,.26,.38),2)
-    solid(ink,(s*.86,-.49,.64),(.22,.09,.25))
-    solid('!ff4f32',(s*.29,-1.34,.10),(.129,.067,.05),2)
-    beam(ink,(s*.14,-1.372,.14),(s*.42,-1.28,.24),.04,.007)
-    solid(ivory,(s*.125,-1.38,-.24),(.192,.16,.16),2)
-    beam(ivory,(s*.18,-1.395,-.31),(s*.174,-1.43,-.59),.062,.008)
-    for j in range(13):
-        x = s*(.39+.061*j)
-        y = -1.27+.073*j
-        tube([pale,gray if j%3==0 else pale,'b3c2d6'],[(x*.8,y+.24,.78-.052*j,.221),
-             (x*1.29,y,.17,.181),(x*1.46+.08*sin(j*3),y-.06,-.54,.134),
-             (x*1.61+.16*sin(j*5),y+.14*cos(j*4),-1.15+.24*sin(j*4),.006)],6)
-        beam(pale,(x*.93,y-.01,.62-.048*j),(x*1.34,y-.23,-.17+.24*sin(j*3)),.147,.004)
-        if j%3==0:
-            tube(slate,[(x*1.2,y-.12,.38,.074),(x*1.38,y-.16,.12,.054),(x*1.56,y-.13,-.44,.003)],6)
-    for j in range(3):
-        beam(pale,(s*.24,-1.02,.44),(s*(.99+.13*j),-.71,.56+.23*j),.175,.01)
-for i in range(-4,5):
-    tube(pale,[(i*.13,-.52,.75,.248),(i*.126,-1.06,.59,.17),
-               (i*.102,-1.37,.22+.1*sin(i*4)-(.5 if i==0 else 0),.006)],7)
-solid(ink,(0,-1.52,-.13),(.148,.075,.084))
+    solid(shade,(s*.41,-.035,.314),(.132,.121,.17),2)
+    # Recessed eyes under an overhanging brow. Broken cheek markings.
+    solid('221c18',(s*.255,-.797,.12),(.177,.081,.102),2,s*.31)
+    solid('!ffc575',(s*.252,-.872,.114),(.048,.032,.024),2)
+    solid('1f1513',(s*.25,-.905,.114),(.009,.006,.028),2)
+    tube(bone,[(s*.074,-.881,.13,.036),(s*.24,-.819,.204,.081),
+               (s*.459,-.585,.26,.066),(s*.513,-.373,.22,.011)],9)
+    for i in range(3):
+        tube('3a322c',[(s*.273,-.858,.055-i*.067,.006),
+            (s*.42,-.713,.061-i*.085,.03),(s*.537,-.465,.115-i*.117,.005)],6)
+    solid('a69882',(s*.139,-.949,-.038),(.174,.183,.104),3)
+    for j in range(4):
+        tube(shade,[(s*.036,-1.05+j*.052,.032+j*.031,.009),
+            (s*.104,-1.004+j*.056,.077+j*.024,.024),(s*.207,-.918+j*.05,.078+j*.031,.004)],6)
+        locks(s*(.38+.024*j),-.676+j*.04,.239-.061*j,s*.118,.16,.49,.03,6)
+    beam(bone,(s*.194,-1.041,-.095),(s*.16,-1.065,-.301),.039,.004,8)
+    for j in range(5):
+        beam(bone,(s*(.028+j*.03),-1.078,-.107),(s*(.03+j*.03),-1.079,-.16),.018,.003)
+        beam('c9bda4',(s*.157,-1.098,-.039-j*.017),
+             (s*(.53+.061*j),-1.171,-.062-j*.069),.005,.001,4)
+    for i in range(19):
+        u=i/18
+        locks(s*(.28+.13*sin(u*pi)), -.64+u*.98,.32+.082*sin(u*pi),
+              s*(.44+.14*u),.27*u-.09,2.03+.29*sin(i*3),.078,9)
+    for i in range(12):
+        u=i/11
+        locks(s*(.046+u*.291),-.652,.398+.085*cos(u*3),s*.44,-.112,.36+.84*u,.041,6)
+        locks(s*.109,-.48+u*.62,.505-.102*u,s*.63,.15,.72+.23*u,.045,5)
+    locks(s*.26,-.67,-.27,s*.19,.017,.92,.046,9)
+solid('29211d',(0,-1.11,.018),(.125,.057,.057),2)
+finish('mimic_face',(0,-1.66,3.56),'mimic',144,
+       lambda t:(.065*cos(t)+.032,.083*sin(t),.18*sin(t+.8)+.34))
+begin()
+tube(shade,[(0,0,0,.21),(0,-.21,-.156,.243),(0,-.475,-.188,.215),
+            (0,-.555,-.154,.137)],10,.45,(0,0,1))
 for s in (-1,1):
-    for j in range(3):
-        beam(ivory,(s*.15,-1.5,-.23),(s*.74,-1.54,-.32-j*.096),.009,.002,4)
-finish('mimic_face',(0,-1.39,1.42),'mimic',144,
-       lambda t:(.12*cos(t),.21*sin(t)**7,.37*sin(t+.8)))
+    beam(bone,(s*.139,-.483,-.118),(s*.137,-.523,.004),.032,.002)
+    locks(s*.081,-.421,-.201,s*.06,.09,.285,.029,5)
+finish('mimic_jaw',(0,-.484,-.292),'mimic_face',72,lambda t:(.093*sin(t)+.05,0,0))
 
 # A crane in flight, with swept black primaries, crimson cap and trailing feet.
 begin()
@@ -394,7 +443,7 @@ for name,(ob,colors) in parts.items():
                 continue
             for idx in tri.vertices:
                 pos.extend(yup(mesh.vertices[idx].co))
-                normal.extend(round(127*x) for x in yup(tri.normal))
+                normal.extend(round(127*x) for x in yup(mesh.vertices[idx].normal if name.startswith('mimic') else tri.normal))
                 rgb.extend(bytes.fromhex(c[-6:]))
         if len(pos)//3>start:
             rec['glow' if glow else 'main']=[start,len(pos)//3-start]

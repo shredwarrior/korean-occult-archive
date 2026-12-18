@@ -35,13 +35,12 @@ export async function applyPlay(V, { lite = false } = {}) {
   const ease = u => u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
   const stopFlight = () => { if (!flight) return; flight = null; want.target.copy(target); want.r = cur.r; want.theta = cur.theta; want.tilt = cur.tilt; };
   V.stopFlight = stopFlight;
-  canvas.addEventListener('pointerdown', stopFlight, { capture: true });
-  canvas.addEventListener('wheel', stopFlight, { capture: true, passive: true });
   V.flightEnd = () => flight?.e;
   V.flyToTarget = duration => {
+    flight = null;
     if (reduce) return;
     const d = target.distanceTo(want.target); if (d < 6 && Math.abs(cur.r - want.r) < 20) return;
-    flight = { t0: now(), dur: duration ?? Math.min(2600, 1000 + d * 5.5), s: { p: target.clone(), r: cur.r, th: cur.theta, tl: cur.tilt },
+    flight = { t0: now(), dur: duration ?? Math.min(1450, 730 + d * 3.8), s: { p: target.clone(), r: cur.r, th: cur.theta, tl: cur.tilt },
                e: { p: want.target.clone(), r: want.r, th: want.theta, tl: want.tilt }, lift: Math.min(d * .7, 240) * (1 - Math.min(1, Math.min(cur.r, want.r) / 400)) };
   };
   HOOKS.onSelect.push((m, fly) => { if (fly) V.flyToTarget(); });
@@ -139,7 +138,8 @@ export async function applyPlay(V, { lite = false } = {}) {
     else if (e.key === 'Escape') { input.value = ''; hits = []; render(); input.blur(); }
     e.stopPropagation();   // keep map shortcuts (X, Q/E, +/-) from firing while typing
   });
-  list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); go(+li.dataset.i); } });
+  list.addEventListener('pointerdown',e=>e.preventDefault());
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) go(+li.dataset.i); });
   input.addEventListener('blur', () => setTimeout(() => box.classList.remove('is-open'), 120));
   input.addEventListener('focus', () => render());
   addEventListener('keydown', e => { if (e.key === '/' && !e.target.closest?.('input,textarea,select')) { e.preventDefault(); input.focus(); } });
@@ -190,10 +190,14 @@ export async function applyPlay(V, { lite = false } = {}) {
   const toMini = (x, z) => [(x - BOARD.x0) / (BOARD.x1 - BOARD.x0) * mini.width, (z - BOARD.z0) / (BOARD.z1 - BOARD.z0) * mini.height];
   const fromMini = e => { const r = mini.getBoundingClientRect(); return [BOARD.x0 + (e.clientX - r.left) / r.width * (BOARD.x1 - BOARD.x0), BOARD.z0 + (e.clientY - r.top) / r.height * (BOARD.z1 - BOARD.z0)]; };
   let miniDrag = false;
-  const miniGo = e => { const [x, z] = fromMini(e); stopFlight(); want.target.set(x, Math.max(0, V.ground(x, z)) * .6, z); };
+  const miniGo = e => {
+    const [x,z]=fromMini(e);
+    stopFlight();
+    V.centreOn({x,z},Math.min(want.r,215));
+  };
   mini.addEventListener('pointerdown', e => { miniDrag = true; mini.setPointerCapture(e.pointerId); miniGo(e); });
   mini.addEventListener('pointermove', e => { if (miniDrag) miniGo(e); });
-  mini.addEventListener('pointerup', () => miniDrag = false);
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) mini.addEventListener(type, () => miniDrag = false);
   const corner = new THREE.Vector3(), dir = new THREE.Vector3();
   const footprint = () => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => {
     corner.set(x, y, .5).unproject(camera); dir.copy(corner).sub(camera.position).normalize();

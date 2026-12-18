@@ -663,6 +663,7 @@ function mapModule() {
     xrayOff: L('Hide below ground (X)', '땅속 숨기기 (X)'),
     modelsFailed: L('The valley’s models could not be loaded. Check your connection and reload.', '계곡 모형을 불러오지 못했습니다. 연결을 확인하고 새로고침하세요.'),
     zoomIn: L('Zoom in', '확대'), zoomOut: L('Zoom out', '축소'), wholeValley: L('Show the whole valley', '계곡 전체 보기'),
+    refocus: L('Recenter on selected creature', '선택한 존재를 중앙에 보기'),
     journeyStop: L('Journey {n} · Stop {i} of {total}', '여정 {n} · 정거장 {i} / {total}'), prev: L('Prev', '이전'), finish: L('Finish', '마치기'), nextStop: L('Next stop', '다음 정거장'),
     close: L('Close', '닫기'), readEntry: L('Read the entry', '항목 읽기'),
     routeNote: L('The route lights up across the valley; “Walk it” takes you stop to stop.', '경로가 계곡 위에 불을 밝힙니다. ‘걸어 보기’를 누르면 정거장마다 날아갑니다.'),

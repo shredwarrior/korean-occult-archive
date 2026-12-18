@@ -5,7 +5,7 @@
    from /models/valley-assets.{json,bin}. Each archive entry is a light in the place its tales belong. */
 import * as THREE from '/vendor/three.module.min.js';
 import { ENTITIES, JOURNEYS, UI, P, PLACE_NAMES, REGION_NAMES } from './valley-data.js';
-const tr = (k, v = {}) => (UI[k] || k).replace(/{(w+)}/g, (_, x) => v[x]);
+const tr = (k, v = {}) => (UI[k] || k).replace(/{(\w+)}/g, (_, x) => v[x]);
 
 const $ = s => document.querySelector(s);
 const host = $('#map-canvas'), labelsEl = $('#map-labels'), card = $('#map-card'), loading = $('#map-loading');
@@ -610,6 +610,8 @@ function setXray(on) {
   forestMeshes.forEach(f => f.visible = !on);
   worldSprites.forEach(sp => { if (sp.parent === scene) sp.visible = !on && spiritToggle.checked; });   // surface figures step aside so the depths are clear
   waterMat.uniforms.alpha.value = on ? .45 : .9;
+  const toggle = card.querySelector('[data-xray]');
+  if (toggle) toggle.textContent=tr(on ? 'xrayOff' : 'xrayOn');
 }
 xrayToggle?.addEventListener('change', () => { autoXray = false; setXray(xrayToggle.checked); });
 
@@ -662,8 +664,9 @@ for (const e of ENTITIES) {
   pin.setAttribute('aria-label', `${e.name}: ${PLACE_NAMES[e.id] || pl[2]}`);
   pin.addEventListener('click', ev => { ev.stopPropagation(); select(e.id); });
   labelsEl.append(pin);
-  const fig = worldSprites.find(sp => sp.userData.id === e.id && sp.parent === scene);   // a surface figure the orb must stay clear of
-  markers.push({ e, pos, anchor, layer, orb, beam, pin, fig, place: PLACE_NAMES[e.id] || pl[2], seed: Math.random() * 10, visible: true });
+  const subject = worldSprites.find(sp => sp.userData.id === e.id);
+  const fig = subject?.parent === scene ? subject : null;
+  markers.push({ e, pos, anchor, layer, orb, beam, pin, fig, subject, place: PLACE_NAMES[e.id] || pl[2], seed: Math.random() * 10, visible: true });
 }
 const regionEls = REGIONS.map(([x, z, name, ko]) => {
   const el = document.createElement('div'); el.className = 'map-region'; el.innerHTML = REGION_NAMES ? `${ko}<small>${name}</small>` : `${name}<small>${ko}</small>`; labelsEl.append(el);
@@ -673,58 +676,91 @@ const regionEls = REGIONS.map(([x, z, name, ko]) => {
 /* ----------------------------------------------------------- the diorama camera
    A fixed tilt that eases lower as you zoom in. Drag turns and tilts the board, right-drag pans,
    the wheel zooms; the buttons and Q/E still turn it in quarter steps. */
-const R_MIN = 10, R_MAX = 520, QUARTER = Math.PI / 2;
-const phiFor = r => lerp(1.12, .7, sstep(R_MIN, R_MAX * .8, r));        // angle from straight down: low and cinematic up close, map-like from afar
-const OVERVIEW = { target: new THREE.Vector3(0, 0, -6), r: 460, theta: 0 };
+const R_MIN = 10, R_MAX = 1500, QUARTER = Math.PI / 2;
+const phiFor = r => lerp(1.12, .7, sstep(R_MIN, 416, r));        // angle from straight down: low and cinematic up close, map-like from afar
+// Include the nearer edge of the board at the overview pitch. Portrait views
+// need more distance to fit the east and west edges than wide displays do.
+const overviewRadius = () => Math.min(R_MAX, Math.max(570, 82 + 709 * host.clientHeight / Math.max(1,host.clientWidth)));
+const OVERVIEW = { target: new THREE.Vector3(0, 0, 16), r: overviewRadius(), theta: 0 };
+let activeMarker = null, returnView = null, centered = false;
+const north = () => Math.round(cur.theta / (2*Math.PI)) * 2*Math.PI;
+const maxZoomOut = () => Math.min(R_MAX, OVERVIEW.r*1.08);
+const minZoom = () => !V.watching && centered && activeMarker?.subject ? Math.max(R_MIN,activeMarker.subject.userData.base*3.55) : R_MIN;
+function interruptMove() {
+  const destination = V.flightEnd?.();
+  V.stopFlight?.();
+  if (destination && centered && !V.watching) {
+    want.target.copy(destination.p);
+    want.r=destination.r;
+    want.theta=destination.th;
+    want.tilt=destination.tl;
+  }
+}
+function setZoom(r) {
+  want.r = clamp(r,minZoom(),maxZoomOut());
+}
 const target = OVERVIEW.target.clone(), want = { target: target.clone(), r: OVERVIEW.r, theta: 0, tilt: 0 };
-const cur = { r: 420, theta: -.35, tilt: 0 };
+const cur = { r: OVERVIEW.r, theta: 0, tilt: 0 };
 const phiNow = () => clamp(phiFor(cur.r) + cur.tilt, .12, 1.4);   // drag up/down tilts the board away from the zoom-linked default
 function camUpdate(dt) {
-  const k = 1 - Math.pow(.002, dt);
+  const k = reduceMotion ? 1 : 1 - Math.pow(.002, dt);
   target.lerp(want.target, k);
   cur.r += (want.r - cur.r) * k; cur.theta += (want.theta - cur.theta) * k; cur.tilt += (want.tilt - cur.tilt) * k;
   const phi = phiNow();
   camera.position.set(target.x + cur.r * Math.sin(phi) * Math.sin(cur.theta), target.y + cur.r * Math.cos(phi), target.z + cur.r * Math.sin(phi) * Math.cos(cur.theta));
-  const minY = ground(camera.position.x, camera.position.z) + 1.5;
+  const minY = xray ? -Infinity : ground(camera.position.x, camera.position.z) + 1.5;
   if (camera.position.y < minY) camera.position.y = minY;
   camera.lookAt(target);
 }
 const clampTarget = () => { want.target.x = clamp(want.target.x, BOARD.x0 + 10, BOARD.x1 - 10); want.target.z = clamp(want.target.z, BOARD.z0 + 10, BOARD.z1 - 10); };
 const surfaceY = (x, z) => { let h = 0; for (const [dx, dz] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6]]) h += ground(x + dx, z + dz); return h / 5; };
-function panBy(dx, dy) {   // screen pixels → ground movement, so the land follows the pointer
+function panBy(dx, dy) {
+  centered = false;   // screen pixels → ground movement, so the land follows the pointer
   const h = host.clientHeight || 600, wpp = 2 * cur.r * Math.tan(FOV * Math.PI / 360) / h;
   const right = new THREE.Vector3(Math.cos(cur.theta), 0, -Math.sin(cur.theta)), fwd = new THREE.Vector3(-Math.sin(cur.theta), 0, -Math.cos(cur.theta));
   want.target.addScaledVector(right, -dx * wpp).addScaledVector(fwd, dy * wpp / Math.max(.3, Math.cos(phiNow())));
-  clampTarget(); want.target.y = surfaceY(want.target.x, want.target.z) * .6;
+  clampTarget(); want.target.y = surfaceY(want.target.x, want.target.z);
 }
 const snapTheta = () => { want.theta = Math.round(want.theta / QUARTER) * QUARTER; };
 const canvas = renderer.domElement;
 const pointers = new Map();
-let dragMode = null, last = null, moved = 0, pinchD = 0;
+let dragMode = null, moved = 0;
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('pointerdown', e => {
-  canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
-  dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'turn'; last = [e.clientX, e.clientY]; moved = 0;
-  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinchD = Math.hypot(a[0] - b[0], a[1] - b[1]); dragMode = 'pan'; }
-  if (!V.watching) stopTour(false);
+  if (pointers.size >= 2) return;
+  interruptMove();
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  dragMode = e.button === 2 || e.shiftKey ? 'pan' : 'turn';
+  moved = pointers.size > 1 || e.button !== 0 ? 6 : 0;
 });
 canvas.addEventListener('pointermove', e => {
-  if (!pointers.has(e.pointerId)) { hover(e); return; }
+  const last = pointers.get(e.pointerId);
+  if (!last) { hover(e); return; }
+  const dx = e.clientX-last[0], dy = e.clientY-last[1];
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (moved < 6) return;
   if (pointers.size === 2) {
-    const [a, b] = [...pointers.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-    if (pinchD) want.r = clamp(want.r * pinchD / d, R_MIN, R_MAX); pinchD = d;
-  }
-  const dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
-  if (dragMode === 'turn' && pointers.size === 1) { want.theta -= dx * .006; want.tilt = clamp(want.tilt - dy * .004, -.9, .55); }
-  else panBy(pointers.size === 2 ? dx / 2 : dx, pointers.size === 2 ? dy / 2 : dy);
+    // Compare the moving finger with its own previous position. Midpoint
+    // translation pans, while a change in separation only changes distance.
+    const [x,y] = [...pointers].find(([id])=>id!==e.pointerId)[1];
+    const d = Math.hypot(e.clientX-x,e.clientY-y);
+    const prev = Math.hypot(last[0]-x,last[1]-y);
+    if (d>4 && prev>4) setZoom(want.r*prev/d);
+    if (!centered && !V.watching) panBy(dx/2,dy/2);
+  } else if (dragMode === 'turn') {
+    want.theta -= dx * .006;
+    want.tilt = clamp(want.tilt - dy * .004, -.9, .55);
+  } else panBy(dx,dy);
 });
 const endPointer = e => {
-  pointers.delete(e.pointerId);
-  if (!pointers.size) { if (moved < 6 && e.type === 'pointerup') click(e); dragMode = null; }
-  pinchD = 0;
+  if (!pointers.delete(e.pointerId)) return;
+  if (pointers.size) { dragMode='turn'; moved=6; return; }
+  if (moved < 6 && e.type === 'pointerup') click(e);
+  dragMode = null;
 };
-canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
+for (const type of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(type,endPointer);
 /* Where the pointer meets the land: march the ray against the height field (cheap, and works with x-ray on) */
 function groundAt(e) {
   setNdc(e); ray.setFromCamera(ndc, camera);
@@ -736,46 +772,90 @@ function groundAt(e) {
   }
   return null;
 }
-const centreOn = (p, r) => { if (!p) return; want.target.set(p.x, 0, p.z); clampTarget(); want.target.y = surfaceY(want.target.x, want.target.z) * .6; if (r) want.r = clamp(r, R_MIN, R_MAX); };
+const centreOn = (p, r) => { if (!p) return; centered = false; want.target.set(p.x, 0, p.z); clampTarget(); want.target.y = surfaceY(want.target.x, want.target.z); if (r) setZoom(r); };
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
-  const r0 = want.r; want.r = clamp(want.r * Math.exp(clamp(e.deltaY, -120, 120) * .0013), R_MIN, R_MAX);
-  if (V.watching) return;
+  interruptMove();
+  const delta = e.deltaY * (e.deltaMode===1 ? 16 : e.deltaMode===2 ? host.clientHeight : 1);
+  const r0 = want.r;
+  setZoom(want.r * Math.exp(clamp(delta,-120,120)*.00165));
+  if (V.watching || centered || r0===want.r) return;
   const p = groundAt(e); if (!p) return;                 // zoom toward the spot under the pointer
   const f = 1 - want.r / r0; want.target.x += (p.x - want.target.x) * f; want.target.z += (p.z - want.target.z) * f; clampTarget();
-  want.target.y = surfaceY(want.target.x, want.target.z) * .6;
+  want.target.y = surfaceY(want.target.x, want.target.z);
 }, { passive: false });
-canvas.addEventListener('dblclick', e => !V.watching && centreOn(groundAt(e), want.r * .55));
+canvas.addEventListener('dblclick', e => {
+  if (V.watching) return;
+  if (pick(e)) { V.stopFlight?.(); refocus(); setZoom(want.r*.78); }
+  else centreOn(groundAt(e),want.r*.55);
+});
 
-function goOverview() { want.target.copy(OVERVIEW.target); want.r = OVERVIEW.r; want.tilt = 0; snapTheta(); }
+function goOverview() {
+  V.stopFlight?.();
+  centered = false;
+  want.target.copy(OVERVIEW.target); want.r = OVERVIEW.r; want.tilt = 0; want.theta = north();
+  revealMap();
+}
+function refocus() {
+  const m = activeMarker;
+  if (!m) return;
+  centered=true;
+  want.theta=north()+(m.e.id==='jangsanbeom' ? .38 : 0);
+  want.tilt=0;
+  const below = m.layer==='water' || m.layer==='under';
+  if (below !== xray) { setXray(below); autoXray=below; }
+  if (m.subject && spiritToggle.checked) {
+    const size=m.subject.userData.base;
+    const h=host.clientHeight;
+    const width=host.clientWidth<=860 ? host.clientWidth : host.clientWidth-$('.map-layers').offsetWidth-card.offsetWidth-48;
+    // Sprite origins are at the feet, and the pin is above the head.
+    // Reserve room for both caption and controls before fitting its size.
+    const fraction=Math.min(.365, Math.max(.23,(h-(host.clientWidth<=860?146:218))/h*.57), width/h*.73);
+    setZoom(size/(2*Math.tan(FOV*Math.PI/360)*Math.max(.17,fraction)));
+    want.target.copy(m.subject.position);
+    want.target.y+=size*.53/Math.sin(phiFor(want.r));
+  } else {
+    want.target.copy(m.pos);
+    want.r=m.layer==='sky' ? 135 : below ? 56 : 48;
+    if (m.layer==='surface') want.target.y-=3.2;
+  }
+}
 const nav = document.createElement('div');
 nav.className = 'map-panel map-nav'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', tr('viewControls'));
 nav.innerHTML = `<button data-nav="rotl" title="${tr('turnLeft')} (Q)" aria-label="${tr('turnLeft')}">⟲</button>
 <button data-nav="north" class="compass" title="${tr('faceNorth')} (N)" aria-label="${tr('faceNorth')}"><span>N</span></button>
 <button data-nav="rotr" title="${tr('turnRight')} (E)" aria-label="${tr('turnRight')}">⟳</button>
 <span class="sep"></span>
-<button data-nav="in" title="${tr('zoomIn')} (+)" aria-label="${tr('zoomIn')}">+</button>
 <button data-nav="out" title="${tr('zoomOut')} (−)" aria-label="${tr('zoomOut')}">−</button>
+<output class="zoom-value" aria-live="off"></output>
+<button data-nav="in" title="${tr('zoomIn')} (+)" aria-label="${tr('zoomIn')}">+</button>
+<button data-nav="focus" hidden title="${tr('refocus')} (F)" aria-label="${tr('refocus')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 0v7M12 17v7M0 12h7M17 12h7"/></svg></button>
 <span class="sep"></span>
 <button data-nav="home" title="${tr('wholeValley')} (Home)" aria-label="${tr('wholeValley')}">⌂</button>`;
 document.querySelector('.map-ui').append(nav);
 const compassNeedle = nav.querySelector('.compass span');
+const zoomValue=nav.querySelector('.zoom-value'), focusButton=nav.querySelector('[data-nav="focus"]');
+const zoomIn=nav.querySelector('[data-nav="in"]'), zoomOut=nav.querySelector('[data-nav="out"]');
 function navDo(k) {
+  if (k==='focus' && !activeMarker) return;
+  interruptMove();
+  if (k === 'focus') { refocus(); V.flyToTarget?.(650); }
   if (k === 'rotl') { snapTheta(); want.theta -= QUARTER; }
   if (k === 'rotr') { snapTheta(); want.theta += QUARTER; }
   if (k === 'north') { want.theta = Math.round(want.theta / (Math.PI * 2)) * Math.PI * 2; want.tilt = 0; }
-  if (k === 'in') want.r = clamp(want.r * .7, R_MIN, R_MAX);
-  if (k === 'out') want.r = clamp(want.r / .7, R_MIN, R_MAX);
-  if (k === 'home') { closeCard(); goOverview(); }
+  if (k === 'in') setZoom(want.r / 1.3);
+  if (k === 'out') setZoom(want.r * 1.3);
+  if (k === 'home') { closeCard(false); goOverview(); }
   if (k === 'xray') { autoXray = false; setXray(!xray); }
   const step = 40 * want.r / R_MAX + 6;
   if (k === 'left') panBy(step * 4, 0); if (k === 'right') panBy(-step * 4, 0);
   if (k === 'up') panBy(0, step * 4); if (k === 'down') panBy(0, -step * 4);
+  revealMap();
 }
 nav.addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (b) navDo(b.dataset.nav); });
 addEventListener('keydown', e => {
-  if (e.target.closest('input, select, textarea')) return;
-  const k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', x: 'xray', X: 'xray', q: 'rotl', Q: 'rotl', e: 'rotr', E: 'rotr', '+': 'in', '=': 'in', '-': 'out', _: 'out', Home: 'home', n: 'north', N: 'north' }[e.key];
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, select, textarea, [contenteditable]')) return;
+  const k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', x: 'xray', X: 'xray', q: 'rotl', Q: 'rotl', e: 'rotr', E: 'rotr', '+': 'in', '=': 'in', '-': 'out', _: 'out', Home: 'home', f: 'focus', F: 'focus', n: 'north', N: 'north' }[e.key];
   if (k) { e.preventDefault(); navDo(k); }
   if (e.key === 'Escape') closeCard();
 });
@@ -827,27 +907,61 @@ function showFigure(e) {
 }
 addEventListener('resize', layoutFigure);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function revealMap() {
+  if (host.clientWidth>860) return;
+  // Search and card controls sit below the canvas. Let focus and the
+  // mobile keyboard finish moving the document before returning to the map.
+  requestAnimationFrame(()=>{
+    if (!V.watching && window.scrollY>0) window.scrollTo({top:0,behavior:'instant'});
+  });
+}
 let tour = null;
 function select(id, { fly = true } = {}) {
   V.leaveWatch?.();
   const m = markers.find(x => x.e.id === id); if (!m) return;
   markers.forEach(x => x.pin.classList.toggle('is-active', x === m));
-  if (fly) {
-    if (m.layer === 'sky') { want.target.copy(m.pos); want.r = 150; want.theta = Math.round(want.theta / (Math.PI * 2)) * Math.PI * 2; }
-    else if (m.layer === 'under' || m.layer === 'water') { if (!xray) { setXray(true); autoXray = true; } want.target.copy(m.pos); want.r = 70; }
-    else { want.target.set(m.pos.x, m.pos.y - 5, m.pos.z); want.r = 60; }
-    if (autoXray && m.layer !== 'under' && m.layer !== 'water') { autoXray = false; setXray(false); }
-    clampTarget();
-  }
+  V.stopFlight?.();
+  if (!activeMarker) returnView={target:want.target.clone(),r:want.r,theta:want.theta,tilt:want.tilt,xray};
+  activeMarker=m;
+  focusButton.hidden=false;
+  // Selecting a search result in a hidden class should reveal its location.
+  if (!m.visible) document.querySelector('[data-layer="'+m.e.class+'"]')?.click();
+  card.classList.add('is-open');
+  if (fly) refocus();
   const e = m.e;
   const media = e.img ? `<div class="mc-media" style="background-image:url(${e.img})"></div>` : `<div class="mc-media"><div class="seal-art" style="--c:${e.color}">${e.seal}</div></div>`;
   const tourNav = tour ? `<p class="mc-place" style="margin-top:.8rem">${tr('journeyStop', { n: tour.j.number, i: tour.i + 1, total: tour.j.stops.length })}</p><div class="mc-actions" style="margin-top:.4rem"><button class="btn" data-tour="-1" ${tour.i === 0 ? 'disabled' : ''}>← ${tr('prev')}</button><button class="btn btn-primary" data-tour="1">${tour.i + 1 === tour.j.stops.length ? tr('finish') : tr('nextStop') + ' →'}</button></div>` : '';
   card.innerHTML = `<button class="close" aria-label="${tr('close')}">×</button>${media}<div class="mc-body"><span class="class-tag" style="--c:${e.color}">${esc(e.className)} · ${esc(e.subtype)}</span><h2>${esc(e.name)} <span class="ko" lang="ko">${esc(e.ko)}</span></h2><p class="mc-place">◆ ${esc(m.place)}</p><p class="tagline">${esc(e.tagline)}</p><p>${esc(e.summary)}</p><div class="mc-actions"><a class="btn btn-primary" href="${P}/entries/${e.id}/">${tr('readEntry')}</a>${m.layer === 'under' || m.layer === 'water' ? `<button class="btn" data-xray>${tr(xray ? 'xrayOff' : 'xrayOn')}</button>` : ''}</div>${tourNav}</div>`;
-  card.classList.add('is-open'); showFigure(e);
+  showFigure(e);
+  card.scrollTop=0;
+  if (fly) revealMap();
   history.replaceState(null, '', `#${id}`);
   for (const f of HOOKS.onSelect) f(m, fly);
 }
-function closeCard() { for (const f of HOOKS.onClose) f(); figure?.classList.remove('is-open'); figure?.parentElement.classList.remove('has-figure'); if (autoXray) { autoXray = false; setXray(false); } card.classList.remove('is-open'); markers.forEach(x => x.pin.classList.remove('is-active')); stopTour(true); history.replaceState(null, '', location.pathname); }
+function closeCard(restore=true) {
+  if (activeMarker) V.stopFlight?.();
+  for (const f of HOOKS.onClose) f();
+  figure?.classList.remove('is-open');
+  figure?.parentElement.classList.remove('has-figure');
+  if (autoXray) { autoXray=false; setXray(false); }
+  card.classList.remove('is-open');
+  markers.forEach(x=>x.pin.classList.remove('is-active'));
+  stopTour(true);
+  activeMarker=null;
+  centered=false;
+  focusButton.hidden=true;
+  if (returnView && restore) {
+    want.target.copy(returnView.target);
+    want.r=returnView.r;
+    want.theta=returnView.theta+Math.round((cur.theta-returnView.theta)/(Math.PI*2))*Math.PI*2;
+    want.tilt=returnView.tilt;
+    if (returnView.xray!==xray) setXray(returnView.xray);
+    V.flyToTarget?.(790);
+  }
+  returnView=null;
+  history.replaceState(null,'',location.pathname+location.search);
+  revealMap();
+}
 card.addEventListener('click', ev => {
   if (ev.target.closest('.close')) closeCard();
   const xb = ev.target.closest('[data-xray]'); if (xb) { autoXray = false; setXray(!xray); xb.textContent = tr(xray ? 'xrayOff' : 'xrayOn'); }
@@ -929,9 +1043,24 @@ function resize() {
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   const pr = renderer.getPixelRatio(); rt.setSize(Math.round(w * pr), Math.round(h * pr)); post.uniforms.res.value.set(w * pr, h * pr);
   hq?.resize(Math.round(w * pr), Math.round(h * pr));
+  if (V.watching) return;
+  const oldRadius=OVERVIEW.r;
+  OVERVIEW.r=overviewRadius();
+  if (returnView && returnView.r===oldRadius) returnView.r=OVERVIEW.r;
+  const dest=V.flightEnd?.();
+  if (!activeMarker && (dest?.r ?? want.r)===oldRadius) {
+    if (dest) dest.r=OVERVIEW.r;
+    else want.r=OVERVIEW.r;
+  }
+  if (centered && activeMarker && oldRadius!==OVERVIEW.r) {
+    V.stopFlight?.();
+    refocus();
+  }
 }
 new ResizeObserver(resize).observe(host); resize();
 
+V.centreOn=centreOn;
+V.revealMap=revealMap;
 const onFrame = [];   // per-frame hooks (used by the local scene test)
 if (new URLSearchParams(location.search).has('shot')) window.KOA_V = { want, cur, target, camera, PLACES, WS, select: id => select(id), snap() { cur.r = want.r; cur.theta = want.theta; cur.tilt = want.tilt; target.copy(want.target); } };   // capture tool hook (tools/scene_test/cdp_shot.mjs)
 Object.assign(V, { THREE, mists, glowTex, moonGlow, setXray, resize, scene, camera, renderer, ground, H, place, KIT, loadKit, kitMat, glowMat, PLACES, PATHS, RIVER, BOARD, rand, nearPlace, pathDist, riverDist, onFrame, MOON_POS, MOON_DIR, lamp, imugi, WS, setRenderer, waterMat, moonLight, target, card, moonGroup, dog, under, spirit, worldSprites, markers, terrainMesh, forestMeshes, FIGURE_ORDER, HOOKS, want, cur, select, closeCard, ENTITIES, canvas, host, xrayIsOn: () => xray, tr, R_MIN, R_MAX, OVERVIEW });
@@ -1080,8 +1209,24 @@ function frame(now) {
   if (Math.abs(viewShift) > .5) camera.setViewOffset(w, h, viewShift, 0, w, h); else camera.clearViewOffset();
   post.uniforms.focusX.value = .5 - viewShift / w;
   compassNeedle.style.transform = `rotate(${cur.theta}rad)`;
+  const ratio=(OVERVIEW.r/cur.r).toFixed(1)+'×';
+  if (zoomValue.textContent!==ratio) zoomValue.textContent=ratio;
+  zoomIn.disabled = want.r<=minZoom()+.01;
+  zoomOut.disabled = want.r>=maxZoomOut()-.01;
+  focusButton.classList.toggle('is-centered',centered);
+  figure?.classList.toggle('is-repeated',!!(centered && activeMarker?.subject?.visible && activeMarker.subject.parent.visible && cur.r<100));
   const grow = clamp(cur.r / 110, 1, 1.8);   // painted figures stay legible from the whole-valley view
-  for (const sp of worldSprites) { const s = sp.userData.base * (sp.parent === scene ? grow : 1); sp.scale.set(s, s, 1); }
+  for (const sp of worldSprites) {
+    const s = sp.userData.base * (sp.parent === scene ? grow : 1);
+    sp.scale.set(s,s,1);
+    // A transparent figure normally leaves the depth of the trees behind it.
+    // Supply real subject depth to the HQ lens, only inside its alpha mask.
+    const focused = activeMarker?.subject===sp && centered && !V.watching && cur.r<110;
+    if (focused && activeMarker.layer==='water') sp.visible=spirit.visible && activeMarker.visible;
+    sp.material.depthWrite=focused;
+    sp.material.depthFunc=focused ? THREE.AlwaysDepth : THREE.LessEqualDepth;
+    sp.renderOrder=FIGURE_ORDER+(focused ? 1 : 0);
+  }
   for (const m of fx) m.uniforms.time.value = t;
   waterMat.uniforms.time.value = t;
 
@@ -1130,14 +1275,14 @@ function frame(now) {
       m.dist = camera.position.distanceTo(m.orb.position);
     }
   }
-  post.uniforms.amount.value += ((!V.watching && (tiltToggle?.checked ?? true) ? 1 : 0) - post.uniforms.amount.value) * Math.min(1, dt * 5);
+  post.uniforms.amount.value += ((!V.watching && !centered && (tiltToggle?.checked ?? true) ? 1 : 0) - post.uniforms.amount.value) * Math.min(1, dt * 5);
   for (const f of onFrame) f(t, dt);   // last, so hooks can adjust anything the loop set this frame
   layoutLabels(w,h);
   if (hq) hq.render(t, dt, { tilt: post.uniforms.amount.value, focusX: post.uniforms.focusX.value, focus: !V.watching && card.classList.contains('is-open') ? target : null });
   else { renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(postScene, postCam); }
-  if (!started) { started = true; performance.mark("valley:first-frame"); console.info("valley ready in", Math.round(performance.measure("valley", "valley:start", "valley:first-frame").duration), "ms"); loading.classList.add('is-done'); const id = location.hash.slice(1); if (byId.has(id)) setTimeout(() => select(id), 600); }
+  if (!started) { started = true; performance.mark("valley:first-frame"); console.info("valley ready in", Math.round(performance.measure("valley", "valley:start", "valley:first-frame").duration), "ms"); loading.classList.add('is-done'); const id = location.hash.slice(1); if (byId.has(id)) select(id); }
   requestAnimationFrame(frame);
 }
 try { await renderer.compileAsync(scene, camera); await renderer.compileAsync(postScene, postCam); await hq?.compile?.(); } catch (e) { /* older drivers: compile on first frame */ }
 requestAnimationFrame(frame);
-addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId.has(id)) select(id); });
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId.has(id)) select(id); else if (!id) closeCard(); });
