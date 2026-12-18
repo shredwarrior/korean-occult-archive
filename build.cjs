@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Korean Occult Archive — static site generator.
+/* Koccult: Korean Occult Archive — static site generator.
    Usage: node build.cjs
    Reads content/ (JSON), copies static/, writes plain HTML into dist/.
    Every page is rendered twice: English at /, Korean at /ko/. Korean text comes
@@ -21,14 +21,19 @@ const C = p => path.join(ROOT, 'content', p);
 const SITE = {
   author: {
     name: 'Aditya Shukla', ko: '아디티야 슈클라', city: 'Seoul', country: 'KR',
-    role: 'Cognitive psychology entrepreneur', roleKo: '인지심리학 기반 창업가',
+    role: 'Cognitive psychologist, musician and artist', roleKo: '인지심리학자, 음악가, 예술가',
     org: 'Miirae Core', orgUrl: 'https://miiraecore.com', writes: { name: 'Cognition Today', url: 'https://www.cognitiontoday.com' },
   },
-  name: 'Korean Occult Archive',
-  ko: '한국의 괴담과 민속',
-  url: process.env.SITE_URL || 'https://example.com', // production origin for canonical/OG tags (SITE_URL env)
-  description: 'An illustrated field guide to Korean ghosts, gods, monsters, curses and the rites that answer them.',
-  descriptionKo: '한국의 귀신, 신, 요괴, 저주, 그리고 그에 맞서는 의례를 담은 그림 도감.',
+  name: 'Koccult: Korean Occult Archive',
+  ko: 'Koccult: 한국의 괴담과 민속',
+  short: 'Koccult',
+  tagline: 'Ghosts, spirits, demons, and myths from Korean folklore',
+  taglineKo: '한국 민속 속 귀신, 정령, 요괴, 그리고 신화',
+  url: process.env.SITE_URL || 'https://koccult.toointothis.com', // production origin for canonical/OG/sitemap (SITE_URL env)
+  description: 'Ghosts, spirits, demons, and myths from Korean folklore: an illustrated field guide to Korean ghosts, gods, monsters, curses and the rites that answer them.',
+  descriptionKo: '한국 민속 속 귀신, 정령, 요괴, 그리고 신화: 한국의 귀신, 신, 요괴, 저주와 그에 맞서는 의례를 담은 그림 도감.',
+  contact: 'hello@toointothis.com',
+  network: { name: 'Too Into This', url: 'https://toointothis.com' },
   /* Google AdSense. Placeholder until approved: set ADSENSE_CLIENT (ca-pub-…) and, once ad units exist,
      ADSENSE_SLOTS="leaderboard,inContent,sidebar,footer" slot ids. On GitHub these come from repository
      variables (Settings → Secrets and variables → Actions → Variables); locally from the shell.
@@ -41,15 +46,17 @@ const SITE = {
     return { client, base: /^ca-pub-\d{10,}$/.test(client), enabled: /^ca-pub-\d{10,}$/.test(client) && ids.some(Boolean), slots };
   })(),
   /* Google Analytics 4. Placeholder until GA_MEASUREMENT_ID (G-…) is set, same places as above.
-     IP-anonymised, no ad personalisation signals, consent mode defaults to denied for ad storage. */
+     IP-anonymised, no ad personalisation signals. Consent mode defaults to DENIED for analytics and ad storage
+     (portfolio core rule); a consent banner / CMP must grant it before GA sets cookies. */
   analytics: (process.env.GA_MEASUREMENT_ID || '').trim(),
+  gsc: (process.env.GSC_VERIFICATION || '').trim(),
 };
 
 /* -------------------------------------------------------------- languages */
 const LANGS = ['en', 'ko'];
 let LANG = 'en';
 const L = (en, ko) => (LANG === 'ko' && ko != null ? ko : en);
-const siteName = () => L(SITE.name, '한국 오컬트 아카이브');
+const siteName = () => L(SITE.name, SITE.ko);
 const siteDesc = () => L(SITE.description, SITE.descriptionKo);
 
 /* ----------------------------------------------------------------- content */
@@ -145,7 +152,7 @@ function ad(kind, cls2 = '') {
 const EN_MARK = '@@EN@@';
 function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass = '', head = '', scripts = '', image = '/img/og.jpg' }) {
   const NAV = [['/archive/', L('Bestiary', '도감')], ['/classification/', L('Classification', '분류')], ['/journeys/', L('Journeys', '여정')], ['/map/', L('3D Valley', '3D 계곡')], ['/rites/', L('Rites & Wards', '의례와 액막이')], ['/journal/', L('Journal', '저널')]];
-  const full = title ? `${title} · ${siteName()}` : `${siteName()} — ${L(SITE.ko, 'Korean Occult Archive')}`;
+  const full = title ? `${title} · ${siteName()}` : `${siteName()} · ${L(SITE.tagline, SITE.taglineKo)}`;
   const nav = NAV.map(([h, l]) => `<li><a href="${h}"${p.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a></li>`).join('');
   const clsLinks = CLASS_ORDER.map(id => `<li><a href="${url.cls(id)}">${esc(cls(id).plural)}</a></li>`).join('');
   const jLinks = journeys.map(j => `<li><a href="${url.journey(j.id)}">${esc(j.title)}</a></li>`).join('');
@@ -161,16 +168,17 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE.url}${self}">
 <link rel="alternate" hreflang="en" href="${SITE.url}${p}"><link rel="alternate" hreflang="ko" href="${SITE.url}/ko${p}"><link rel="alternate" hreflang="x-default" href="${SITE.url}${p}">
-<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${L('en_US', 'ko_KR')}"><meta property="og:image" content="${SITE.url}${image}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.short}"><meta property="og:locale" content="${L('en_US', 'ko_KR')}"><meta property="og:image" content="${SITE.url}${image}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1210">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta name="author" content="${SITE.author.name}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200;300;400;500&family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/site.css?v=${BUILD}">
+<!-- Search Console: placeholder (verify toointothis.com as a Domain property via DNS, or set GSC_VERIFICATION=… at build) -->${SITE.gsc ? `<meta name="google-site-verification" content="${esc(SITE.gsc)}">` : ''}
 ${SITE.ads.base ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.client}" crossorigin="anonymous"></script>` : '<!-- AdSense base code: placeholder (set ADSENSE_CLIENT=ca-pub-… at build) -->'}
 ${/^G-[A-Z0-9]{4,}$/.test(SITE.analytics) ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.analytics}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','${SITE.analytics}',{anonymize_ip:true,allow_google_signals:false});</script>` : '<!-- Google Analytics 4: placeholder (set GA_MEASUREMENT_ID=G-… at build) -->'}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});gtag('js',new Date());gtag('config','${SITE.analytics}',{anonymize_ip:true,allow_google_signals:false});</script>` : '<!-- Google Analytics 4: placeholder (set GA_MEASUREMENT_ID=G-… at build) -->'}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${head}
 </head>
@@ -178,7 +186,7 @@ ${head}
 <a class="skip-link" href="#primary">${L('Skip to content', '본문으로 건너뛰기')}</a>
 <header class="site-header" id="masthead">
   <div class="container">
-    <a class="site-branding" href="/" rel="home">${mark}<span class="site-title">${L('Korean Occult Archive', '한국 오컬트 아카이브')}<small lang="${L('ko', 'en')}">${L(SITE.ko, 'Korean Occult Archive')}</small></span></a>
+    <a class="site-branding" href="/" rel="home">${mark}<span class="site-title">${SITE.short}<small>${L('Korean Occult Archive', '한국 오컬트 아카이브')}</small></span></a>
     ${toggle}
     <button class="menu-toggle" aria-controls="site-navigation" aria-expanded="false">${L('Menu', '메뉴')}</button>
     <nav class="main-navigation" id="site-navigation" aria-label="${L('Primary', '주 메뉴')}"><ul>${nav}</ul></nav>
@@ -193,9 +201,9 @@ ${body}
       <section><h2>${siteName()}</h2><p>${esc(siteDesc())} ${L('Entries separate what the traditions record from modern legend and from this archive’s own fiction.', '각 항목은 전통이 기록한 내용과 현대의 전설, 그리고 이 아카이브의 창작을 구분해 적습니다.')}</p></section>
       <section><h2>${L('Classes', '분류')}</h2><ul>${clsLinks}</ul></section>
       <section><h2>${L('Journeys', '여정')}</h2><ul>${jLinks}</ul></section>
-      <section><h2>${L('Site', '사이트')}</h2><ul><li><a href="/archive/">${L('Full archive', '전체 아카이브')}</a></li><li><a href="/map/">${L('3D Valley', '3D 계곡')}</a></li><li><a href="/sources/">${L('Sources', '출처')}</a></li><li><a href="/about/">${L('About', '소개')}</a></li><li><a href="/privacy/">${L('Privacy policy', '개인정보 처리방침')}</a></li></ul></section>
+      <section><h2>${L('Site', '사이트')}</h2><ul><li><a href="/archive/">${L('Full archive', '전체 아카이브')}</a></li><li><a href="/map/">${L('3D Valley', '3D 계곡')}</a></li><li><a href="/sources/">${L('Sources', '출처')}</a></li><li><a href="/about/">${L('About', '소개')}</a></li><li><a href="/privacy/">${L('Privacy policy', '개인정보 처리방침')}</a></li><li><a href="/terms/">${L('Terms of service', '이용약관')}</a></li></ul></section>
     </div>
-    <div class="site-info"><span>© ${new Date().getFullYear()} ${siteName()} · ${L('Made by <a href="/about/#author">Aditya Shukla</a>, Seoul.', '만든 사람 <a href="/about/#author">아디티야 슈클라</a>, 서울.')} ${L('Illustrations are imagined plates, not historical artworks.', '삽화는 상상으로 그린 도판이며 역사적 미술품이 아닙니다.')}</span><span lang="${L('ko', 'en')}">${L(SITE.ko, SITE.name)}</span></div>
+    <div class="site-info"><span>© ${new Date().getFullYear()} ${SITE.short} · ${L('Made by <a href="/about/#author">Aditya Shukla (Adi)</a>, Seoul', '만든 사람 <a href="/about/#author">아디티야 슈클라(Adi)</a>, 서울')} · ${L(`Part of <a href="${SITE.network.url}">${SITE.network.name}</a>`, `<a href="${SITE.network.url}">${SITE.network.name}</a>의 일부`)} · ${L('Illustrations are imagined plates made with AI assistance under the creator’s direction, not historical artworks.', '삽화는 창작자의 방향 설정에 따라 AI의 도움으로 제작한 상상의 도판이며 역사적 미술품이 아닙니다.')}</span><nav class="footer-links" aria-label="${L('Legal', '법적 고지')}"><a href="/privacy/">${L('Privacy', '개인정보 처리방침')}</a> · <a href="/terms/">${L('Terms', '이용약관')}</a> · <a href="/about/">${L('About', '소개')}</a></nav></div>
   </div>
 </footer>
 <script src="/js/site.js?v=${BUILD}" defer></script>
@@ -242,10 +250,13 @@ function renderPages() {
   <div class="hero-media" role="img" aria-label="${L('A mountain shrine on a cliff under a crescent moon', '초승달 아래 절벽 위의 산신당')}"></div><div class="hero-mist"></div>
   <div class="container hero-inner">
     ${hanMark(2.4, 'hero-mark')}
+    <p class="hero-network"><a href="${SITE.network.url}">${L('A Too Into This archive', 'Too Into This 아카이브')}</a></p>
+    <p class="hero-tagline">${L(SITE.tagline, SITE.taglineKo)}</p>
     <h1>${L('Every voice in the mountain belongs to someone.', '산에서 들리는 모든 목소리에는 주인이 있다.')}</h1>
     <p class="hero-echo" lang="${L('ko', 'en')}">${L('산에서 들리는 모든 목소리에는 주인이 있다', 'Every voice in the mountain belongs to someone')}</p>
     <p class="lede">${L('A field guide to the things Korean tradition feared: the vengeful dead, man-eating demons, shapeshifters, reapers with your name on a list, curses sealed in jars — and what the old records say they did to people.', '한국의 전통이 두려워한 것들의 도감. 원한을 품은 죽은 이, 사람을 잡아먹는 악귀, 둔갑하는 요괴, 당신의 이름이 적힌 명부를 든 저승사자, 항아리에 봉인된 저주 — 그리고 옛 기록이 전하는, 그들이 사람에게 한 일.')}</p>
     <div class="hero-actions"><a class="btn btn-primary" href="/archive/">${L('Open the archive', '아카이브 열기')}</a><a class="btn" href="/journeys/called-off-the-path/">${L('Begin a guided journey', '안내 여정 시작하기')}</a></div>
+    <p class="content-notice">${L('For readers 16 and over. Contains folklore horror themes, but nothing graphic.', '만 16세 이상 독자를 위한 내용입니다. 민속 공포 테마가 포함되어 있지만 잔혹한 묘사는 없습니다.')}</p>
   </div>
   <p class="hero-vertical" lang="ko" aria-hidden="true">보이지 않는 것들의 기록</p>
 </section>
@@ -280,14 +291,15 @@ function renderPages() {
 </div></section>`;
   const A = SITE.author, home = `${SITE.url}${LANG === 'ko' ? '/ko' : ''}/`;
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebSite', '@id': `${home}#site`, url: home, name: siteName(), alternateName: L(SITE.ko, 'Korean Occult Archive'), description: siteDesc(), inLanguage: L('en', 'ko'), author: { '@id': `${SITE.url}/#author` }, publisher: { '@id': `${SITE.url}/#author` } },
+    { '@type': 'WebSite', '@id': `${home}#site`, url: home, name: siteName(), alternateName: [SITE.short, L(SITE.ko, SITE.name)], description: siteDesc(), inLanguage: L('en', 'ko'), isPartOf: { '@type': 'WebSite', name: SITE.network.name, url: SITE.network.url }, author: { '@id': `${SITE.url}/#author` }, publisher: { '@id': `${SITE.url}/#author` } },
     { '@type': 'Person', '@id': `${SITE.url}/#author`, name: A.name, alternateName: A.ko, jobTitle: L(A.role, A.roleKo), url: `${SITE.url}/about/#author`,
       address: { '@type': 'PostalAddress', addressLocality: A.city, addressCountry: A.country },
       sameAs: [A.writes.url, A.orgUrl],
-      knowsAbout: ['Cognitive psychology', 'Korean folklore', 'Experimental music'] },
+      email: `mailto:${SITE.contact}`, knowsAbout: ['Cognitive psychology', 'Korean folklore', 'Experimental music'] },
     { '@type': 'Organization', name: A.org, url: A.orgUrl, founder: { '@id': `${SITE.url}/#author` } },
   ] };
-  page('/', shell({ path: '/', body, bodyClass: 'home', head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>` }));
+  const homeDesc = L(`${SITE.tagline}: an illustrated bilingual field guide with ${beings.length} entries, guided journeys and a 3D valley map.`, `${SITE.taglineKo}. ${beings.length}개 항목, 안내형 여정, 3D 골짜기 지도를 갖춘 영한 그림 도감.`);
+  page('/', shell({ path: '/', description: homeDesc, body, bodyClass: 'home', head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>` }));
 }
 
 /* ------------------------------------------------------------- archive */
@@ -566,34 +578,62 @@ for (const j of journeys) {
 
 /* ------------------------------------------------------- simple pages */
 function simplePage(p, title, eyebrow, lede, html, gl = '기록') {
-  gl = { '/about/': '소개', '/privacy/': '비밀', '/sources/': '출처', '/journal/': '글' }[p] || gl;
+  gl = { '/about/': '소개', '/privacy/': '비밀', '/terms/': '약관', '/sources/': '출처', '/journal/': '글' }[p] || gl;
   const body = `<header class="page-header"><div class="container">${glyph(gl)}${crumbs([[null, title]])}<p class="eyebrow">${eyebrow}</p><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div></header>
 <div class="container site-content has-sidebar"><main class="site-main"><div class="page-content">${html}</div></main>
 <aside class="widget-area"><section class="widget"><h2 class="widget-title">${L('Explore', '둘러보기')}</h2><ul><li><a href="/archive/">${L('The archive', '아카이브')}</a></li><li><a href="/classification/">${L('Classification', '분류')}</a></li><li><a href="/journeys/">${L('Guided journeys', '안내 여정')}</a></li><li><a href="/map/">${L('3D Valley', '3D 계곡')}</a></li></ul></section>${ad('sidebar')}</aside></div>`;
   page(p, shell({ title, path: p, description: lede || siteDesc(), body, bodyClass: 'page' }));
 }
 simplePage('/about/', L('About the archive', '아카이브 소개'), L('About', '소개'), L('What this site is, how entries are written, and how to read the illustrations.', '이 사이트가 무엇인지, 항목을 어떻게 쓰는지, 삽화를 어떻게 읽어야 하는지.'), L(`
-<h2>What this is</h2><p>The Korean Occult Archive is an illustrated field guide to the supernatural in Korean folk belief, shamanic ritual, Buddhist tradition and modern legend. It is written for curious readers, writers and horror fans who want the real material behind the stories.</p>
+<h2>What this is</h2><p>Koccult: Korean Occult Archive is an illustrated field guide to the supernatural in Korean folk belief, shamanic ritual, Buddhist tradition and modern legend. It is written for curious readers, writers and horror fans who want the real material behind the stories.</p>
 <h2>Three kinds of material, kept apart</h2><p><b>Tradition</b> — what oral tellings, ritual practice and published folklore records describe, written in a hedged, encyclopedic voice with sources. <b>Modern legend and media</b> — internet legends, films and dramas, labelled as such. <b>Adaptation notes and original fiction</b> — ideas for storytellers, always boxed and labelled, and one class of wholly invented beings.</p>
 <h2>About the illustrations</h2><p>Painted plates are imagined illustrations made for this archive, not historical artworks. Entries without a plate carry a procedurally drawn bujeok-style talisman unique to that entry. Neither should be taken as a traditional depiction.</p>
-<h2 id="author">Who makes it</h2><p>The archive is made by Aditya Shukla, a cognitive psychology entrepreneur based in Seoul. He founded <a href="https://miiraecore.com">Miirae Core</a> and writes <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>.</p><p>His work asks what stays distinctly human in a world run on AI productivity. The occult is one place to look: it holds a culture’s oldest fears and desires in forms that are still told, feared and performed. This archive is part of that search, an attempt to unearth latent human experience and keep its value in view.</p><p>He is also an experimental musician, working with synthetic and non-human vocalisations.</p>
-<h2>Corrections</h2><p>Folklore varies by region, teller and era. If you know a variant or a better source, corrections are welcome.</p>`, `
-<h2>이곳은 무엇인가</h2><p>한국 오컬트 아카이브는 한국의 민간신앙, 무속 의례, 불교 전통, 현대 전설 속 초자연을 담은 그림 도감입니다. 이야기 뒤에 있는 실제 자료를 알고 싶은 호기심 많은 독자, 작가, 공포물 애호가를 위해 썼습니다.</p>
+<h2 id="author">Who makes it</h2><p>The archive is made by Aditya Shukla (Adi), a cognitive psychologist, musician and artist working between Seoul and Pune. He founded <a href="https://miiraecore.com">Miirae Core</a>, a startup exploring the economic value hidden in accumulated human experience, and writes <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>, a cognitive psychology publication.</p><p>His work asks what stays distinctly human in a world run on AI productivity. The occult is one place to look: it holds a culture’s oldest fears and desires in forms that are still told, feared and performed. This archive is part of that search, an attempt to unearth latent human experience and keep its value in view.</p><p>He is also an experimental musician, working with synthetic and non-human vocalisations.</p>
+<p>Koccult is part of <a href="https://toointothis.com">Too Into This</a>, a network of tools and archives for the fringes of familiar things. It is independently operated and is not a Miirae Core product. The plates are AI-assisted images made under my direction; the entries, sources and fact-checks are written and checked by hand.</p>
+<h2>Corrections and contact</h2><p>Folklore varies by region, teller and era. If you know a variant or a better source, corrections are welcome at <a href="mailto:hello@toointothis.com">hello@toointothis.com</a>.</p>`, `
+<h2>이곳은 무엇인가</h2><p>Koccult(한국 오컬트 아카이브)는 한국의 민간신앙, 무속 의례, 불교 전통, 현대 전설 속 초자연을 담은 그림 도감입니다. 이야기 뒤에 있는 실제 자료를 알고 싶은 호기심 많은 독자, 작가, 공포물 애호가를 위해 썼습니다.</p>
 <h2>세 종류의 자료를 나누어 둡니다</h2><p><b>전통</b> — 구전, 의례 관행, 출판된 민속 기록이 전하는 내용. 출처와 함께 신중한 백과사전식 문체로 씁니다. <b>현대 전설과 미디어</b> — 인터넷 괴담, 영화, 드라마. 그렇다고 밝혀 둡니다. <b>각색 노트와 창작</b> — 이야기꾼을 위한 아이디어. 언제나 상자에 넣어 표시하며, 완전히 지어낸 존재들은 별도의 분류 하나에 모았습니다.</p>
 <h2>삽화에 대하여</h2><p>채색 도판은 이 아카이브를 위해 상상해 그린 삽화이며 역사적 미술품이 아닙니다. 도판이 없는 항목에는 그 항목만의 부적풍 문양을 절차적으로 그려 넣었습니다. 어느 쪽도 전통적인 묘사로 받아들여서는 안 됩니다.</p>
-<h2 id="author">만드는 사람</h2><p>이 아카이브는 서울에서 활동하는 인지심리학 기반 창업가 아디티야 슈클라(Aditya Shukla)가 만듭니다. <a href="https://miiraecore.com">Miirae Core</a>를 세웠고 <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>에 글을 씁니다.</p><p>그의 작업은 AI 생산성이 이끄는 세계에서 무엇이 여전히 인간 고유의 것으로 남는지를 묻습니다. 오컬트는 그 답을 찾을 수 있는 자리 가운데 하나입니다. 한 문화의 가장 오래된 두려움과 욕망이, 지금도 이야기되고 두려워지고 의례로 행해지는 형태로 남아 있기 때문입니다. 이 아카이브는 그 탐색의 일부이며, 드러나지 않은 인간 경험을 발굴해 그 가치를 붙잡아 두려는 시도입니다.</p><p>그는 합성 음성과 비인간 발성을 다루는 실험 음악가이기도 합니다.</p>
-<h2>바로잡기</h2><p>민속은 지역과 화자와 시대에 따라 다릅니다. 다른 이본이나 더 나은 출처를 알고 계시다면 언제든 알려 주세요.</p>`), '我');
-simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Legal', '법적 고지'), '', L(`
-<p><em>Template — review with your own legal requirements before launch.</em></p>
-<h2>Information we collect</h2><p>This site does not require accounts and does not ask for personal information. Standard server logs may record IP addresses, browser type and pages visited for security and performance.</p>
-<h2>Cookies and advertising</h2><p>Third-party vendors, including Google, may use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the Internet. Users may opt out of personalised advertising by visiting Google’s Ads Settings.</p>
-<h2>Analytics</h2><p>If analytics are enabled, they are used in aggregate to understand which entries readers find useful.</p>
-<h2>Contact</h2><p>Questions about this policy can be sent to the site owner.</p>`, `
-<p><em>템플릿 — 공개 전에 해당 법적 요건에 맞게 검토하세요.</em></p>
-<h2>수집하는 정보</h2><p>이 사이트는 계정이 필요 없으며 개인정보를 요구하지 않습니다. 일반적인 서버 로그에는 보안과 성능을 위해 IP 주소, 브라우저 종류, 방문한 페이지가 기록될 수 있습니다.</p>
-<h2>쿠키와 광고</h2><p>Google을 포함한 제3자 공급업체는 사용자가 이 웹사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재하기 위해 쿠키를 사용할 수 있습니다. Google은 광고 쿠키를 사용해 이 사이트 및 인터넷의 다른 사이트 방문 기록을 바탕으로 Google과 파트너가 광고를 게재할 수 있게 합니다. 사용자는 Google 광고 설정에서 맞춤 광고를 거부할 수 있습니다.</p>
-<h2>분석</h2><p>분석 도구를 사용하는 경우, 독자들이 어떤 항목을 유용하게 여기는지 파악하기 위해 집계된 형태로만 사용합니다.</p>
-<h2>문의</h2><p>이 방침에 관한 질문은 사이트 운영자에게 보내 주세요.</p>`), '私');
+<h2 id="author">만드는 사람</h2><p>이 아카이브는 서울과 푸네를 오가며 활동하는 인지심리학자, 음악가, 예술가 아디티야 슈클라(Adi)가 만듭니다. 축적된 인간 경험 속에 숨은 경제적 가치를 탐구하는 스타트업 <a href="https://miiraecore.com">Miirae Core</a>를 설립했고, 인지심리학 매체 <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>를 쓰고 있습니다.</p><p>그의 작업은 AI 생산성이 이끄는 세계에서 무엇이 여전히 인간 고유의 것으로 남는지를 묻습니다. 오컬트는 그 답을 찾을 수 있는 자리 가운데 하나입니다. 한 문화의 가장 오래된 두려움과 욕망이, 지금도 이야기되고 두려워지고 의례로 행해지는 형태로 남아 있기 때문입니다. 이 아카이브는 그 탐색의 일부이며, 드러나지 않은 인간 경험을 발굴해 그 가치를 붙잡아 두려는 시도입니다.</p><p>그는 합성 음성과 비인간 발성을 다루는 실험 음악가이기도 합니다.</p>
+<p>Koccult는 익숙한 분야의 가장자리를 위한 도구와 아카이브 모음인 <a href="https://toointothis.com">Too Into This</a>의 일부입니다. 독립적으로 운영되며 Miirae Core의 제품이 아닙니다. 도판은 제 방향 설정에 따라 AI의 도움을 받아 만든 이미지이며, 항목과 출처, 사실 확인은 직접 작성하고 검토했습니다.</p>
+<h2>바로잡기와 문의</h2><p>민속은 지역과 화자와 시대에 따라 다릅니다. 다른 이본이나 더 나은 출처를 알고 계시다면 <a href="mailto:hello@toointothis.com">hello@toointothis.com</a>으로 알려 주세요.</p>`), '我');
+/* Privacy and Terms: generated from the portfolio core (portfolio-core/dist/occult/, DRAFT).
+   Edit the core and regenerate, then paste here. Lines marked PENDING VERIFICATION / 확인 필요 / [VERIFY]
+   must be filled before launch. */
+const DRAFT = L('<p class="legal-draft"><strong>DRAFT</strong> — this page is not final. Items marked PENDING VERIFICATION will be completed before launch.</p>', '<p class="legal-draft"><strong>초안</strong> — 이 페이지는 확정본이 아닙니다. ‘확인 필요’로 표시된 항목은 공개 전에 채워집니다.</p>');
+const MAIL = `<a href="mailto:${SITE.contact}">${SITE.contact}</a>`;
+simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Legal', '법적 고지'), '', DRAFT + L(`
+<p>Effective date: PENDING VERIFICATION. Operator: Aditya Shukla. Contact: ${MAIL}.</p>
+<h2>Age</h2><p>This service is intended for users aged 16 or older. Minors should use it with parental supervision and any legally required guardian consent. We do not knowingly solicit personal information from children below the applicable minimum age.</p>
+<h2>What is processed</h2><p>We operate without accounts or persistent server-side user profiles. Requests may nevertheless generate IP addresses, browser information, timestamps and security logs through hosting and infrastructure providers. We use these to deliver, secure and troubleshoot the service. Retention and processing locations: server and security logs are kept only as long as the hosting provider’s standard log window. [VERIFY Railway and Bluehost retention periods]</p>
+<p>Browser storage, if used: your consent choice and language preference may be stored in your browser. The site has no accounts and stores nothing else about you.</p>
+<h2>Analytics and advertising</h2><p>We use necessary processing to deliver and protect the service; optional analytics and advertising are subject to applicable consent requirements, and analytics and advertising storage are off by default until you allow them. Other lawful bases, where applicable, include legitimate interests and legal obligations.</p>
+<p>If advertising is enabled, third-party vendors, including Google, may use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the Internet. You may opt out of personalised advertising in Google’s <a href="https://adssettings.google.com" rel="noopener">Ads Settings</a>.</p>
+<h2>International processing</h2><p>International processing may occur through service providers. Hosting providers Railway (apps) and Bluehost (parent site), both United States based, process request logs on our behalf. [VERIFY data regions and safeguards before launch]</p>
+<h2>Your rights</h2><p>Depending on applicable law, you may request access, correction, deletion, restriction, portability, objection or withdrawal of consent, and complain to your competent supervisory authority. Contact ${MAIL}. Withdrawal does not affect prior lawful processing. We may need to verify your request. We do not intentionally sell personal information; advertising-related disclosures may qualify as sharing under some laws. Use the available privacy controls to exercise applicable choices.</p>
+<h2>Changes</h2><p>We update this notice when processing changes. External services have their own privacy policies.</p>`, `
+<p>시행일: 확인 필요. 운영자: Aditya Shukla. 문의: ${MAIL}.</p>
+<h2>이용 연령</h2><p>본 서비스는 만 16세 이상을 대상으로 합니다. 미성년자는 보호자의 감독 및 법령상 필요한 동의 하에 이용해야 합니다. 적용 법령상 최소 연령 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+<h2>처리하는 정보</h2><p>회원 계정이나 서버에 지속적으로 저장되는 이용자 프로필은 운영하지 않습니다. 다만 호스팅 및 인프라 제공자가 IP 주소, 브라우저 정보, 접속 시간 및 보안 로그를 처리할 수 있습니다. 서비스 제공, 보안 및 장애 대응에 이용합니다. 보유 기간 및 처리 장소: 서버 및 보안 로그는 호스팅 제공자의 기본 로그 보관 기간 동안만 보관됩니다. [Railway 및 Bluehost 보관 기간 확인 필요]</p>
+<p>브라우저 저장소: 동의 선택과 언어 설정이 브라우저에 저장될 수 있습니다. 계정이 없으며 그 밖의 이용자 정보는 저장하지 않습니다.</p>
+<h2>분석과 광고</h2><p>서비스 제공과 보안에 필요한 처리를 수행하며 선택적 분석 및 광고는 적용 법령에 따른 동의를 받습니다. 분석 및 광고 저장소는 이용자가 허용하기 전까지 기본적으로 꺼져 있습니다. 해당되는 경우 정당한 이익 및 법적 의무도 처리 근거가 됩니다.</p>
+<p>광고를 사용하는 경우, Google을 포함한 제3자 공급업체는 사용자가 이 웹사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재하기 위해 쿠키를 사용할 수 있습니다. Google은 광고 쿠키를 사용해 이 사이트 및 인터넷의 다른 사이트 방문 기록을 바탕으로 Google과 파트너가 광고를 게재할 수 있게 합니다. 맞춤 광고는 Google <a href="https://adssettings.google.com" rel="noopener">광고 설정</a>에서 거부할 수 있습니다.</p>
+<h2>국외 처리</h2><p>해외 제공자를 통한 처리가 발생할 수 있습니다. 앱 호스팅(Railway)과 상위 사이트 호스팅(Bluehost)은 미국 기반 제공자이며 운영자를 대신해 접속 기록을 처리합니다. [출시 전 처리 지역 및 보호 조치 확인 필요]</p>
+<h2>이용자의 권리</h2><p>적용 법령에 따라 열람, 정정, 삭제, 처리 제한, 이동, 반대 및 동의 철회를 요청하거나 관할 감독기관에 민원을 제기할 수 있습니다. 문의: ${MAIL}. 동의 철회는 이전의 적법한 처리에 영향을 주지 않습니다. 본인 확인이 필요할 수 있습니다. 개인정보를 의도적으로 판매하지 않으나 광고 관련 제공은 일부 법령상 공유에 해당할 수 있습니다. 제공되는 개인정보 설정을 이용하십시오.</p>
+<h2>변경</h2><p>처리 내용이 변경되면 본 방침을 갱신합니다. 외부 서비스에는 각 서비스의 개인정보 처리방침이 적용됩니다.</p>`), '私');
+simplePage('/terms/', L('Terms of service', '이용약관'), L('Legal', '법적 고지'), '', DRAFT + L(`
+<p>Effective date: PENDING VERIFICATION. Operator: Aditya Shukla. Contact: ${MAIL}.</p>
+<h2>Age and content</h2><p>Intended for ages 16+; minors require parental supervision and legally required consent. Contains supernatural and horror themes.</p>
+<h2>What this is</h2><p>The service is provided for education, exploration and entertainment. It is not professional advice. AI-assisted illustrations and software reflect creative choices, not authoritative historical, scientific or cultural representations. Results may be inaccurate; independently verify important information.</p>
+<h2>Reusing content</h2><p>Original site content may be reused non-commercially with attribution to the creator and source, to the extent we hold rights. Commercial reuse of original site content and redistribution of application code require permission, except where law or applicable licenses permit otherwise. Statutory exceptions including fair use remain unaffected. AI-generated material may not qualify for copyright protection.</p>
+<h2>Acceptable use</h2><p>Do not abuse the service, bypass limits, extract credentials, disrupt availability, or submit unlawful or sensitive personal data.</p>
+<h2>Availability and liability</h2><p>The service may change or become unavailable. To the extent permitted by law, it is provided as available without warranties of accuracy or uninterrupted operation. Nothing excludes mandatory consumer rights or liability that cannot lawfully be excluded. Applicable mandatory local law and competent courts remain unaffected. Contact ${MAIL} for questions or rights requests.</p>`, `
+<p>시행일: 확인 필요. 운영자: Aditya Shukla. 문의: ${MAIL}.</p>
+<h2>이용 연령과 내용</h2><p>만 16세 이상을 대상으로 하며 미성년자는 보호자의 감독 및 법령상 필요한 동의 하에 이용해야 합니다. 초자연적 소재와 공포 테마가 포함됩니다.</p>
+<h2>서비스의 성격</h2><p>본 서비스는 교육, 탐구 및 오락 목적이며 전문적인 조언을 제공하지 않습니다. AI를 활용한 이미지 및 소프트웨어는 창작자의 예술적 판단을 반영하며 역사적, 과학적 또는 문화적 권위를 보장하지 않습니다. 결과에 오류가 있을 수 있으므로 중요한 정보는 별도로 확인하십시오.</p>
+<h2>콘텐츠 재사용</h2><p>운영자가 권리를 보유한 사이트의 독창적 콘텐츠는 창작자와 출처를 표시하여 비상업적으로 재사용할 수 있습니다. 법령 또는 적용 라이선스가 허용하는 경우를 제외하고 원본 콘텐츠의 상업적 이용 및 프로그램 코드 재배포에는 허락이 필요합니다. 공정 이용 등 법정 예외는 제한하지 않습니다. AI 생성물은 저작권 보호 대상이 아닐 수 있습니다.</p>
+<h2>금지 행위</h2><p>서비스 남용, 제한 우회, 인증정보 탈취, 서비스 방해 및 불법 정보나 민감한 개인정보 제출을 금지합니다.</p>
+<h2>서비스 제공과 책임</h2><p>서비스는 변경되거나 중단될 수 있습니다. 법령이 허용하는 범위에서 현 상태로 제공되며 정확성이나 무중단 운영을 보장하지 않습니다. 강행법규상 소비자 권리 및 배제할 수 없는 책임은 제한하지 않습니다. 적용되는 강행법규와 관할 법원의 권한은 유지됩니다. 문의 및 권리 행사: ${MAIL}.</p>`), '約');
 {
   const all = entities.flatMap(e => (e.sources || []).map(s => ({ ...s, e })));
   simplePage('/sources/', L('Sources & reading', '출처와 읽을거리'), L('Bibliography', '참고 문헌'), L('The published accounts, encyclopedias and studies behind the entries.', '항목의 바탕이 된 출판 기록, 백과사전, 연구.'), CLASS_ORDER.map(k => {
@@ -717,19 +757,20 @@ if (BASE) {
 {
   const site = SITE.url.replace(/\/$/, ''), day = new Date().toISOString().slice(0, 10), w = (f, t) => fs.writeFileSync(path.join(OUT, f), t);
   const loc = (p, lang) => `${site}${lang === 'en' ? '' : '/' + lang}${p}`;
-  w('robots.txt', `# ${SITE.name}\nUser-agent: *\nAllow: /\nDisallow: ${BASE}/map-test/\nDisallow: ${BASE}/_test/\n\nSitemap: ${site}/sitemap.xml\n`);
+  const aiBots = ['GPTBot', 'Google-Extended', 'ClaudeBot', 'CCBot', 'Applebot-Extended', 'Bytespider'];
+  w('robots.txt', `# ${SITE.name} · part of ${SITE.network.name} (${SITE.network.url})\nUser-agent: *\nAllow: /\nDisallow: ${BASE}/map-test/\nDisallow: ${BASE}/_test/\n\n# AI training crawlers (portfolio core rule)\n${aiBots.map(b => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\nSitemap: ${site}/sitemap.xml\n`);
   w('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
     [...indexed].flatMap(([p, langs]) => langs.map(lang => `  <url><loc>${loc(p, lang)}</loc><lastmod>${day}</lastmod>` +
       langs.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${loc(p, l)}"/>`).join('') +
       `<xhtml:link rel="alternate" hreflang="x-default" href="${loc(p, 'en')}"/><priority>${p === '/' ? '1.0' : p.split('/').length > 3 ? '0.6' : '0.8'}</priority></url>`)).join('\n') + '\n</urlset>\n');
   w('site.webmanifest', JSON.stringify({
-    name: SITE.name, short_name: 'Occult Archive', description: SITE.description, lang: 'en', start_url: `${BASE}/`, scope: `${BASE}/`,
+    name: SITE.name, short_name: SITE.short, description: SITE.description, lang: 'en', start_url: `${BASE}/`, scope: `${BASE}/`,
     display: 'standalone', background_color: '#0d1210', theme_color: '#0d1210',
     icons: [{ src: `${BASE}/img/icons/icon-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${BASE}/img/icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
             { src: `${BASE}/img/icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: `${BASE}/img/favicon.svg`, sizes: 'any', type: 'image/svg+xml' }],
   }, null, 2));
   const A = SITE.author;
-  w('humans.txt', `/* TEAM */\n  Author: ${A.name} (${A.ko})\n  Role: ${A.role}; founder of ${A.org} (${A.orgUrl}); writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
+  w('humans.txt', `/* TEAM */\n  Author: ${A.name} (Adi) (${A.ko})\n  Contact: ${SITE.contact}\n  Role: ${A.role}; founder of ${A.org} (${A.orgUrl}); writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Name: ${SITE.name}\n  Part of: ${SITE.network.name} (${SITE.network.url})\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
   if (SITE.ads.base) w('ads.txt', `google.com, ${SITE.ads.client.replace('ca-', '')}, DIRECT, f08c47fec0942fa0
 `);
   w('.nojekyll', '');   // GitHub Pages: serve every file as is
