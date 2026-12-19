@@ -22,7 +22,7 @@ const SITE = {
   author: {
     name: 'Aditya Shukla', ko: '아디티야 슈클라', city: 'Seoul', country: 'KR',
     role: 'Cognitive psychologist, musician and artist', roleKo: '인지심리학자, 음악가, 예술가',
-    org: 'Miirae Core', orgUrl: 'https://miiraecore.com', writes: { name: 'Cognition Today', url: 'https://www.cognitiontoday.com' },
+    writes: { name: 'Cognition Today', url: 'https://www.cognitiontoday.com' },
   },
   name: 'Koccult: Korean Occult Archive',
   ko: 'Koccult: 한국의 괴담과 민속',
@@ -306,9 +306,8 @@ function renderPages() {
     { '@type': 'WebSite', '@id': `${home}#site`, url: home, name: siteName(), alternateName: [SITE.short, L(SITE.ko, SITE.name)], description: siteDesc(), inLanguage: L('en', 'ko'), isPartOf: { '@type': 'WebSite', name: SITE.network.name, url: SITE.network.url }, author: { '@id': `${SITE.url}/#author` }, publisher: { '@id': `${SITE.url}/#author` } },
     { '@type': 'Person', '@id': `${SITE.url}/#author`, name: A.name, alternateName: A.ko, jobTitle: L(A.role, A.roleKo), url: `${SITE.url}/about/#author`,
       address: { '@type': 'PostalAddress', addressLocality: A.city, addressCountry: A.country },
-      sameAs: [A.writes.url, A.orgUrl],
+      sameAs: [A.writes.url],
       email: `mailto:${SITE.contact}`, knowsAbout: ['Cognitive psychology', 'Korean folklore', 'Experimental music'] },
-    { '@type': 'Organization', name: A.org, url: A.orgUrl, founder: { '@id': `${SITE.url}/#author` } },
   ] };
   const homeDesc = L(`${SITE.tagline}: an illustrated bilingual field guide with ${beings.length} entries, guided journeys and a 3D valley map.`, `${SITE.taglineKo}. ${beings.length}개 항목, 안내형 여정, 3D 골짜기 지도를 갖춘 영한 그림 도감.`);
   page('/', shell({ path: '/', description: homeDesc, body, bodyClass: 'home', head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>` }));
@@ -600,14 +599,14 @@ simplePage('/about/', L('About the archive', '아카이브 소개'), L('About', 
 <h2>What this is</h2><p>Koccult: Korean Occult Archive is an illustrated field guide to the supernatural in Korean folk belief, shamanic ritual, Buddhist tradition and modern legend. It is written for curious readers, writers and horror fans who want the real material behind the stories.</p>
 <h2>Three kinds of material, kept apart</h2><p><b>Tradition</b> — what oral tellings, ritual practice and published folklore records describe, written in a hedged, encyclopedic voice with sources. <b>Modern legend and media</b> — internet legends, films and dramas, labelled as such. <b>Adaptation notes and original fiction</b> — ideas for storytellers, always boxed and labelled, and one class of wholly invented beings.</p>
 <h2>About the illustrations</h2><p>Painted plates are imagined illustrations made for this archive, not historical artworks. Entries without a plate carry a procedurally drawn bujeok-style talisman unique to that entry. Neither should be taken as a traditional depiction.</p>
-<h2 id="author">Who makes it</h2><p>The archive is made by Aditya Shukla (Adi), a cognitive psychologist, musician and artist working between Seoul and Pune. He founded <a href="https://miiraecore.com">Miirae Core</a>, a startup exploring the economic value hidden in accumulated human experience, and writes <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>, a cognitive psychology publication.</p><p>His work asks what stays distinctly human in a world run on AI productivity. The occult is one place to look: it holds a culture’s oldest fears and desires in forms that are still told, feared and performed. This archive is part of that search, an attempt to unearth latent human experience and keep its value in view.</p><p>He is also an experimental musician, working with synthetic and non-human vocalisations.</p>
-<p>Koccult is part of <a href="https://toointothis.com">Too Into This</a>, a network of tools and archives for the fringes of familiar things. It is independently operated and is not a Miirae Core product. The plates are AI-assisted images made under my direction; the entries, sources and fact-checks are written and checked by hand.</p>
+<h2 id="author">Who makes it</h2><p>The archive is made by Aditya Shukla (Adi), a cognitive psychologist, musician and artist working between Seoul and Pune. He writes <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>, a cognitive psychology publication.</p><p>His work asks what stays distinctly human in a world run on AI productivity. The occult is one place to look: it holds a culture’s oldest fears and desires in forms that are still told, feared and performed. This archive is part of that search, an attempt to unearth latent human experience and keep its value in view.</p><p>He is also an experimental musician, working with synthetic and non-human vocalisations.</p>
+<p>Koccult is part of <a href="https://toointothis.com">Too Into This</a>, a network of tools and archives for the fringes of familiar things. It is independently operated. The plates are AI-assisted images made under my direction; the entries, sources and fact-checks are written and checked by hand.</p>
 <h2>Corrections and contact</h2><p>Folklore varies by region, teller and era. If you know a variant or a better source, corrections are welcome at <a href="mailto:hello@toointothis.com">hello@toointothis.com</a>.</p>`, `
 <h2>이곳은 무엇인가</h2><p>Koccult(한국 오컬트 아카이브)는 한국의 민간신앙, 무속 의례, 불교 전통, 현대 전설 속 초자연을 담은 그림 도감입니다. 이야기 뒤에 있는 실제 자료를 알고 싶은 호기심 많은 독자, 작가, 공포물 애호가를 위해 썼습니다.</p>
 <h2>세 종류의 자료를 나누어 둡니다</h2><p><b>전통</b> — 구전, 의례 관행, 출판된 민속 기록이 전하는 내용. 출처와 함께 신중한 백과사전식 문체로 씁니다. <b>현대 전설과 미디어</b> — 인터넷 괴담, 영화, 드라마. 그렇다고 밝혀 둡니다. <b>각색 노트와 창작</b> — 이야기꾼을 위한 아이디어. 언제나 상자에 넣어 표시하며, 완전히 지어낸 존재들은 별도의 분류 하나에 모았습니다.</p>
 <h2>삽화에 대하여</h2><p>채색 도판은 이 아카이브를 위해 상상해 그린 삽화이며 역사적 미술품이 아닙니다. 도판이 없는 항목에는 그 항목만의 부적풍 문양을 절차적으로 그려 넣었습니다. 어느 쪽도 전통적인 묘사로 받아들여서는 안 됩니다.</p>
-<h2 id="author">만드는 사람</h2><p>이 아카이브는 서울과 푸네를 오가며 활동하는 인지심리학자, 음악가, 예술가 아디티야 슈클라(Adi)가 만듭니다. 축적된 인간 경험 속에 숨은 경제적 가치를 탐구하는 스타트업 <a href="https://miiraecore.com">Miirae Core</a>를 설립했고, 인지심리학 매체 <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>를 쓰고 있습니다.</p><p>그의 작업은 AI 생산성이 이끄는 세계에서 무엇이 여전히 인간 고유의 것으로 남는지를 묻습니다. 오컬트는 그 답을 찾을 수 있는 자리 가운데 하나입니다. 한 문화의 가장 오래된 두려움과 욕망이, 지금도 이야기되고 두려워지고 의례로 행해지는 형태로 남아 있기 때문입니다. 이 아카이브는 그 탐색의 일부이며, 드러나지 않은 인간 경험을 발굴해 그 가치를 붙잡아 두려는 시도입니다.</p><p>그는 합성 음성과 비인간 발성을 다루는 실험 음악가이기도 합니다.</p>
-<p>Koccult는 익숙한 분야의 가장자리를 위한 도구와 아카이브 모음인 <a href="https://toointothis.com">Too Into This</a>의 일부입니다. 독립적으로 운영되며 Miirae Core의 제품이 아닙니다. 도판은 제 방향 설정에 따라 AI의 도움을 받아 만든 이미지이며, 항목과 출처, 사실 확인은 직접 작성하고 검토했습니다.</p>
+<h2 id="author">만드는 사람</h2><p>이 아카이브는 서울과 푸네를 오가며 활동하는 인지심리학자, 음악가, 예술가 아디티야 슈클라(Adi)가 만듭니다. 인지심리학 매체 <a href="https://www.cognitiontoday.com" rel="author">Cognition Today</a>를 쓰고 있습니다.</p><p>그의 작업은 AI 생산성이 이끄는 세계에서 무엇이 여전히 인간 고유의 것으로 남는지를 묻습니다. 오컬트는 그 답을 찾을 수 있는 자리 가운데 하나입니다. 한 문화의 가장 오래된 두려움과 욕망이, 지금도 이야기되고 두려워지고 의례로 행해지는 형태로 남아 있기 때문입니다. 이 아카이브는 그 탐색의 일부이며, 드러나지 않은 인간 경험을 발굴해 그 가치를 붙잡아 두려는 시도입니다.</p><p>그는 합성 음성과 비인간 발성을 다루는 실험 음악가이기도 합니다.</p>
+<p>Koccult는 익숙한 분야의 가장자리를 위한 도구와 아카이브 모음인 <a href="https://toointothis.com">Too Into This</a>의 일부입니다. 독립적으로 운영됩니다. 도판은 제 방향 설정에 따라 AI의 도움을 받아 만든 이미지이며, 항목과 출처, 사실 확인은 직접 작성하고 검토했습니다.</p>
 <h2>바로잡기와 문의</h2><p>민속은 지역과 화자와 시대에 따라 다릅니다. 다른 이본이나 더 나은 출처를 알고 계시다면 <a href="mailto:hello@toointothis.com">hello@toointothis.com</a>으로 알려 주세요.</p>`), '我');
 /* Privacy and Terms: generated from the portfolio core (portfolio-core/dist/occult/, DRAFT).
    Edit the core and regenerate, then paste here. Lines marked PENDING VERIFICATION / 확인 필요 / [VERIFY]
@@ -782,7 +781,7 @@ if (BASE) {
             { src: `${BASE}/img/icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: `${BASE}/img/favicon.svg`, sizes: 'any', type: 'image/svg+xml' }],
   }, null, 2));
   const A = SITE.author;
-  w('humans.txt', `/* TEAM */\n  Author: ${A.name} (Adi) (${A.ko})\n  Contact: ${SITE.contact}\n  Role: ${A.role}; founder of ${A.org} (${A.orgUrl}); writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Name: ${SITE.name}\n  Part of: ${SITE.network.name} (${SITE.network.url})\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
+  w('humans.txt', `/* TEAM */\n  Author: ${A.name} (Adi) (${A.ko})\n  Contact: ${SITE.contact}\n  Role: ${A.role}; writes ${A.writes.name} (${A.writes.url})\n  Also: experimental musician working with synthetic and non-human vocalisations\n  Location: ${A.city}, South Korea\n\n/* SITE */\n  Name: ${SITE.name}\n  Part of: ${SITE.network.name} (${SITE.network.url})\n  Last update: ${day}\n  Languages: English, Korean\n  Standards: HTML5, CSS3, WebGL (three.js)\n  Type: Hahmlet, Inter\n`);
   if (SITE.ads.base) w('ads.txt', `google.com, ${SITE.ads.client.replace('ca-', '')}, DIRECT, f08c47fec0942fa0
 `);
   w('.nojekyll', '');   // GitHub Pages: serve every file as is
