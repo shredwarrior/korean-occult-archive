@@ -45,10 +45,11 @@ const SITE = {
     const slots = { leaderboard: ids[0] || '', inContent: ids[1] || '', sidebar: ids[2] || '', footer: ids[3] || '' };
     return { client, base: /^ca-pub-\d{10,}$/.test(client), enabled: /^ca-pub-\d{10,}$/.test(client) && ids.some(Boolean), slots };
   })(),
-  /* Google Analytics 4. Placeholder until GA_MEASUREMENT_ID (G-…) is set, same places as above.
-     IP-anonymised, no ad personalisation signals. Consent mode defaults to DENIED for analytics and ad storage
-     (portfolio core rule); a consent banner / CMP must grant it before GA sets cookies. */
-  analytics: (process.env.GA_MEASUREMENT_ID || '').trim(),
+  /* Google Tag Manager container (Koccult). GA4 and any other tags are configured inside GTM, not here.
+     Override with GTM_ID=GTM-… at build; GTM_ID=off builds without it. Consent mode defaults to DENIED for
+     analytics and ad storage (portfolio core rule) and is set before GTM loads; a consent banner / CMP must
+     grant it before tags set cookies. */
+  gtm: (() => { const id = (process.env.GTM_ID ?? 'GTM-THCX982N').trim(); return /^GTM-[A-Z0-9]{4,}$/.test(id) ? id : ''; })(),
   gsc: (process.env.GSC_VERIFICATION || '').trim(),
 };
 
@@ -164,6 +165,14 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${SITE.gtm ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${SITE.gtm}');</script>
+<!-- End Google Tag Manager -->` : '<!-- Google Tag Manager: off (GTM_ID unset) -->'}
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE.url}${self}">
@@ -177,12 +186,15 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <link rel="stylesheet" href="/css/site.css?v=${BUILD}">
 <!-- Search Console: placeholder (verify toointothis.com as a Domain property via DNS, or set GSC_VERIFICATION=… at build) -->${SITE.gsc ? `<meta name="google-site-verification" content="${esc(SITE.gsc)}">` : ''}
 ${SITE.ads.base ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.client}" crossorigin="anonymous"></script>` : '<!-- AdSense base code: placeholder (set ADSENSE_CLIENT=ca-pub-… at build) -->'}
-${/^G-[A-Z0-9]{4,}$/.test(SITE.analytics) ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.analytics}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});gtag('js',new Date());gtag('config','${SITE.analytics}',{anonymize_ip:true,allow_google_signals:false});</script>` : '<!-- Google Analytics 4: placeholder (set GA_MEASUREMENT_ID=G-… at build) -->'}
+<!-- Google Analytics 4: loaded through Google Tag Manager -->
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${head}
 </head>
 <body class="${bodyClass}">
+${SITE.gtm ? `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${SITE.gtm}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->` : ''}
 <a class="skip-link" href="#primary">${L('Skip to content', '본문으로 건너뛰기')}</a>
 <header class="site-header" id="masthead">
   <div class="container">

@@ -30,7 +30,6 @@ jobs:
           # optional, set as repository variables when ready (empty = placeholders)
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           ADSENSE_SLOTS: ${{ vars.ADSENSE_SLOTS }}
-          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
           GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
         with:

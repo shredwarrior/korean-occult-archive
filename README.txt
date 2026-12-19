@@ -43,7 +43,8 @@ AdSense
   automatically. Privacy (/privacy/) and Terms (/terms/) come from the portfolio core and are marked
   DRAFT until the PENDING VERIFICATION items are filled.
   SITE_URL sets canonical / Open Graph / sitemap host (default https://koccult.toointothis.com).
-  GA4 consent mode defaults to denied for analytics and ads; a consent banner must grant it.
+  Google Tag Manager GTM-THCX982N is on every page (GTM_ID overrides; GTM_ID=off removes it).
+  Configure GA4 inside GTM. Consent mode defaults to denied for analytics and ads; a consent banner must grant it.
   GSC_VERIFICATION=<token> adds the Search Console meta tag (or verify toointothis.com by DNS).
 
 Plates (illustrations) — OpenAI Responses API + Batch API
@@ -139,5 +140,5 @@ ADS AND ANALYTICS (placeholders until IDs are set)
   (Settings → Secrets and variables → Actions → Variables) and the Pages workflow passes them in.
     ADSENSE_CLIENT=ca-pub-…        AdSense base loader in every <head> + /ads.txt (site verification, Auto ads)
     ADSENSE_SLOTS=a,b,c,d          leaderboard,inContent,sidebar,footer unit ids: dashed slots become live units
-    GA_MEASUREMENT_ID=G-…          Google Analytics 4 (IP-anonymised, ad storage denied by default)
+    GTM_ID=GTM-…                   Google Tag Manager container (default GTM-THCX982N; GA4 lives in GTM)
   Unset = HTML comments only, no third-party requests. Review /privacy/ before switching either on.
