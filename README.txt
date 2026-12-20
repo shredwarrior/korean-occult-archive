@@ -69,8 +69,9 @@ RAILWAY (production: https://koccult.toointothis.com)
        GSC_VERIFICATION=                          (only if not verifying toointothis.com by DNS)
        ADSENSE_CLIENT= / ADSENSE_SLOTS=           (leave empty until AdSense approves)
   3. Settings → Networking → Generate Domain (test on *.up.railway.app), then + Custom Domain:
-     koccult.toointothis.com, target port 8080. Railway shows a CNAME and a TXT record.
-  4. Bluehost → Domains → toointothis.com → DNS: add both records exactly as shown
+     koccult.toointothis.com, keeping the target port Railway detects (the server listens on $PORT).
+     Railway shows a CNAME and a TXT record.
+  4. At whoever hosts DNS for toointothis.com (Bluehost if it is registered there): add both records exactly as shown
      (CNAME host `koccult` → the *.up.railway.app target; TXT for verification). Wait for the green check;
      SSL is issued automatically.
   5. When the new host works, set the GitHub repository variable REDIRECT_TO=https://koccult.toointothis.com
