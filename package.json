@@ -1,0 +1,11 @@
+{
+  "name": "koccult",
+  "private": true,
+  "description": "Koccult: Korean Occult Archive (koccult.toointothis.com), part of Too Into This",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node server.cjs",
+    "serve": "node build.cjs && node server.cjs"
+  }
+}

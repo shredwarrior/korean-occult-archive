@@ -49,7 +49,7 @@ const SITE = {
      Override with GTM_ID=GTM-… at build; GTM_ID=off builds without it. Consent mode defaults to DENIED for
      analytics and ad storage (portfolio core rule) and is set before GTM loads; a consent banner / CMP must
      grant it before tags set cookies. */
-  gtm: (() => { const id = (process.env.GTM_ID ?? 'GTM-THCX982N').trim(); return /^GTM-[A-Z0-9]{4,}$/.test(id) ? id : ''; })(),
+  gtm: (() => { const id = (process.env.GTM_ID || 'GTM-THCX982N').trim(); return /^GTM-[A-Z0-9]{4,}$/.test(id) ? id : ''; })(),
   gsc: (process.env.GSC_VERIFICATION || '').trim(),
 };
 
@@ -851,5 +851,21 @@ AddDefaultCharset utf-8
   Require all denied
 </FilesMatch>
 `);
+}
+/* Moving host: REDIRECT_TO=https://koccult.toointothis.com turns every page into a redirect stub pointing at the
+   same path on the new host (canonical + meta refresh + JS). For the old GitHub Pages copy, which cannot send 301s. */
+const REDIRECT_TO = (process.env.REDIRECT_TO || '').trim().replace(/\/$/, '');
+if (REDIRECT_TO) {
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(f => f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]);
+  let n = 0;
+  for (const f of walk(OUT).filter(f => f.endsWith('.html') && !f.endsWith('404.html'))) {
+    const rel = '/' + path.relative(OUT, f).split(path.sep).join('/').replace(/index\.html$/, '');
+    const to = REDIRECT_TO + rel;
+    fs.writeFileSync(f, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to ${esc(REDIRECT_TO)}</title><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body><p>Koccult has moved to <a href="${esc(to)}">${esc(to)}</a>.</p></body></html>\n`);
+    n++;
+  }
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${REDIRECT_TO}/sitemap.xml\n`);
+  fs.rmSync(path.join(OUT, 'sitemap.xml'), { force: true });
+  console.log(`Redirect mode: ${n} pages now point to ${REDIRECT_TO}`);
 }
 console.log(`Built ${total} pages (${LANGS.join(' + ')}) · ${EN_ENTITIES.length} entities · ${EN_JOURNEYS.length} journeys → dist/`);

@@ -56,7 +56,28 @@ Plates (illustrations) — OpenAI Responses API + Batch API
   py tools/plates.py history <id>                 see a plate's prompt/refinement chain
   Then: node build.cjs. Old art is kept in static/img/legacy/ and static/img/versions/.
 
-PUBLISHING (GitHub Pages)
+RAILWAY (production: https://koccult.toointothis.com)
+  Railway builds the Dockerfile (railway.json): `node build.cjs`, then `node server.cjs` serves dist/
+  on $PORT with directory index, trailing-slash and www redirects, the 404 page, gzip, caching and
+  security headers (same rules as the generated .htaccess). Health check: GET /.
+  Local check:  npm run serve   (or: node build.cjs && node server.cjs) → http://localhost:8080/
+  1. Railway → New project → Deploy from GitHub repo → shredwarrior/korean-occult-archive, branch main.
+     Rename the service to `koccult`.
+  2. Variables (all optional; read at build time, so redeploy after changing them):
+       SITE_URL=https://koccult.toointothis.com   (default)
+       GTM_ID=GTM-THCX982N                        (default; GTM_ID=off removes GTM)
+       GSC_VERIFICATION=                          (only if not verifying toointothis.com by DNS)
+       ADSENSE_CLIENT= / ADSENSE_SLOTS=           (leave empty until AdSense approves)
+  3. Settings → Networking → Generate Domain (test on *.up.railway.app), then + Custom Domain:
+     koccult.toointothis.com, target port 8080. Railway shows a CNAME and a TXT record.
+  4. Bluehost → Domains → toointothis.com → DNS: add both records exactly as shown
+     (CNAME host `koccult` → the *.up.railway.app target; TXT for verification). Wait for the green check;
+     SSL is issued automatically.
+  5. When the new host works, set the GitHub repository variable REDIRECT_TO=https://koccult.toointothis.com
+     and re-run the Pages workflow: every github.io URL then forwards to the same path on the new host.
+     Later, turn GitHub Pages off.
+
+PUBLISHING (GitHub Pages, being retired)
   Current live site: https://shredwarrior.github.io/korean-occult-archive/
   (moving to Railway at https://koccult.toointothis.com)
   Every push to main rebuilds and redeploys automatically (.github/workflows/pages.yml).

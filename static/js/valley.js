@@ -622,7 +622,7 @@ for (const e of ENTITIES) {
   sp.userData.id = e.id; worldSprites.push(sp);
 }
 { // the toad that repays a kindness, facing the great centipede in the sea-cliff cave
-  const [x, z, , , depth] = PLACES.jine, tx = loader.load(`${P}/img/sprite-jine-toad.webp`); tx.colorSpace = THREE.SRGBColorSpace;
+  const [x, z, , , depth] = PLACES.jine, tx = loader.load(`${P.replace(/\/ko$/, "")}/img/sprite-jine-toad.webp`); tx.colorSpace = THREE.SRGBColorSpace;
   const toad = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, alphaTest: .08, depthWrite: false })); toad.center.set(.5, 0); toad.scale.set(5.5, 5.5, 1); toad.renderOrder = FIGURE_ORDER;
   toad.position.set(x - 2.5, ground(x - 2.5, z + 1.5) - (depth || 3) - 2.4, z + 1.5); under.add(toad);
 }

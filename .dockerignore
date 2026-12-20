@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+dist
+node_modules
+legacy
+tools/batches
+tools/scene_test
+**/__pycache__
+*.pyc

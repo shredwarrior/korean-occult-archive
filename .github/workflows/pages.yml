@@ -26,11 +26,15 @@ jobs:
         run: node build.cjs
         env:
           BASE: /${{ github.event.repository.name }}
+          # Once https://koccult.toointothis.com is live on Railway, set the repository variable
+          # REDIRECT_TO=https://koccult.toointothis.com: every Pages URL then forwards to the new host.
+          REDIRECT_TO: ${{ vars.REDIRECT_TO }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           # optional, set as repository variables when ready (empty = placeholders)
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           ADSENSE_SLOTS: ${{ vars.ADSENSE_SLOTS }}
           GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
+          GTM_ID: ${{ vars.GTM_ID || 'GTM-THCX982N' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
