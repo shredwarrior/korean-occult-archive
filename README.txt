@@ -1,5 +1,7 @@
-Korean Occult Archive — v3
-===========================
+Koccult: Korean Occult Archive — v3
+====================================
+Part of Too Into This (https://toointothis.com). Production URL: https://koccult.toointothis.com
+Contact: hello@toointothis.com
 
 Run locally
   node build.cjs
@@ -12,7 +14,7 @@ Layout of the project
   content/            All writing, as JSON (edit here, then rebuild)
     SCHEMA.md         Field reference + editorial rules (tradition vs. legend vs. fiction)
     classes.json      The 7 classes, axes (origin / temperament / domain), glossary
-    entities/*.json   30 entries
+    entities/*.json   35 entries + lore pages
     journeys/*.json   4 guided journeys
   static/             Copied verbatim into dist/
     css/site.css      One stylesheet, WordPress-style class names
@@ -32,14 +34,18 @@ Page templates (in build.cjs) and their WordPress equivalents
   /classification/<class>/  taxonomy.php / category.php
   /journeys/<id>/    single-journey.php        (sophisticated: chaptered stepper)
   /map/              page-map.php              (sophisticated: full-bleed WebGL)
-  about, sources, privacy, journal → page.php / single.php
+  about, sources, privacy, terms, journal → page.php / single.php
 
 AdSense
   Ad slots are already placed (leaderboard, in-content after section 2, sidebar).
   They render as dashed placeholders. In build.cjs set SITE.ads.enabled = true and
   fill in client + slot ids; the loader script and <ins> tags are emitted
-  automatically. A privacy-policy template lives at /privacy/ (review before launch).
-  Also set SITE.url for canonical / Open Graph tags.
+  automatically. Privacy (/privacy/) and Terms (/terms/) come from the portfolio core and are marked
+  DRAFT until the PENDING VERIFICATION items are filled.
+  SITE_URL sets canonical / Open Graph / sitemap host (default https://koccult.toointothis.com).
+  Google Tag Manager GTM-THCX982N is on every page (GTM_ID overrides; GTM_ID=off removes it).
+  Configure GA4 inside GTM. Consent mode defaults to denied for analytics and ads; a consent banner must grant it.
+  GSC_VERIFICATION=<token> adds the Search Console meta tag (or verify toointothis.com by DNS).
 
 Plates (illustrations) — OpenAI Responses API + Batch API
   Key: OPENAI_API_KEY in .env (git-ignored). Prompts: content/image-prompts.json.
@@ -50,8 +56,31 @@ Plates (illustrations) — OpenAI Responses API + Batch API
   py tools/plates.py history <id>                 see a plate's prompt/refinement chain
   Then: node build.cjs. Old art is kept in static/img/legacy/ and static/img/versions/.
 
-PUBLISHING (GitHub Pages)
-  Live site: https://shredwarrior.github.io/korean-occult-archive/
+RAILWAY (production: https://koccult.toointothis.com)
+  Railway builds the Dockerfile (railway.json): `node build.cjs`, then `node server.cjs` serves dist/
+  on $PORT with directory index, trailing-slash and www redirects, the 404 page, gzip, caching and
+  security headers (same rules as the generated .htaccess). Health check: GET /.
+  Local check:  npm run serve   (or: node build.cjs && node server.cjs) → http://localhost:8080/
+  1. Railway → New project → Deploy from GitHub repo → shredwarrior/korean-occult-archive, branch main.
+     Rename the service to `koccult`.
+  2. Variables (all optional; read at build time, so redeploy after changing them):
+       SITE_URL=https://koccult.toointothis.com   (default)
+       GTM_ID=GTM-THCX982N                        (default; GTM_ID=off removes GTM)
+       GSC_VERIFICATION=                          (only if not verifying toointothis.com by DNS)
+       ADSENSE_CLIENT= / ADSENSE_SLOTS=           (leave empty until AdSense approves)
+  3. Settings → Networking → Generate Domain (test on *.up.railway.app), then + Custom Domain:
+     koccult.toointothis.com, keeping the target port Railway detects (the server listens on $PORT).
+     Railway shows a CNAME and a TXT record.
+  4. At whoever hosts DNS for toointothis.com (Bluehost if it is registered there): add both records exactly as shown
+     (CNAME host `koccult` → the *.up.railway.app target; TXT for verification). Wait for the green check;
+     SSL is issued automatically.
+  5. When the new host works, set the GitHub repository variable REDIRECT_TO=https://koccult.toointothis.com
+     and re-run the Pages workflow: every github.io URL then forwards to the same path on the new host.
+     Later, turn GitHub Pages off.
+
+PUBLISHING (GitHub Pages, being retired)
+  Current live site: https://shredwarrior.github.io/korean-occult-archive/
+  (moving to Railway at https://koccult.toointothis.com)
   Every push to main rebuilds and redeploys automatically (.github/workflows/pages.yml).
   The workflow builds with BASE=/korean-occult-archive so links work under the repo sub-path,
   and SITE_URL for canonical/OG tags. Locally, plain `node build.cjs` still builds for the root.
@@ -133,5 +162,5 @@ ADS AND ANALYTICS (placeholders until IDs are set)
   (Settings → Secrets and variables → Actions → Variables) and the Pages workflow passes them in.
     ADSENSE_CLIENT=ca-pub-…        AdSense base loader in every <head> + /ads.txt (site verification, Auto ads)
     ADSENSE_SLOTS=a,b,c,d          leaderboard,inContent,sidebar,footer unit ids: dashed slots become live units
-    GA_MEASUREMENT_ID=G-…          Google Analytics 4 (IP-anonymised, ad storage denied by default)
+    GTM_ID=GTM-…                   Google Tag Manager container (default GTM-THCX982N; GA4 lives in GTM)
   Unset = HTML comments only, no third-party requests. Review /privacy/ before switching either on.

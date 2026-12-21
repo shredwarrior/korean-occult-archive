@@ -1,4 +1,4 @@
-/* Korean Occult Archive — progressive enhancements. Every page works without this file. */
+/* Koccult: Korean Occult Archive — progressive enhancements. Every page works without this file. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
