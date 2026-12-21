@@ -11,12 +11,15 @@ export async function applyLife(V, { lite = false } = {}) {
   onFrame.push(t => { time.value = t; });
 
   // shared GLSL: a gust field that travels along the wind, plus a quicker flutter
+  const gustPower = { value: 1 };
+  onFrame.push(() => { gustPower.value = 1 + (V.weather?.rain || 0) * 1.15; });
   const WIND = `
+uniform float gustPower;
 uniform float uTime; uniform vec2 uWind;
 vec2 windAt(vec2 p, float tip){
   float g = .55 + .45 * sin(dot(p, uWind) * .045 - uTime * .9) * sin(p.x * .013 + p.y * .021 + uTime * .23);
   float f = sin(uTime * 2.1 + p.x * .31 + p.y * .17) * .35 + sin(uTime * 3.7 + p.y * .5) * .15;
-  return (uWind * (g * 1.1 + .25) + vec2(-uWind.y, uWind.x) * f * .6) * tip;
+  return (uWind * (g * 1.1 + .25) + vec2(-uWind.y, uWind.x) * f * .6) * tip * gustPower;
 }`;
 
   /* ------------------------------------------------------------------ wind on the forest */
@@ -30,7 +33,7 @@ vec2 windAt(vec2 p, float tip){
     if (!windMats.has(key)) {
       const mat = m.material.clone();
       mat.onBeforeCompile = sh => {
-        sh.uniforms.uTime = time; sh.uniforms.uWind = wind;
+        sh.uniforms.uTime = time; sh.uniforms.uWind = wind; sh.uniforms.gustPower = gustPower;
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', `#include <common>${WIND}`)
           .replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -87,7 +90,7 @@ vec2 windAt(vec2 p, float tip){
     geo.instanceCount = n;
     const mat = new THREE.MeshStandardMaterial({ roughness: .9, side: THREE.DoubleSide });
     mat.onBeforeCompile = sh => {
-      sh.uniforms.uTime = time; sh.uniforms.uWind = wind;
+      sh.uniforms.uTime = time; sh.uniforms.uWind = wind; sh.uniforms.gustPower = gustPower;
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', `#include <common>${WIND}
 attribute vec4 offset; attribute vec3 tint; varying vec3 vTint; varying float vTip;`)
