@@ -34,14 +34,16 @@ export async function applyPlay(V, { lite = false } = {}) {
   let flight = null;
   const ease = u => u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
   const stopFlight = () => { if (!flight) return; flight = null; want.target.copy(target); want.r = cur.r; want.theta = cur.theta; want.tilt = cur.tilt; };
-  canvas.addEventListener('pointerdown', stopFlight, { capture: true });
-  canvas.addEventListener('wheel', stopFlight, { capture: true, passive: true });
-  HOOKS.onSelect.push((m, fly) => {
-    if (!fly || reduce) return;
+  V.stopFlight = stopFlight;
+  V.flightEnd = () => flight?.e;
+  V.flyToTarget = duration => {
+    flight = null;
+    if (reduce) return;
     const d = target.distanceTo(want.target); if (d < 6 && Math.abs(cur.r - want.r) < 20) return;
-    flight = { t0: now(), dur: Math.min(2600, 1000 + d * 5.5), s: { p: target.clone(), r: cur.r, th: cur.theta, tl: cur.tilt },
+    flight = { t0: now(), dur: duration ?? Math.min(1450, 730 + d * 3.8), s: { p: target.clone(), r: cur.r, th: cur.theta, tl: cur.tilt },
                e: { p: want.target.clone(), r: want.r, th: want.theta, tl: want.tilt }, lift: Math.min(d * .7, 240) * (1 - Math.min(1, Math.min(cur.r, want.r) / 400)) };
-  });
+  };
+  HOOKS.onSelect.push((m, fly) => { if (fly) V.flyToTarget(); });
   HOOKS.preCam.push(() => {
     if (!flight) return;
     const u = Math.min(1, (now() - flight.t0) / flight.dur), k = ease(u), { s, e } = flight;
@@ -110,8 +112,8 @@ export async function applyPlay(V, { lite = false } = {}) {
 .map-search li small { display: block; color: var(--muted); font-size: .7rem; font-weight: 400; }
 .map-search li span.ko { color: var(--muted); font-size: .74rem; }
 .map-search li.is-on, .map-search li:hover { background: #ffffff12; }
-.map-search.is-side { left: auto; right: 20px; transform: none; width: 270px; }
-@media (max-width: 860px) { .map-search, .map-search.is-side { position: relative; top: auto; left: auto; right: auto; transform: none; width: auto; order: -1; } }`;
+
+@media (max-width: 860px) { .map-search { position: relative; top: auto; left: auto; right: auto; transform: none; width: auto; order: -1; } }`;
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
   const index = markers.map(m => ({ m, hay: norm([m.e.name, m.e.ko, m.e.className, m.e.subtype, m.place, m.e.id].join(' ')) }));
   let hits = [], at = 0;
@@ -136,7 +138,8 @@ export async function applyPlay(V, { lite = false } = {}) {
     else if (e.key === 'Escape') { input.value = ''; hits = []; render(); input.blur(); }
     e.stopPropagation();   // keep map shortcuts (X, Q/E, +/-) from firing while typing
   });
-  list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); go(+li.dataset.i); } });
+  list.addEventListener('pointerdown',e=>e.preventDefault());
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) go(+li.dataset.i); });
   input.addEventListener('blur', () => setTimeout(() => box.classList.remove('is-open'), 120));
   input.addEventListener('focus', () => render());
   addEventListener('keydown', e => { if (e.key === '/' && !e.target.closest?.('input,textarea,select')) { e.preventDefault(); input.focus(); } });
@@ -152,12 +155,20 @@ export async function applyPlay(V, { lite = false } = {}) {
 .map-mini { position: absolute; right: 20px; border-radius: 10px; border: 1px solid #ffffff22; box-shadow: 0 8px 30px -10px #000; cursor: crosshair; pointer-events: auto; transition: opacity .35s; z-index: 4; }
 .map-ui:has(.map-card.is-open) .map-mini { opacity: 0; pointer-events: none; }
 @media (max-width: 860px) { .map-mini { display: none; } }`;
-  const placeMini = () => {   // wide: search centred over the map; 861–1180px: search joins the right column above the minimap
-    const r = ui.querySelector('.map-routes'), below = (r ? r.offsetTop + r.offsetHeight : 0) + 12, side = innerWidth > 860 && innerWidth < 1180;
-    box.classList.toggle('is-side', side); box.style.top = side ? below + 'px' : '';
-    mini.style.top = (side ? below + box.querySelector('input').offsetHeight + 12 : below) + 'px';
+  // Stay inside the right rail even when route text wraps or fonts change.
+  const routes = ui.querySelector('.map-routes');
+  const placeMini = () => {
+    const below = routes.offsetTop + routes.offsetHeight + 12;
+    const height = Math.min(MH, host.clientHeight - below - 18);
+    mini.hidden = height < 94;
+    mini.style.top = below + 'px';
+    mini.style.height = Math.max(0,height) + 'px';
+    mini.style.width = Math.max(0,height) * MW / MH + 'px';
   };
-  placeMini(); addEventListener('resize', placeMini);
+  placeMini();
+  const miniObserver = new ResizeObserver(placeMini);
+  miniObserver.observe(routes);
+  miniObserver.observe(host);
   const bg = document.createElement('canvas'); bg.width = MW * dpr; bg.height = MH * dpr;
   {
     const g = bg.getContext('2d'), img = g.createImageData(bg.width, bg.height);
@@ -179,10 +190,14 @@ export async function applyPlay(V, { lite = false } = {}) {
   const toMini = (x, z) => [(x - BOARD.x0) / (BOARD.x1 - BOARD.x0) * mini.width, (z - BOARD.z0) / (BOARD.z1 - BOARD.z0) * mini.height];
   const fromMini = e => { const r = mini.getBoundingClientRect(); return [BOARD.x0 + (e.clientX - r.left) / r.width * (BOARD.x1 - BOARD.x0), BOARD.z0 + (e.clientY - r.top) / r.height * (BOARD.z1 - BOARD.z0)]; };
   let miniDrag = false;
-  const miniGo = e => { const [x, z] = fromMini(e); stopFlight(); want.target.set(x, Math.max(0, V.ground(x, z)) * .6, z); };
+  const miniGo = e => {
+    const [x,z]=fromMini(e);
+    stopFlight();
+    V.centreOn({x,z},Math.min(want.r,215));
+  };
   mini.addEventListener('pointerdown', e => { miniDrag = true; mini.setPointerCapture(e.pointerId); miniGo(e); });
   mini.addEventListener('pointermove', e => { if (miniDrag) miniGo(e); });
-  mini.addEventListener('pointerup', () => miniDrag = false);
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) mini.addEventListener(type, () => miniDrag = false);
   const corner = new THREE.Vector3(), dir = new THREE.Vector3();
   const footprint = () => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => {
     corner.set(x, y, .5).unproject(camera); dir.copy(corner).sub(camera.position).normalize();
@@ -191,7 +206,7 @@ export async function applyPlay(V, { lite = false } = {}) {
   });
   let miniT = 0;
   onFrame.push(t => {
-    if (t - miniT < .05 || mini.style.opacity === '0') return; miniT = t;   // 20 fps is plenty for the map
+    if (t - miniT < .05 || V.watching || mini.hidden || V.card.classList.contains('is-open') || innerWidth<=860) return; miniT = t;   // 20 fps is plenty for the map
     mctx.clearRect(0, 0, mini.width, mini.height); mctx.drawImage(bg, 0, 0);
     mctx.save(); mctx.beginPath(); footprint().forEach(([x, y], i) => i ? mctx.lineTo(x, y) : mctx.moveTo(x, y)); mctx.closePath();
     mctx.fillStyle = '#e8c27a22'; mctx.fill(); mctx.strokeStyle = '#e8c27acc'; mctx.lineWidth = 1.2 * dpr; mctx.stroke(); mctx.restore();
@@ -226,6 +241,9 @@ export async function applyPlay(V, { lite = false } = {}) {
     // water: a brighter band that grows near the river and lakes
     const vf = ac.createBiquadFilter(); vf.type = 'bandpass'; vf.frequency.value = 1100; vf.Q.value = .6; const vg = ac.createGain(); vg.gain.value = 0;
     noise().connect(vf).connect(vg).connect(master);
+    const shower = ac.createBiquadFilter(), rainGain = ac.createGain();
+    shower.type = 'highpass'; shower.frequency.value = 1900; rainGain.gain.value = 0;
+    noise().connect(shower).connect(rainGain).connect(master);
     // insects and the bell share a soft echo
     const echo = ac.createDelay(1); echo.delayTime.value = .31; const fb = ac.createGain(); fb.gain.value = .28; echo.connect(fb).connect(echo); echo.connect(master);
     const ig = ac.createGain(); ig.gain.value = 0; ig.connect(master); ig.connect(echo);
@@ -241,6 +259,19 @@ export async function applyPlay(V, { lite = false } = {}) {
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(a, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + 9 / r ** .3);
         o.connect(g); g.connect(master); g.connect(echo); o.start(t0); o.stop(t0 + 10); });
     };
+    V.chime = index => {
+      if (!audio?.on) return;
+      const notes = [[587,880,1175],[123,123,123],[392,493.9,587,784]][index];
+      notes.forEach((hz,i)=>{
+        const o=ac.createOscillator(), g=ac.createGain(), start=ac.currentTime+.03+i*.23;
+        o.frequency.value=hz;
+        g.gain.setValueAtTime(0,start);
+        g.gain.linearRampToValueAtTime(.14/(1+i*.5),start+.045);
+        g.gain.exponentialRampToValueAtTime(.0001,start+2.7);
+        o.connect(g); g.connect(master); g.connect(echo);
+        o.start(start); o.stop(start+3);
+      });
+    };
     let nextChirp = 0, nextBell = ac.currentTime + 12 + Math.random() * 20;
     const riverNear = () => { let best = 1e9; const R = V.RIVER; for (let i = 0; i < R.length - 1; i++) { const [ax, az] = R[i], [bx, bz] = R[i + 1], dx = bx - ax, dz = bz - az;
       const k = Math.max(0, Math.min(1, ((target.x - ax) * dx + (target.z - az) * dz) / (dx * dx + dz * dz))); best = Math.min(best, Math.hypot(target.x - ax - dx * k, target.z - az - dz * k)); } return best; };
@@ -249,7 +280,9 @@ export async function applyPlay(V, { lite = false } = {}) {
       const t = ac.currentTime, close = 1 - Math.min(1, cur.r / R_MAX), gust = .55 + .45 * Math.sin(t * .23) * Math.sin(t * .071 + 1.3);
       wg.gain.setTargetAtTime(.18 + gust * .32 * (.5 + (1 - close) * .5), t, .4); wf.frequency.setTargetAtTime(260 + gust * 420, t, .6);
       vg.gain.setTargetAtTime(Math.max(0, 1 - riverNear() / 60) * .22 * (.4 + close * .6), t, .5);
-      ig.gain.setTargetAtTime(close ** 1.5 * .9, t, .6);
+      const rain = V.weather?.rain || 0, snow = V.weather?.snow || 0;
+      rainGain.gain.setTargetAtTime(rain * .91, t, .3);
+      ig.gain.setTargetAtTime(close ** 1.5 * .9 * (1 - Math.max(rain,snow)), t, .6);
       if (t > nextChirp) { if (close > .3) chirp(); nextChirp = t + .25 + Math.random() * 1.4; }
       if (t > nextBell) { bell(); nextBell = t + 40 + Math.random() * 45; }
     };
