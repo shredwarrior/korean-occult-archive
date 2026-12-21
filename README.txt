@@ -74,8 +74,8 @@ RAILWAY (production: https://koccult.toointothis.com)
   4. At whoever hosts DNS for toointothis.com (Bluehost if it is registered there): add both records exactly as shown
      (CNAME host `koccult` → the *.up.railway.app target; TXT for verification). Wait for the green check;
      SSL is issued automatically.
-  5. When the new host works, set the GitHub repository variable REDIRECT_TO=https://koccult.toointothis.com
-     and re-run the Pages workflow: every github.io URL then forwards to the same path on the new host.
+  5. Done 21 Dec 2026: the Pages workflow forwards every github.io URL to the same path on the new host
+     (override with the GitHub repository variable REDIRECT_TO).
      Later, turn GitHub Pages off.
 
 PUBLISHING (GitHub Pages, being retired)
