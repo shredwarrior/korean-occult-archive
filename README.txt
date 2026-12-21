@@ -40,8 +40,8 @@ AdSense
   Ad slots are already placed (leaderboard, in-content after section 2, sidebar).
   They render as dashed placeholders. In build.cjs set SITE.ads.enabled = true and
   fill in client + slot ids; the loader script and <ins> tags are emitted
-  automatically. Privacy (/privacy/) and Terms (/terms/) come from the portfolio core and are marked
-  DRAFT until the PENDING VERIFICATION items are filled.
+  automatically. Privacy (/privacy/) and Terms (/terms/) are edited in build.cjs; update
+  LEGAL_DATE there whenever the text changes (switching ads on, adding a consent banner, moving host).
   SITE_URL sets canonical / Open Graph / sitemap host (default https://koccult.toointothis.com).
   Google Tag Manager GTM-THCX982N is on every page (GTM_ID overrides; GTM_ID=off removes it).
   Configure GA4 inside GTM. Consent mode defaults to denied for analytics and ads; a consent banner must grant it.
