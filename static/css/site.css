@@ -613,13 +613,12 @@ b, strong { font-weight: 500; }
 .page-header .big-glyph { white-space: nowrap; }
 .jx-intro h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); font-weight: 200; }
 
-/* Too Into This network line, tagline and 16+ notice (home hero); legal draft banner; footer legal links */
+/* Too Into This network line, tagline and 16+ notice (home hero); footer legal links */
 .hero-network { font: 400 .78rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .5rem; }
 .hero-network a { color: var(--muted); text-decoration: none; }
 .hero-network a:hover { color: var(--amber); }
 .hero-tagline { font: 300 clamp(.95rem, 1.4vw, 1.08rem)/1.5 var(--sans); color: var(--hanji-2); margin: 0 0 1.6rem; }
 .content-notice { font-size: .82rem; color: var(--muted); margin: 1.6rem 0 0; }
-.legal-draft { border: 1px dashed var(--amber); padding: .7rem 1rem; color: var(--amber-2); font-size: .92rem; }
 .site-info .footer-links a { color: var(--muted); }
 .site-info .footer-links a:hover { color: var(--amber); }
 
