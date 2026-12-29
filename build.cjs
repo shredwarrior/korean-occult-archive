@@ -34,20 +34,20 @@ const SITE = {
   descriptionKo: '한국 민속 속 귀신, 정령, 요괴, 그리고 신화: 한국의 귀신, 신, 요괴, 저주와 그에 맞서는 의례를 담은 그림 도감.',
   contact: 'hello@toointothis.com',
   network: { name: 'Too Into This', url: 'https://toointothis.com' },
-  /* Google AdSense. Placeholder until approved: set ADSENSE_CLIENT (ca-pub-…) and, once ad units exist,
+  /* Google AdSense: Adi's publisher ID by default (ADSENSE_CLIENT=off builds without it). Once ad units exist, set
      ADSENSE_SLOTS="leaderboard,inContent,sidebar,footer" slot ids. On GitHub these come from repository
      variables (Settings → Secrets and variables → Actions → Variables); locally from the shell.
      ADSENSE_CLIENT alone emits the base loader + ads.txt (enough for site verification / Auto ads);
      slot ids switch the dashed placeholders to live <ins> units. */
   ads: (() => {
-    const client = (process.env.ADSENSE_CLIENT || '').trim();
+    const client = (process.env.ADSENSE_CLIENT || 'ca-pub-3543566244103973').trim();
     const ids = (process.env.ADSENSE_SLOTS || '').split(',').map(x => x.trim());
     const slots = { leaderboard: ids[0] || '', inContent: ids[1] || '', sidebar: ids[2] || '', footer: ids[3] || '' };
     return { client, base: /^ca-pub-\d{10,}$/.test(client), enabled: /^ca-pub-\d{10,}$/.test(client) && ids.some(Boolean), slots };
   })(),
   /* Google Tag Manager container (Koccult). GA4 and any other tags are configured inside GTM, not here.
      Override with GTM_ID=GTM-… at build; GTM_ID=off builds without it. Consent mode is set before GTM loads:
-     ad storage is denied everywhere; analytics is granted, except in CONSENT_REGIONS, where it stays denied
+     ads and analytics are granted, except in CONSENT_REGIONS, where both stay denied
      until a consent banner / CMP grants it. The privacy page describes this, so change both together. */
   gtm: (() => { const id = (process.env.GTM_ID || 'GTM-THCX982N').trim(); return /^GTM-[A-Z0-9]{4,}$/.test(id) ? id : ''; })(),
   gsc: (process.env.GSC_VERIFICATION || '').trim(),
@@ -168,7 +168,7 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${SITE.gtm ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:${JSON.stringify(CONSENT_REGIONS)},wait_for_update:500});</script>
+${SITE.gtm ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:${JSON.stringify(CONSENT_REGIONS)},wait_for_update:500});</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -626,7 +626,7 @@ simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Leg
 <p>In the European Economic Area, the United Kingdom and Switzerland, analytics cookies are switched off unless you agree in a consent message, and until then Google Analytics receives only measurement signals sent without cookies. Elsewhere, Google Analytics sets analytics cookies when you visit. To opt out, block cookies in your browser or use <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google’s opt-out add-on</a>.</p>
 <h2>Advertising</h2><p>Where ads appear on this site, they are served by Google AdSense and the ad networks that work with it. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</p>
 <p>To deliver ads, limit how often you see the same one, measure results and detect fraud, these vendors may also use web beacons, your IP address, your approximate location, and browser or device identifiers. Google lists its <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">ad technology providers</a>, with links to their own policies, and explains <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how it uses information from sites that use its services</a>.</p>
-<p>In the European Economic Area, the United Kingdom and Switzerland, advertising cookies are set, and your data is used to personalise ads, only if you agree in a consent message. If you do not agree, any ads you see are not personalised. You can withdraw consent at any time through the privacy settings link that comes with the consent message, or by clearing this site’s cookies. Elsewhere, vendors may use advertising cookies when ads load.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland, advertising cookies are set, and your data is used to personalise ads, only if you agree in a consent message. If you do not agree, any ads you see are not personalised. You can withdraw consent at any time through the privacy settings link that comes with the consent message, or by clearing this site’s cookies. Elsewhere, Google and other vendors may set advertising cookies when you visit, unless you block cookies in your browser.</p>
 <p>Wherever you live, you can turn off personalised ads in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or opt out of many other vendors at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a> or, in Europe, <a href="https://www.youronlinechoices.eu/" rel="noopener">youronlinechoices.eu</a>. You can also block cookies in your browser. You may still see ads, but they will be less tailored to you.</p>
 <h2>US state privacy rights</h2><p>We do not sell personal information for money. Some US state laws, including California’s, may treat sending identifiers to ad vendors for personalised ads as a “sale”, “sharing” or “targeted advertising”. You can opt out with the links above, or with the “Do Not Sell or Share” link where one is shown. We will not treat you differently for doing so.</p>
 <h2>How long data is kept</h2><p>Google Analytics keeps user-level data for no more than 14 months. Ad vendors keep data for the periods set out in their own policies. We keep emails you send us only as long as needed to deal with them, or as the law requires.</p>
@@ -642,7 +642,7 @@ simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Leg
 <p>유럽경제지역(EEA), 영국, 스위스에서는 동의 메시지에서 동의하지 않는 한 분석 쿠키가 꺼져 있으며, 그 전까지 Google Analytics는 쿠키 없이 전송되는 측정 신호만 받습니다. 그 밖의 지역에서는 방문할 때 Google Analytics가 분석 쿠키를 설정합니다. 원하지 않으면 브라우저에서 쿠키를 차단하거나 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google의 차단 부가기능</a>을 이용할 수 있습니다.</p>
 <h2>광고</h2><p>이 사이트에 표시되는 광고는 Google 애드센스와 협력 광고 네트워크가 제공합니다. Google을 포함한 제3자 공급업체는 이용자가 이 웹사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재하기 위해 쿠키를 사용합니다. Google은 광고 쿠키를 사용해 이 사이트 및 인터넷의 다른 사이트 방문 기록을 바탕으로 Google과 파트너가 광고를 게재할 수 있게 합니다.</p>
 <p>공급업체는 광고 게재, 같은 광고의 노출 횟수 제한, 성과 측정, 부정행위 탐지를 위해 웹 비콘, IP 주소, 대략적인 위치, 브라우저 또는 기기 식별자를 함께 이용할 수 있습니다. Google은 각 업체의 방침 링크가 포함된 <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">광고 기술 제공업체 목록</a>과 <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google 서비스를 이용하는 사이트의 정보를 사용하는 방법</a>을 공개합니다.</p>
-<p>유럽경제지역(EEA), 영국, 스위스에서는 동의 메시지에서 동의한 경우에만 광고 쿠키를 설정하고 맞춤 광고에 정보를 이용합니다. 동의하지 않으면 표시되는 광고는 맞춤 광고가 아닙니다. 동의 메시지와 함께 제공되는 개인정보 설정 링크를 이용하거나 이 사이트의 쿠키를 삭제하여 언제든지 동의를 철회할 수 있습니다. 그 밖의 지역에서는 광고를 불러올 때 공급업체가 광고 쿠키를 사용할 수 있습니다.</p>
+<p>유럽경제지역(EEA), 영국, 스위스에서는 동의 메시지에서 동의한 경우에만 광고 쿠키를 설정하고 맞춤 광고에 정보를 이용합니다. 동의하지 않으면 표시되는 광고는 맞춤 광고가 아닙니다. 동의 메시지와 함께 제공되는 개인정보 설정 링크를 이용하거나 이 사이트의 쿠키를 삭제하여 언제든지 동의를 철회할 수 있습니다. 그 밖의 지역에서는 브라우저에서 쿠키를 차단하지 않는 한 방문할 때 Google과 다른 공급업체가 광고 쿠키를 설정할 수 있습니다.</p>
 <p>어느 지역에서든 <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있으며, <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a> 또는 유럽의 경우 <a href="https://www.youronlinechoices.eu/" rel="noopener">youronlinechoices.eu</a>에서 다른 여러 공급업체의 맞춤 광고를 거부할 수 있습니다. 브라우저에서 쿠키를 차단할 수도 있습니다. 광고는 계속 보일 수 있지만 맞춤 정도는 낮아집니다.</p>
 <h2>미국 주별 개인정보 권리</h2><p>개인정보를 금전을 받고 판매하지 않습니다. 캘리포니아주를 비롯한 미국 일부 주의 법은 맞춤 광고를 위해 광고 공급업체에 식별자를 전달하는 것을 ‘판매’, ‘공유’ 또는 ‘표적 광고’로 볼 수 있습니다. 위의 링크나, 표시되는 경우 ‘Do Not Sell or Share’ 링크로 거부할 수 있습니다. 거부하더라도 불이익은 없습니다.</p>
 <h2>보관 기간</h2><p>Google Analytics는 이용자 수준 데이터를 최대 14개월 동안 보관합니다. 광고 공급업체는 각자의 방침에서 정한 기간 동안 정보를 보관합니다. 보내 주신 이메일은 처리에 필요한 기간 또는 법령이 요구하는 기간에만 보관합니다.</p>
