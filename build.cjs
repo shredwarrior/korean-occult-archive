@@ -46,12 +46,15 @@ const SITE = {
     return { client, base: /^ca-pub-\d{10,}$/.test(client), enabled: /^ca-pub-\d{10,}$/.test(client) && ids.some(Boolean), slots };
   })(),
   /* Google Tag Manager container (Koccult). GA4 and any other tags are configured inside GTM, not here.
-     Override with GTM_ID=GTM-… at build; GTM_ID=off builds without it. Consent mode defaults to DENIED for
-     analytics and ad storage (portfolio core rule) and is set before GTM loads; a consent banner / CMP must
-     grant it before tags set cookies. */
+     Override with GTM_ID=GTM-… at build; GTM_ID=off builds without it. Consent mode is set before GTM loads:
+     ad storage is denied everywhere; analytics is granted, except in CONSENT_REGIONS, where it stays denied
+     until a consent banner / CMP grants it. The privacy page describes this, so change both together. */
   gtm: (() => { const id = (process.env.GTM_ID || 'GTM-THCX982N').trim(); return /^GTM-[A-Z0-9]{4,}$/.test(id) ? id : ''; })(),
   gsc: (process.env.GSC_VERIFICATION || '').trim(),
 };
+
+/* EEA (with the EU regions that have their own ISO code), UK and Switzerland. */
+const CONSENT_REGIONS = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH AX GF GP MQ YT RE MF'.split(' ');
 
 /* -------------------------------------------------------------- languages */
 const LANGS = ['en', 'ko'];
@@ -165,7 +168,7 @@ function shell({ title, description = siteDesc(), path: p = '/', body, bodyClass
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${SITE.gtm ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});</script>
+${SITE.gtm ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:${JSON.stringify(CONSENT_REGIONS)},wait_for_update:500});</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -609,26 +612,29 @@ simplePage('/about/', L('About the archive', '아카이브 소개'), L('About', 
 <p>Koccult는 익숙한 분야의 가장자리를 위한 도구와 아카이브 모음인 <a href="https://toointothis.com">Too Into This</a>의 일부입니다. 독립적으로 운영됩니다. 도판은 제 방향 설정에 따라 AI의 도움을 받아 만든 이미지이며, 항목과 출처, 사실 확인은 직접 작성하고 검토했습니다.</p>
 <h2>바로잡기와 문의</h2><p>민속은 지역과 화자와 시대에 따라 다릅니다. 다른 이본이나 더 나은 출처를 알고 계시다면 <a href="mailto:hello@toointothis.com">hello@toointothis.com</a>으로 알려 주세요.</p>`), '我');
 /* Privacy and Terms: began as the portfolio core text, now edited here. Keep the facts (log retention, region,
-   browser storage, third parties) in step with what the site really does, and change LEGAL_DATE when they change. */
+   browser storage, third parties) in step with what the site really does, and change PRIVACY_DATE / LEGAL_DATE (terms) when they change. */
 const LEGAL_DATE = { en: '21 December 2026', ko: '2026년 12월 21일' };
+const PRIVACY_DATE = { en: '29 December 2026', ko: '2026년 12월 29일' };
 const MAIL = `<a href="mailto:${SITE.contact}">${SITE.contact}</a>`;
 simplePage('/privacy/', L('Privacy policy', '개인정보 처리방침'), L('Legal', '법적 고지'), '', L(`
-<p>Effective date: ${LEGAL_DATE.en}. Operator: Aditya Shukla. Contact: ${MAIL}.</p>
+<p>Effective date: ${PRIVACY_DATE.en}. Operator: Aditya Shukla. Contact: ${MAIL}.</p>
 <h2>Age</h2><p>This service is intended for users aged 16 or older. Minors should use it with parental supervision and any legally required guardian consent. We do not knowingly solicit personal information from children below the applicable minimum age.</p>
 <h2>What is processed</h2><p>We operate without accounts or persistent server-side user profiles. Our hosting provider, Railway, records request logs: IP address, browser information, time and page requested. We use these to deliver, secure and troubleshoot the service. Railway keeps them for up to 30 days.</p>
 <p>Browser storage: the site saves your progress in your own browser, namely which spirits you have found, the last step you opened in a guided journey, and whether sound is on. This is never sent to our server. Clearing site data in your browser deletes it.</p>
 <h2>Analytics and advertising</h2><p>We use necessary processing to deliver and protect the service; optional analytics and advertising are subject to applicable consent requirements. Other lawful bases, where applicable, include legitimate interests and legal obligations.</p>
-<p>Pages load Google Tag Manager, which we use to manage measurement tools, and fonts from Google Fonts. Your browser contacts Google to fetch them, so Google receives your IP address and browser information. Analytics and advertising storage is set to denied, so these tools do not set analytics or advertising cookies unless you are asked and agree.</p>
+<p>Pages load fonts from Google Fonts, and Google Tag Manager, which loads Google Analytics to measure visits: the pages opened, how visitors found the site, their browser and device, and their approximate location. Your browser contacts Google to do this, so Google receives your IP address and browser information.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland, analytics cookies are switched off, and Google Analytics receives only measurement signals sent without cookies. Elsewhere, Google Analytics sets analytics cookies when you visit. To opt out, block cookies in your browser or use <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google’s opt-out add-on</a>. Advertising storage is switched off everywhere.</p>
 <p>The site shows no advertising at present. If advertising is enabled, third-party vendors, including Google, may use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the Internet. You may opt out of personalised advertising in Google’s <a href="https://adssettings.google.com" rel="noopener">Ads Settings</a>.</p>
 <h2>International processing</h2><p>The site runs on Railway servers in Amsterdam, the Netherlands. Railway and Google are based in the United States, so the data described above may be processed there or in other countries where they operate.</p>
 <h2>Your rights</h2><p>Depending on applicable law, you may request access, correction, deletion, restriction, portability, objection or withdrawal of consent, and complain to your competent supervisory authority. Contact ${MAIL}. Withdrawal does not affect prior lawful processing. We may need to verify your request. We do not intentionally sell personal information; advertising-related disclosures may qualify as sharing under some laws. You can also block or clear site storage in your browser settings.</p>
 <h2>Changes</h2><p>We update this notice when processing changes. External services have their own privacy policies.</p>`, `
-<p>시행일: ${LEGAL_DATE.ko}. 운영자: Aditya Shukla. 문의: ${MAIL}.</p>
+<p>시행일: ${PRIVACY_DATE.ko}. 운영자: Aditya Shukla. 문의: ${MAIL}.</p>
 <h2>이용 연령</h2><p>본 서비스는 만 16세 이상을 대상으로 합니다. 미성년자는 보호자의 감독 및 법령상 필요한 동의 하에 이용해야 합니다. 적용 법령상 최소 연령 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
 <h2>처리하는 정보</h2><p>회원 계정이나 서버에 지속적으로 저장되는 이용자 프로필은 운영하지 않습니다. 다만 호스팅 제공자인 Railway가 IP 주소, 브라우저 정보, 접속 시간, 요청한 페이지를 접속 기록으로 남깁니다. 서비스 제공, 보안 및 장애 대응에 이용하며, Railway는 이 기록을 최대 30일 동안 보관합니다.</p>
 <p>브라우저 저장소: 찾아낸 존재의 목록, 안내 여정에서 마지막으로 연 단계, 소리 켜짐 여부가 이용자의 브라우저에 저장됩니다. 이 정보는 서버로 전송되지 않으며, 브라우저에서 사이트 데이터를 삭제하면 함께 삭제됩니다.</p>
 <h2>분석과 광고</h2><p>서비스 제공과 보안에 필요한 처리를 수행하며 선택적 분석 및 광고는 적용 법령에 따른 동의를 받습니다. 해당되는 경우 정당한 이익 및 법적 의무도 처리 근거가 됩니다.</p>
-<p>페이지는 측정 도구를 관리하는 Google Tag Manager와 Google Fonts의 글꼴을 불러옵니다. 이때 브라우저가 Google에 접속하므로 Google이 IP 주소와 브라우저 정보를 받습니다. 분석 및 광고 저장소는 거부로 설정되어 있어, 별도로 동의를 요청하고 이용자가 동의하지 않는 한 분석 또는 광고 쿠키를 설정하지 않습니다.</p>
+<p>페이지는 Google Tag Manager와 Google Fonts의 글꼴을 불러오며, Google Tag Manager는 방문을 측정하는 Google Analytics를 불러옵니다. 열어 본 페이지, 유입 경로, 브라우저와 기기, 대략적인 위치를 측정합니다. 이때 브라우저가 Google에 접속하므로 Google이 IP 주소와 브라우저 정보를 받습니다.</p>
+<p>유럽경제지역(EEA), 영국, 스위스에서는 분석 쿠키가 꺼져 있으며 Google Analytics는 쿠키 없이 전송되는 측정 신호만 받습니다. 그 밖의 지역에서는 방문할 때 Google Analytics가 분석 쿠키를 설정합니다. 원하지 않으면 브라우저에서 쿠키를 차단하거나 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google의 차단 부가기능</a>을 이용할 수 있습니다. 광고 저장소는 모든 지역에서 꺼져 있습니다.</p>
 <p>현재 이 사이트에는 광고가 없습니다. 광고를 사용하는 경우, Google을 포함한 제3자 공급업체는 사용자가 이 웹사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재하기 위해 쿠키를 사용할 수 있습니다. Google은 광고 쿠키를 사용해 이 사이트 및 인터넷의 다른 사이트 방문 기록을 바탕으로 Google과 파트너가 광고를 게재할 수 있게 합니다. 맞춤 광고는 Google <a href="https://adssettings.google.com" rel="noopener">광고 설정</a>에서 거부할 수 있습니다.</p>
 <h2>국외 처리</h2><p>이 사이트는 네덜란드 암스테르담에 있는 Railway 서버에서 운영됩니다. Railway와 Google은 미국에 본사를 둔 회사이므로 위에서 설명한 정보가 미국이나 이들이 사업을 운영하는 다른 국가에서 처리될 수 있습니다.</p>
 <h2>이용자의 권리</h2><p>적용 법령에 따라 열람, 정정, 삭제, 처리 제한, 이동, 반대 및 동의 철회를 요청하거나 관할 감독기관에 민원을 제기할 수 있습니다. 문의: ${MAIL}. 동의 철회는 이전의 적법한 처리에 영향을 주지 않습니다. 본인 확인이 필요할 수 있습니다. 개인정보를 의도적으로 판매하지 않으나 광고 관련 제공은 일부 법령상 공유에 해당할 수 있습니다. 브라우저 설정에서 사이트 저장소를 차단하거나 삭제할 수도 있습니다.</p>
