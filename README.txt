@@ -44,8 +44,8 @@ AdSense
   PRIVACY_DATE / LEGAL_DATE there whenever the text changes (switching ads on, adding a consent banner, moving host).
   SITE_URL sets canonical / Open Graph / sitemap host (default https://koccult.toointothis.com).
   Google Tag Manager GTM-THCX982N is on every page (GTM_ID overrides; GTM_ID=off removes it).
-  Configure GA4 inside GTM. Consent mode: ads denied everywhere; analytics granted, except in the EEA, UK and
-  Switzerland (CONSENT_REGIONS in build.cjs), where it stays denied until a consent banner grants it.
+  Configure GA4 inside GTM. Consent mode: ads and analytics granted, except in the EEA, UK and
+  Switzerland (CONSENT_REGIONS in build.cjs), where both stay denied until a consent banner grants them.
   GSC_VERIFICATION=<token> adds the Search Console meta tag (or verify toointothis.com by DNS).
 
 Plates (illustrations) — OpenAI Responses API + Batch API
@@ -68,7 +68,8 @@ RAILWAY (production: https://koccult.toointothis.com)
        SITE_URL=https://koccult.toointothis.com   (default)
        GTM_ID=GTM-THCX982N                        (default; GTM_ID=off removes GTM)
        GSC_VERIFICATION=                          (only if not verifying toointothis.com by DNS)
-       ADSENSE_CLIENT= / ADSENSE_SLOTS=           (leave empty until AdSense approves)
+       ADSENSE_CLIENT=ca-pub-3543566244103973    (default; ADSENSE_CLIENT=off removes AdSense)
+       ADSENSE_SLOTS=                             (ad unit ids, once they exist)
   3. Settings → Networking → Generate Domain (test on *.up.railway.app), then + Custom Domain:
      koccult.toointothis.com, keeping the target port Railway detects (the server listens on $PORT).
      Railway shows a CNAME and a TXT record.
@@ -161,7 +162,7 @@ ASSET PIPELINE (for anyone experimenting)
 ADS AND ANALYTICS (placeholders until IDs are set)
   Build-time environment variables; on GitHub set them as repository variables
   (Settings → Secrets and variables → Actions → Variables) and the Pages workflow passes them in.
-    ADSENSE_CLIENT=ca-pub-…        AdSense base loader in every <head> + /ads.txt (site verification, Auto ads)
+    ADSENSE_CLIENT=ca-pub-…        (default ca-pub-3543566244103973) AdSense base loader in every <head> + /ads.txt (site verification, Auto ads)
     ADSENSE_SLOTS=a,b,c,d          leaderboard,inContent,sidebar,footer unit ids: dashed slots become live units
     GTM_ID=GTM-…                   Google Tag Manager container (default GTM-THCX982N; GA4 lives in GTM)
   Unset = HTML comments only, no third-party requests. Review /privacy/ before switching either on.
