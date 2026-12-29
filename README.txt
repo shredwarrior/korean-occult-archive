@@ -41,10 +41,11 @@ AdSense
   They render as dashed placeholders. In build.cjs set SITE.ads.enabled = true and
   fill in client + slot ids; the loader script and <ins> tags are emitted
   automatically. Privacy (/privacy/) and Terms (/terms/) are edited in build.cjs; update
-  LEGAL_DATE there whenever the text changes (switching ads on, adding a consent banner, moving host).
+  PRIVACY_DATE / LEGAL_DATE there whenever the text changes (switching ads on, adding a consent banner, moving host).
   SITE_URL sets canonical / Open Graph / sitemap host (default https://koccult.toointothis.com).
   Google Tag Manager GTM-THCX982N is on every page (GTM_ID overrides; GTM_ID=off removes it).
-  Configure GA4 inside GTM. Consent mode defaults to denied for analytics and ads; a consent banner must grant it.
+  Configure GA4 inside GTM. Consent mode: ads denied everywhere; analytics granted, except in the EEA, UK and
+  Switzerland (CONSENT_REGIONS in build.cjs), where it stays denied until a consent banner grants it.
   GSC_VERIFICATION=<token> adds the Search Console meta tag (or verify toointothis.com by DNS).
 
 Plates (illustrations) — OpenAI Responses API + Batch API
